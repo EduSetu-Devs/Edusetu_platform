@@ -400,7 +400,7 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
                   <input
                     type={showPassword ? 'text' : 'password'}
                     name="password"
-                    placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                    placeholder="••••••••"
                     value={formData.password}
                     onChange={handleChange}
                     className={`w-full pl-10 pr-10 py-2.5 bg-slate-50 border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all ${
@@ -410,7 +410,8 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    className="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -427,7 +428,7 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
                   <input
                     type={showPassword ? 'text' : 'password'}
                     name="confirmPassword"
-                    placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                    placeholder="••••••••"
                     value={formData.confirmPassword}
                     onChange={handleChange}
                     className={`w-full pl-10 pr-3.5 py-2.5 bg-slate-50 border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all ${
@@ -568,7 +569,7 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
                 }}
                 className="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1.5"
               >
-                <span>Click to Auto-fill Code ({devOtp}) âš¡</span>
+                <span>Click to Auto-fill Code ({devOtp})</span>
               </button>
             </div>
           )}
@@ -595,23 +596,52 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
 
           <form onSubmit={handleVerifyOtp} className="space-y-4">
 
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <label className="block text-xs font-bold text-slate-700 text-center">Enter 6-Digit OTP Code</label>
-              <input
-                type="text"
-                maxLength={6}
-                placeholder="123456"
-                value={otpCode}
-                onChange={(e) => {
-                  const val = e.target.value.replace(/\D/g, '').slice(0, 6);
-                  setOtpCode(val);
-                  if (localErrors.otp) setLocalErrors((prev) => ({ ...prev, otp: '' }));
-                  if (authError) setAuthError(null);
+              <div
+                className="flex items-center justify-center gap-2 sm:gap-2.5"
+                onPaste={(e) => {
+                  const pasted = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
+                  if (pasted) {
+                    e.preventDefault();
+                    setOtpCode(pasted);
+                    if (localErrors.otp) setLocalErrors((prev) => ({ ...prev, otp: '' }));
+                    if (authError) setAuthError(null);
+                  }
                 }}
-                className={`w-full py-3 text-center text-2xl font-black tracking-[0.5em] bg-slate-50 border rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all ${
-                  localErrors.otp ? 'border-rose-400 bg-rose-50/20' : 'border-slate-300'
-                }`}
-              />
+              >
+                {[0, 1, 2, 3, 4, 5].map((idx) => (
+                  <input
+                    key={idx}
+                    id={`otp-box-${idx}`}
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={1}
+                    aria-label={`OTP digit ${idx + 1}`}
+                    value={otpCode[idx] || ''}
+                    onChange={(e) => {
+                      const digit = e.target.value.replace(/\D/g, '').slice(-1);
+                      const chars = otpCode.padEnd(6, ' ').split('');
+                      chars[idx] = digit || ' ';
+                      const next = chars.join('').replace(/\s+$/g, '').replace(/\s/g, '');
+                      setOtpCode(next);
+                      if (localErrors.otp) setLocalErrors((prev) => ({ ...prev, otp: '' }));
+                      if (authError) setAuthError(null);
+                      if (digit && idx < 5) {
+                        document.getElementById(`otp-box-${idx + 1}`)?.focus();
+                      }
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Backspace' && !otpCode[idx] && idx > 0) {
+                        document.getElementById(`otp-box-${idx - 1}`)?.focus();
+                      }
+                    }}
+                    className={`w-11 h-12 sm:w-12 sm:h-13 text-center text-xl font-black tabular-nums bg-slate-50 border rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all ${
+                      localErrors.otp ? 'border-rose-400 bg-rose-50/20' : 'border-slate-300'
+                    }`}
+                  />
+                ))}
+              </div>
               {localErrors.otp && (
                 <p className="text-xs text-rose-600 font-medium text-center">{localErrors.otp}</p>
               )}

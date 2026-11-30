@@ -326,6 +326,7 @@ const LoginPage = ({
                     <button
                       type="button"
                       onClick={() => setShowAdminSecret(!showAdminSecret)}
+                      aria-label={showAdminSecret ? 'Hide admin secret' : 'Show admin secret'}
                       className="text-slate-400 hover:text-slate-600 cursor-pointer"
                     >
                       {showAdminSecret ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}

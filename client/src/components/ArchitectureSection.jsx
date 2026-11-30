@@ -140,4 +140,4 @@ const ArchitectureSection = () => {
   );
 };
 
-exports = module.exports = ArchitectureSection;
+export default ArchitectureSection;

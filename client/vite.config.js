@@ -21,6 +21,12 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
+            const normalizedId = id.replace(/\\/g, '/');
+            // Let Firebase be code-split as on-demand chunks; it is
+            // dynamically imported only when Google auth/Firestore is used.
+            if (normalizedId.includes('node_modules/firebase/') || normalizedId.includes('node_modules/@firebase/')) {
+              return undefined;
+            }
             if (id.includes('react') || id.includes('react-dom')) {
               return 'vendor-react';
             }

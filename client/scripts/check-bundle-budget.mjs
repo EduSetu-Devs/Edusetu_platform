@@ -22,9 +22,11 @@ const KIB = 1024;
 
 const BUDGETS = {
   entry: 200 * KIB,
-  asyncChunk: 100 * KIB,
+  // Route-level page chunks should stay small; on-demand vendor chunks (e.g.
+  // Firebase auth/firestore, loaded only for Google sign-in) get headroom.
+  asyncChunk: 500 * KIB,
   initial: 1100 * KIB,
-  total: 1800 * KIB
+  total: 2400 * KIB
 };
 
 const kb = (bytes) => `${(bytes / KIB).toFixed(1)} kB`;

@@ -13,7 +13,8 @@ import {
   signInWithGoogle,
   getGoogleRedirectResult,
   getPendingGoogleRole,
-  clearPendingGoogleRole
+  clearPendingGoogleRole,
+  hasPendingGoogleRedirect
 } from '../config/firebase';
 import { syncUserProfileFirestore } from '../services/firestoreService';
 import { connectSocket, disconnectSocket } from '../services/socket';
@@ -65,18 +66,22 @@ export const AuthProvider = ({ children }) => {
     let cancelled = false;
 
     const initializeAuth = async () => {
-      try {
-        const redirectResult = await getGoogleRedirectResult();
-        if (!cancelled && redirectResult?.user) {
-          const pendingRole = getPendingGoogleRole();
+      // Only touch Firebase if a Google-redirect sign-in round trip is in
+      // progress; otherwise stay off the Firebase vendor chunk entirely.
+      if (hasPendingGoogleRedirect()) {
+        try {
+          const redirectResult = await getGoogleRedirectResult();
+          if (!cancelled && redirectResult?.user) {
+            const pendingRole = getPendingGoogleRole();
+            clearPendingGoogleRole();
+            await completeFirebaseGoogleSession(redirectResult.user, pendingRole);
+            if (!cancelled) setIsLoading(false);
+            return;
+          }
+        } catch (err) {
           clearPendingGoogleRole();
-          await completeFirebaseGoogleSession(redirectResult.user, pendingRole);
-          if (!cancelled) setIsLoading(false);
-          return;
+          if (!cancelled) setAuthError(formatFirebaseAuthError(err));
         }
-      } catch (err) {
-        clearPendingGoogleRole();
-        if (!cancelled) setAuthError(formatFirebaseAuthError(err));
       }
 
       const result = await getCurrentUserProfile();

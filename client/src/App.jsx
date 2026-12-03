@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Navbar from './components/Navbar';
+import AppShell from './components/AppShell';
 import Footer from './components/Footer';
 import SkipLink from './components/SkipLink';
 import RouteAnnouncer from './components/RouteAnnouncer';
@@ -56,23 +57,29 @@ function AppContent() {
         onNavigate={navigate}
       />
 
-      <main
-        id="main-content"
-        tabIndex={-1}
-        className="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16 w-full relative z-10 focus:outline-none"
+      <AppShell
+        currentView={currentView}
+        isAuthenticated={isAuthenticated}
+        role={user?.role}
       >
-        <ViewRenderer
-          user={user}
-          isAuthenticated={isAuthenticated}
-          compareList={compareList}
-          setCompareList={setCompareList}
-          navigate={navigate}
-          navigateToTutor={navigateToTutor}
-          navigateToClassroom={navigateToClassroom}
-          navigateAdmin={navigateAdmin}
-          onLoginSuccess={handleLoginSuccess}
-        />
-      </main>
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16 w-full relative z-10 focus:outline-none pb-24 md:pb-8"
+        >
+          <ViewRenderer
+            user={user}
+            isAuthenticated={isAuthenticated}
+            compareList={compareList}
+            setCompareList={setCompareList}
+            navigate={navigate}
+            navigateToTutor={navigateToTutor}
+            navigateToClassroom={navigateToClassroom}
+            navigateAdmin={navigateAdmin}
+            onLoginSuccess={handleLoginSuccess}
+          />
+        </main>
+      </AppShell>
 
       <Footer onNavigate={navigate} />
     </div>

@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import RoleCard from '../components/RoleCard';
+import BentoGrid from '../components/BentoGrid';
+import TrustBadges from '../components/TrustBadges';
 import HeroProductPreview from '../components/HeroProductPreview';
 import { ROLE_QUICK_ACTIONS } from '../config/roleActions';
 import { viewToPath } from '../router/routes';
@@ -83,6 +85,15 @@ const HomePage = ({ isAuthenticated, userRole }) => {
           <div className="lg:col-span-5 w-full">
             <HeroProductPreview />
           </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto pt-8">
+          <TrustBadges />
+        </div>
+
+        {/* 6-part Bento Grid of real capabilities */}
+        <div className="max-w-7xl mx-auto pt-10">
+          <BentoGrid />
         </div>
       </section>
 

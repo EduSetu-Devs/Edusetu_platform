@@ -81,13 +81,13 @@ const RoleCard = () => {
       <div className="text-center max-w-3xl mx-auto mb-16 relative z-10 animate-fade-up">
         <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-xs font-bold text-purple-700 mb-4 shadow-sm">
           <Sparkles className="w-4 h-4 text-purple-600 animate-spin" />
-          <span>3D Interactive Ecosystem Pillars</span>
+          <span>Ecosystem Pillars</span>
         </div>
         <h2 id="roles-heading" className="text-3xl sm:text-5xl font-black text-slate-950 tracking-tight">
           Designed for the Entire School Ecosystem
         </h2>
         <p className="text-slate-600 mt-4 text-base sm:text-lg leading-relaxed">
-          EduSetu creates a cohesive 3D animated bridge connecting students, teachers, parents, and school administration with depth and realism.
+          EduSetu creates a cohesive ecosystem connecting students, teachers, parents, and school administration.
         </p>
       </div>
 
@@ -99,7 +99,7 @@ const RoleCard = () => {
               key={role.id}
               aria-labelledby={`role-${role.id}-title`}
               style={{ animationDelay: `${idx * 150}ms` }}
-              className={`rounded-3xl border ${role.borderColor} bg-white/95 backdrop-blur-xl p-7 shadow-xl hover:shadow-2xl hover:-translate-y-3 transition-all duration-500 flex flex-col justify-between group animate-fade-up hover:border-indigo-400 transform-gpu hover:rotate-x-2 hover:rotate-y-2`}
+              className={`rounded-3xl border ${role.borderColor} bg-white/95 backdrop-blur-xl p-7 shadow-xl hover:shadow-2xl hover:-translate-y-3 transition-all duration-500 flex flex-col justify-between group animate-fade-up hover:border-indigo-400 transform-gpu `}
             >
               <div>
                 <div className={`w-16 h-16 rounded-2xl bg-gradient-to-tr ${role.color} flex items-center justify-center text-white shadow-xl shadow-slate-300/50 mb-6 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300`}>

@@ -34,6 +34,26 @@ Only the current production deployment and the `main` branch receive security fi
 | Privacy | Consent timestamps, data export, account erasure, data-minimized public health endpoints |
 | Supply chain | CI audit, gitleaks, Trivy, dependency review, Dependabot |
 
+## Runtime baseline
+
+Node.js 24 LTS is the supported runtime. CI, both Dockerfiles, and the `engines` field in each `package.json` pin that major so a build on Node 20 (end-of-life) fails instead of silently shipping.
+
+## Dependency overrides
+
+Several advisories only affect transitive packages that the upstream parent has not yet re-released against. Both manifests pin the patched version through npm `overrides` instead of downgrading the parent:
+
+| Package | Reason |
+| --- | --- |
+| `ws` | Patched to `>=8.23` for the unbounded-pong memory-exhaustion advisory (`engine.io`, `socket.io-adapter`, `engine.io-client`). |
+| `websocket-driver` | Patched to `>=0.8.3`; reached through `firebase` / `firebase-admin` WebSocket transport. |
+| `@grpc/grpc-js` | Patched to `>=1.13.6`; `firebase`'s Firestore package still pins `~1.9.0`. |
+| `engine.io` | Patched to `>=6.6.13`; `socket.io@4.8.4` resolves the older patch. |
+| `uuid` | Patched to `>=11.1.1`; Sequelize 6 pins `^8.3.2` but only calls the stable `v1`/`v4` API. `npm audit fix --force` proposes downgrading Sequelize to 3.30.0, which is not an acceptable fix. |
+| `minimatch` | Patched to `>=11.0.10` for `nodemon` (development only). |
+
+One high advisory remains in the full development install: `tar` inside `node-gyp` (pulled in by the `sqlite3` dev dependency). It is a build-time archive extractor, is not reachable from request handling, and does not appear in `npm audit --omit=dev`. CI therefore gates on `npm audit --omit=dev --audit-level=high` for the server and a full `npm audit --audit-level=high` for the client. Revisit when `node-gyp` moves to `tar@8`.
+
+
 ## Out of scope for automated tests
 
 The repository cannot verify legal compliance, vendor contracts, domain/DNS configuration, TLS termination, backup restoration, or production secret rotation. These are tracked in `docs/PRODUCTION_LAUNCH_CHECKLIST.md`.

@@ -53,8 +53,18 @@
     "rate-limit-redis": "^6.0.2",
     "redis": "^6.4.0",
     "sequelize": "^6.37.8",
-    "socket.io": "^4.8.3",
-    "socket.io-client": "^4.8.3"
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.4"
+  },
+  "overrides": {
+    "ws": "^8.23.1",
+    "websocket-driver": "^0.8.3",
+    "minimatch": "^11.0.10",
+    "engine.io": "^6.6.13",
+    "uuid": "^11.1.1"
+  },
+  "engines": {
+    "node": ">=24.0.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.9",

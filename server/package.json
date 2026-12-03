@@ -16,6 +16,7 @@
     "migrate:status": "node scripts/run-migrations.js --status",
     "migrate": "node scripts/run-migrations.js",
     "rotate-demo-credentials": "node scripts/rotate-demo-credentials.js",
+    "secrets:generate": "node scripts/generate-secrets.mjs",
     "test:deepeval": "python evals/test_safety_deepeval.py"
   },
   "keywords": [

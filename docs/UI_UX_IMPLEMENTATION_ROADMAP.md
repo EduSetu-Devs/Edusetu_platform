@@ -28,17 +28,15 @@ graph TD
 
 ---
 
-### Stage 1: Design System Primitives & Tokens (Next ⏳)
+### Stage 1: Design System Primitives & Tokens (COMPLETED ✅)
 - **Goal:** Create zero-dependency, accessible component primitives inside `client/src/components/ui/`:
-  - `Button.jsx`
-  - `Input.jsx`
-  - `Card.jsx`
-  - `Badge.jsx`
-  - `Skeleton.jsx`
-  - `Toast.jsx` & `ToastContext.jsx`
+  - `Button.jsx`, `Input.jsx`, `Card.jsx`, `Badge.jsx`, `Skeleton.jsx`, `Toast.jsx` & `ToastContext.jsx`
 - **Verification Gate:**
-  - Create unit tests for every UI primitive (`Button.test.jsx`, `Input.a11y.test.jsx`).
-  - Verify WCAG focus outlines and contrast.
+  - Unit tests for every UI primitive (`UiPrimitives.test.jsx`, plus WCAG checks via `vitest-axe`).
+  - WCAG focus outlines and contrast.
+
+### Link semantics & accessibility (COMPLETED ✅)
+- Real `<Link>` anchors on navigation, skip link, focus management on route change, `aria-current`, per-route `document.title`, and an `aria-live` route announcer.
 
 ---
 

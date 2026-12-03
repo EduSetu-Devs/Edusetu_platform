@@ -52,6 +52,7 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - run: npm run check:bundle
       - name: Dependency audit (high and critical)
         run: npm audit --audit-level=high
 

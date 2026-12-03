@@ -1,42 +1,45 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { Route, Routes, useLocation } from 'react-router';
 import ProtectedRoute from '../components/ProtectedRoute';
 import { routeToView, STATIC_ROUTE_ENTRIES } from './routes';
+import RouteFallback from './RouteFallback';
 import NotFoundPage from '../pages/NotFoundPage';
 import HomePage from '../pages/HomePage';
 import LoginPage from '../pages/LoginPage';
 import RegisterPage from '../pages/RegisterPage';
 import TermsPage from '../pages/TermsPage';
 import PrivacyPage from '../pages/PrivacyPage';
-import ProfilePage from '../pages/ProfilePage';
-import StudentDashboard from '../pages/StudentDashboard';
-import StudentAttendance from '../pages/StudentAttendance';
-import StudentHomework from '../pages/StudentHomework';
-import StudentMarks from '../pages/StudentMarks';
-import StudentClasses from '../pages/StudentClasses';
-import StudentAI from '../pages/StudentAI';
-import TeacherDashboard from '../pages/TeacherDashboard';
-import TeacherStudents from '../pages/TeacherStudents';
-import TeacherAttendance from '../pages/TeacherAttendance';
-import TeacherHomework from '../pages/TeacherHomework';
-import TeacherMarks from '../pages/TeacherMarks';
-import TeacherMessages from '../pages/TeacherMessages';
-import TeacherClasses from '../pages/TeacherClasses';
-import TeacherAIInsights from '../pages/TeacherAIInsights';
-import TeacherTutorProfile from '../pages/TeacherTutorProfile';
-import ParentDashboard from '../pages/ParentDashboard';
-import ParentMessages from '../pages/ParentMessages';
-import ParentLearningHistory from '../pages/ParentLearningHistory';
-import ParentAIInsights from '../pages/ParentAIInsights';
-import OnlineClassroom from '../pages/OnlineClassroom';
-import AdminDashboard from '../pages/AdminDashboard';
-import AdminMarketplacePage from '../pages/AdminMarketplacePage';
-import FindTutorsPage from '../pages/FindTutorsPage';
-import TutorProfileDetailPage from '../pages/TutorProfileDetailPage';
-import TutorComparePage from '../pages/TutorComparePage';
-import TutorRequestsPage from '../pages/TutorRequestsPage';
-import MyBookingsPage from '../pages/MyBookingsPage';
-import SchoolPortal from '../pages/SchoolPortal';
+import {
+  ProfilePage,
+  StudentDashboard,
+  StudentAttendance,
+  StudentHomework,
+  StudentMarks,
+  StudentClasses,
+  StudentAI,
+  TeacherDashboard,
+  TeacherStudents,
+  TeacherAttendance,
+  TeacherHomework,
+  TeacherMarks,
+  TeacherMessages,
+  TeacherClasses,
+  TeacherAIInsights,
+  TeacherTutorProfile,
+  ParentDashboard,
+  ParentMessages,
+  ParentLearningHistory,
+  ParentAIInsights,
+  OnlineClassroom,
+  AdminDashboard,
+  AdminMarketplacePage,
+  FindTutorsPage,
+  TutorProfileDetailPage,
+  TutorComparePage,
+  TutorRequestsPage,
+  MyBookingsPage,
+  SchoolPortal
+} from './lazyPages';
 
 const ROLE_DASHBOARD_FALLBACK = {
   admin: 'admin-dashboard',
@@ -356,18 +359,20 @@ const ViewRenderer = ({
   };
 
   return (
-    <Routes>
-      {STATIC_ROUTE_ENTRIES.map(({ path, view }) => (
-        <Route key={path} path={path} element={renderView(view)} />
-      ))}
-      <Route path="/tutor/:tutorId" element={renderView('tutor-detail')} />
-      <Route path="/admin/:tab" element={renderView('admin-dashboard')} />
-      <Route path="/classroom/:sessionId" element={renderView('online-classroom')} />
-      <Route
-        path="*"
-        element={<NotFoundPage onNavigate={navigate} attemptedPath={location.pathname} />}
-      />
-    </Routes>
+    <Suspense fallback={<RouteFallback />}>
+      <Routes>
+        {STATIC_ROUTE_ENTRIES.map(({ path, view }) => (
+          <Route key={path} path={path} element={renderView(view)} />
+        ))}
+        <Route path="/tutor/:tutorId" element={renderView('tutor-detail')} />
+        <Route path="/admin/:tab" element={renderView('admin-dashboard')} />
+        <Route path="/classroom/:sessionId" element={renderView('online-classroom')} />
+        <Route
+          path="*"
+          element={<NotFoundPage onNavigate={navigate} attemptedPath={location.pathname} />}
+        />
+      </Routes>
+    </Suspense>
   );
 };
 

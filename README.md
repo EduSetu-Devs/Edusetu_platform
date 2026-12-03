@@ -210,11 +210,14 @@ node ../test_live_all.js
 ```bash
 cd client
 
-# Codemod health, TypeScript, lint, unit tests, production build
+# Codemod health, TypeScript, lint, unit tests, production build, bundle budget
 npm run verify
 
 # Type-check the typed boundary (tsc --noEmit)
 npm run typecheck
+
+# Check the built bundle against the size budget (run after build)
+npm run check:bundle
 ```
 
 ---

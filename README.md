@@ -185,7 +185,7 @@ Visit **`http://localhost:5173`** to access the application. Public registration
 EduSetu includes comprehensive test suites across units, integration, live APIs, and AI safety:
 
 ```bash
-# Run full server test suite (36 tests)
+# Run full server test suite (64 tests)
 cd server
 npm test
 
@@ -205,6 +205,18 @@ npm run rotate-demo-credentials
 node ../test_live_all.js
 ```
 
+### Client checks
+
+```bash
+cd client
+
+# Codemod health, TypeScript, lint, unit tests, production build
+npm run verify
+
+# Type-check the typed boundary (tsc --noEmit)
+npm run typecheck
+```
+
 ---
 
 ## 🐳 Docker Containerization & Deployment
@@ -216,7 +228,7 @@ EduSetu is fully containerized with multi-stage production Dockerfiles and Docke
 │                   Docker Compose Mesh                  │
 ├───────────────────┬──────────────────┬─────────────────┤
 │  Frontend Client  │  Backend Server  │  MySQL Database │
-│  (React + Nginx)  │  (Node.js 20)    │  (MySQL 8.0)    │
+│  (React + Nginx)  │  (Node.js 24)    │  (MySQL 8.0)    │
 │  Port 80          │  localhost:5000  │  localhost:3306 │
 └───────────────────┴──────────────────┴─────────────────┘
 ```

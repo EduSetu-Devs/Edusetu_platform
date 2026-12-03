@@ -1,14 +1,26 @@
 /**
  * Declarative route registry and path/view mappers (SRP & OCP).
+ *
+ * This module is the single source of truth for how URLs map to views.
+ * React Router consumes STATIC_ROUTE_ENTRIES for <Routes>, while
+ * useAppRouter uses routeToView for the app's view-name navigation API.
  */
 
-export const ROLE_HOME_VIEW = {
-  student: 'student-dashboard',
-  teacher: 'teacher-dashboard',
-  parent: 'parent-dashboard',
-  school: 'school-portal',
-  admin: 'admin-dashboard'
-};
+export type UserRole = 'student' | 'teacher' | 'parent' | 'school' | 'admin';
+
+export type AdminTab =
+  | 'overview'
+  | 'users'
+  | 'students'
+  | 'teachers'
+  | 'parents'
+  | 'classes'
+  | 'sections'
+  | 'subjects'
+  | 'tutors'
+  | 'analytics'
+  | 'notifications'
+  | 'settings';
 
 export const viewToPath = {
   home: '/',
@@ -45,9 +57,19 @@ export const viewToPath = {
   'parent-learning': '/parent/learning',
   'parent-ai': '/parent/ai',
   'admin-dashboard': '/admin'
+} as const;
+
+export type AppView = keyof typeof viewToPath;
+
+export const ROLE_HOME_VIEW: Record<UserRole, AppView> = {
+  student: 'student-dashboard',
+  teacher: 'teacher-dashboard',
+  parent: 'parent-dashboard',
+  school: 'school-portal',
+  admin: 'admin-dashboard'
 };
 
-export const adminTabToPath = {
+export const adminTabToPath: Partial<Record<AdminTab, string>> = {
   overview: '/admin',
   users: '/admin/users',
   students: '/admin/students',
@@ -60,7 +82,7 @@ export const adminTabToPath = {
   analytics: '/admin/analytics'
 };
 
-export const EXACT_PATH_ROUTES = {
+export const EXACT_PATH_ROUTES: Record<string, AppView> = {
   '/login/admin': 'login-admin',
   '/login': 'login',
   '/register': 'register',
@@ -89,7 +111,7 @@ export const EXACT_PATH_ROUTES = {
   '/parent/ai': 'parent-ai'
 };
 
-const ADMIN_TAB_BY_PATH = {
+const ADMIN_TAB_BY_PATH: Record<string, AdminTab> = {
   users: 'users',
   students: 'students',
   teachers: 'teachers',
@@ -103,22 +125,36 @@ const ADMIN_TAB_BY_PATH = {
   settings: 'settings'
 };
 
+export interface ResolvedRoute {
+  /** A known view, or the synthesised fallback for an unmatched path. */
+  view: string;
+  adminTab: AdminTab;
+  tutorId?: string;
+  sessionId?: string;
+}
+
+export interface StaticRouteEntry {
+  path: string;
+  view: AppView;
+}
+
 /**
  * Declarative route table for <Routes>: canonical view paths plus the
  * legacy aliases, de-duplicated by path. Parameterised routes
  * (/tutor/:id, /classroom/:id, /admin/:tab) are declared separately.
  */
-export const STATIC_ROUTE_ENTRIES = (() => {
-  const byPath = new Map();
-  for (const [view, path] of Object.entries(viewToPath)) byPath.set(path, view);
+export const STATIC_ROUTE_ENTRIES: StaticRouteEntry[] = (() => {
+  const byPath = new Map<string, AppView>();
+  for (const [view, path] of Object.entries(viewToPath)) byPath.set(path, view as AppView);
   for (const [path, view] of Object.entries(EXACT_PATH_ROUTES)) byPath.set(path, view);
   return [...byPath].map(([path, view]) => ({ path, view }));
 })();
 
-export const routeToView = (pathname) => {
+export const routeToView = (pathname: string): ResolvedRoute => {
   const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
-  if (EXACT_PATH_ROUTES[normalized]) {
-    return { view: EXACT_PATH_ROUTES[normalized], adminTab: 'overview' };
+  const exact = EXACT_PATH_ROUTES[normalized];
+  if (exact) {
+    return { view: exact, adminTab: 'overview' };
   }
 
   const tutorMatch = pathname.match(/^\/tutor\/(\d+)\/?$/);

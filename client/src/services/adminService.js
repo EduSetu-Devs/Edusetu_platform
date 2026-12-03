@@ -1,4 +1,4 @@
-﻿import apiClient from './api';
+import apiClient from './api';
 import { requestWithResult } from './httpHelper';
 
 // 1. Dashboard & System Metrics

@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { ArrowLeft, FileText, ShieldCheck } from 'lucide-react';
 
 const LAST_UPDATED = '1 November 2026';
@@ -12,11 +12,11 @@ const Section = ({ title, children }) => (
 
 const TermsPage = ({ onNavigateBack }) => {
   return (
-    <div className="max-w-3xl mx-auto my-6 px-4 ">
+    <div className="max-w-3xl mx-auto my-6 px-4 animate-fadeIn">
       <button
         type="button"
         onClick={onNavigateBack}
-        className="inline-flex items-center space-x-1.5 text-xs font-bold text-slate-600 hover:text-charcoal mb-5 transition-colors"
+        className="inline-flex items-center space-x-1.5 text-xs font-bold text-slate-600 hover:text-indigo-600 mb-5 transition-colors"
       >
         <ArrowLeft className="w-3.5 h-3.5" />
         <span>Back</span>
@@ -24,14 +24,14 @@ const TermsPage = ({ onNavigateBack }) => {
 
       <article className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm space-y-8">
         <header className="space-y-3 border-b border-slate-100 pb-6">
-          <div className="w-12 h-12 rounded-2xl bg-charcoal text-white flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
             <FileText className="w-6 h-6" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Terms of Service</h1>
           <p className="text-xs font-semibold text-slate-500">Last updated: {LAST_UPDATED}</p>
         </header>
 
-        <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-charcoal leading-relaxed">
+        <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 leading-relaxed">
           <strong>Launch notice:</strong> This is a working draft prepared for the EduSetu beta. It must be reviewed
           and finalized by qualified legal counsel before a public commercial launch.
         </div>
@@ -140,7 +140,7 @@ const TermsPage = ({ onNavigateBack }) => {
         </Section>
 
         <footer className="pt-6 border-t border-slate-100 flex items-start space-x-2 text-xs text-slate-500">
-          <ShieldCheck className="w-4 h-4 text-charcoal shrink-0 mt-0.5" />
+          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
           <span>
             Read our Privacy Policy to understand how account, academic, and communication data is handled.
           </span>
@@ -151,6 +151,3 @@ const TermsPage = ({ onNavigateBack }) => {
 };
 
 export default TermsPage;
-
-
-

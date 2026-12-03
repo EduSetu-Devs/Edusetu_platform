@@ -1,4 +1,4 @@
-﻿import apiClient from './api';
+import apiClient from './api';
 import { requestWithResult, buildQueryString } from './httpHelper';
 
 const trimValue = (value) => (typeof value === 'string' && value.trim() ? value.trim() : '');

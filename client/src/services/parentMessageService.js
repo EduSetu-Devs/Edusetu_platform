@@ -1,4 +1,4 @@
-﻿import apiClient from './api';
+import apiClient from './api';
 
 /**
  * Fetch all conversations for authenticated parent

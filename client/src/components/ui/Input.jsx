@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 
 export const Input = React.forwardRef(({
   label,
@@ -18,7 +18,7 @@ export const Input = React.forwardRef(({
     <div className="w-full space-y-1.5 text-left">
       {label && (
         <label htmlFor={inputId} className="block text-xs font-semibold text-slate-700">
-          {label} {required && <span className="text-charcoal">*</span>}
+          {label} {required && <span className="text-rose-500">*</span>}
         </label>
       )}
       <div className="relative rounded-xl shadow-2xs">
@@ -33,7 +33,11 @@ export const Input = React.forwardRef(({
           required={required}
           aria-invalid={!!error}
           aria-describedby={error ? errorId : undefined}
-          className={`w-fullrounded-xlborderbg-whitepx-3.5py-2.5text-smtext-slate-900placeholder:text-slate-400transition-colorsduration-150focus-visible:outline-nonefocus-visible:ring-2focus-visible:ring-indigo-500focus-visible:ring-offset-1disabled:bg-slate-50disabled:text-slate-500disabled:cursor-not-allowed${Icon?'pl-10':''}${IconRight?'pr-10':''}${error?'border-rose-400 text-charcoal focus-visible:ring-rose-500':'border-slate-200hover:border-slate-300'}${className}`}
+          className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1 disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed ${
+            Icon ? 'pl-10' : ''
+          } ${IconRight ? 'pr-10' : ''} ${
+            error ? 'border-rose-400 text-rose-900 focus-visible:ring-rose-500' : 'border-slate-200 hover:border-slate-300'
+          } ${className}`}
           {...props}
         />
         {IconRight && (
@@ -43,7 +47,7 @@ export const Input = React.forwardRef(({
         )}
       </div>
       {error ? (
-        <p id={errorId} className="text-xs text-charcoal font-medium pl-0.5">
+        <p id={errorId} className="text-xs text-rose-600 font-medium pl-0.5">
           {error}
         </p>
       ) : helperText ? (

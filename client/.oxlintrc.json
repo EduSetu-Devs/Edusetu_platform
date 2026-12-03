@@ -4,8 +4,13 @@
 		"react",
 		"oxc"
 	],
+	"ignorePatterns": [
+		"_backup_src/**",
+		"dist/**"
+	],
 	"rules": {
 		"react/rules-of-hooks": "error",
+		"react/jsx-no-undef": "error",
 		"react/only-export-components": [
 			"warn",
 			{

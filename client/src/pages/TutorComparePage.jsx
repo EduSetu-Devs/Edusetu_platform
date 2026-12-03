@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { compareTutors, sendTutorRequest } from '../services/tutorService';
 import {
@@ -112,7 +112,7 @@ const TutorComparePage = ({ compareList = [], setCompareList, onNavigate, onSele
     return (
       <div className="min-h-screen bg-slate-50 py-12 flex items-center justify-center">
         <div className="text-center space-y-4">
-          <div className="w-12 h-12 border-4 border-emerald-600 border-t-transparent rounded-full  mx-auto" />
+          <div className="w-12 h-12 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="text-sm font-semibold text-slate-600">Comparing tutor profiles...</p>
         </div>
       </div>
@@ -150,7 +150,7 @@ const TutorComparePage = ({ compareList = [], setCompareList, onNavigate, onSele
           <div>
             <button
               onClick={() => onNavigate('find-tutors')}
-              className="inline-flex items-center space-x-2 text-xs font-bold text-slate-600 hover:text-charcoal bg-white px-3.5 py-1.5 rounded-xl border border-slate-200 mb-2 transition-colors"
+              className="inline-flex items-center space-x-2 text-xs font-bold text-slate-600 hover:text-emerald-700 bg-white px-3.5 py-1.5 rounded-xl border border-slate-200 mb-2 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Tutors List</span>
@@ -187,13 +187,13 @@ const TutorComparePage = ({ compareList = [], setCompareList, onNavigate, onSele
                     <div className="space-y-3 relative">
                       <button
                         onClick={() => handleRemoveTutor(tutor.id)}
-                        className="absolute right-0 top-0 p-1 text-slate-400 hover:text-charcoal hover:bg-rose-50 rounded-lg"
+                        className="absolute right-0 top-0 p-1 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg"
                         title="Remove from comparison"
                       >
                         <X className="w-4 h-4" />
                       </button>
 
-                      <div className="w-16 h-16 rounded-2xl bg-coral text-white font-extrabold text-2xl flex items-center justify-center shadow-sm">
+                      <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-600 to-indigo-600 text-white font-extrabold text-2xl flex items-center justify-center shadow-sm">
                         {tutor.name?.charAt(0) || 'T'}
                       </div>
 
@@ -201,7 +201,7 @@ const TutorComparePage = ({ compareList = [], setCompareList, onNavigate, onSele
                         <div className="flex items-center space-x-1.5">
                           <h3 className="text-base font-bold text-slate-900">{tutor.name}</h3>
                           {tutor.isVerified && (
-                            <CheckCircle2 className="w-4 h-4 text-charcoal" title="Verified Tutor" />
+                            <CheckCircle2 className="w-4 h-4 text-emerald-600" title="Verified Tutor" />
                           )}
                         </div>
                         <p className="text-xs text-slate-500 line-clamp-1">{tutor.headline || 'Private Tutor'}</p>
@@ -233,13 +233,13 @@ const TutorComparePage = ({ compareList = [], setCompareList, onNavigate, onSele
               <tr className="border-b border-slate-100">
                 <td className="p-5 text-xs font-bold text-slate-700">
                   <div className="flex items-center space-x-2">
-                    <DollarSign className="w-4 h-4 text-charcoal" />
+                    <DollarSign className="w-4 h-4 text-emerald-600" />
                     <span>Hourly Fee</span>
                   </div>
                 </td>
                 {tutors.map((t) => (
                   <td key={t.id} className="p-5 text-sm font-extrabold text-slate-900">
-                    {t.hourlyRate > 0 ? `â‚¹${t.hourlyRate} / hr` : 'Contact for fee'}
+                    {t.hourlyRate > 0 ? `₹${t.hourlyRate} / hr` : 'Contact for fee'}
                   </td>
                 ))}
               </tr>
@@ -248,14 +248,14 @@ const TutorComparePage = ({ compareList = [], setCompareList, onNavigate, onSele
               <tr className="border-b border-slate-100 bg-slate-50/30">
                 <td className="p-5 text-xs font-bold text-slate-700">
                   <div className="flex items-center space-x-2">
-                    <Star className="w-4 h-4 text-charcoal fill-amber-500" />
+                    <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
                     <span>Rating & Reviews</span>
                   </div>
                 </td>
                 {tutors.map((t) => (
                   <td key={t.id} className="p-5">
-                    <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-amber-50 text-charcoal text-xs font-bold border border-amber-200/60">
-                      <Star className="w-3.5 h-3.5 fill-amber-500 text-charcoal" />
+                    <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200/60">
+                      <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
                       <span>{t.rating ? Number(t.rating).toFixed(1) : '5.0'}</span>
                       <span className="text-slate-400 font-normal">({t.reviewsCount || 0} reviews)</span>
                     </span>
@@ -267,7 +267,7 @@ const TutorComparePage = ({ compareList = [], setCompareList, onNavigate, onSele
               <tr className="border-b border-slate-100">
                 <td className="p-5 text-xs font-bold text-slate-700">
                   <div className="flex items-center space-x-2">
-                    <Award className="w-4 h-4 text-charcoal" />
+                    <Award className="w-4 h-4 text-blue-600" />
                     <span>Experience</span>
                   </div>
                 </td>
@@ -282,8 +282,8 @@ const TutorComparePage = ({ compareList = [], setCompareList, onNavigate, onSele
               <tr className="border-b border-slate-100 bg-slate-50/30">
                 <td className="p-5 text-xs font-bold text-slate-700">
                   <div className="flex items-center space-x-2">
-                    <Sparkles className="w-4 h-4 text-charcoal" />
-                    <span>Teaching Mode </span>
+                    <Sparkles className="w-4 h-4 text-purple-600" />
+                    <span>Teaching Mode</span>
                   </div>
                 </td>
                 {tutors.map((t) => (
@@ -312,7 +312,7 @@ const TutorComparePage = ({ compareList = [], setCompareList, onNavigate, onSele
               <tr className="border-b border-slate-100 bg-slate-50/30">
                 <td className="p-5 text-xs font-bold text-slate-700">
                   <div className="flex items-center space-x-2">
-                    <BookOpen className="w-4 h-4 text-charcoal" />
+                    <BookOpen className="w-4 h-4 text-indigo-600" />
                     <span>Subjects Taught</span>
                   </div>
                 </td>
@@ -323,7 +323,7 @@ const TutorComparePage = ({ compareList = [], setCompareList, onNavigate, onSele
                         t.subjects.map((s, idx) => (
                           <span
                             key={idx}
-                            className="px-2 py-0.5 rounded-md bg-emerald-50 text-charcoal text-[11px] font-semibold border border-emerald-100"
+                            className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-[11px] font-semibold border border-emerald-100"
                           >
                             {typeof s === 'string' ? s : s.subjectName}
                           </span>
@@ -340,7 +340,7 @@ const TutorComparePage = ({ compareList = [], setCompareList, onNavigate, onSele
               <tr className="border-b border-slate-100">
                 <td className="p-5 text-xs font-bold text-slate-700">
                   <div className="flex items-center space-x-2">
-                    <GraduationCap className="w-4 h-4 text-charcoal" />
+                    <GraduationCap className="w-4 h-4 text-indigo-600" />
                     <span>Qualifications</span>
                   </div>
                 </td>
@@ -356,14 +356,14 @@ const TutorComparePage = ({ compareList = [], setCompareList, onNavigate, onSele
               <tr>
                 <td className="p-5 text-xs font-bold text-slate-700">
                   <div className="flex items-center space-x-2">
-                    <CheckCircle2 className="w-4 h-4 text-charcoal" />
-                    <span>Verification      </span>
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <span>Verification</span>
                   </div>
                 </td>
                 {tutors.map((t) => (
                   <td key={t.id} className="p-5">
                     {t.isVerified ? (
-                      <span className="inline-flex items-center space-x-1 text-charcoal text-xs font-bold">
+                      <span className="inline-flex items-center space-x-1 text-emerald-700 text-xs font-bold">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Verified by EduSetu</span>
                       </span>
@@ -381,7 +381,7 @@ const TutorComparePage = ({ compareList = [], setCompareList, onNavigate, onSele
         {/* Request Modal */}
         {requestModalTutor && (
           <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200  zoom-in-95">
+            <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 animate-in zoom-in-95">
               <div className="flex items-start justify-between pb-4 border-b border-slate-100 mb-5">
                 <div>
                   <h3 className="text-base font-bold text-slate-900">Request Tutoring Sessions</h3>
@@ -397,7 +397,11 @@ const TutorComparePage = ({ compareList = [], setCompareList, onNavigate, onSele
 
               {requestFeedback && (
                 <div
-                  className={`p-3rounded-xlmb-4text-xsfont-semibold${requestFeedback.type==='success'?'bg-emerald-50 text-charcoal border border-emerald-200':'bg-rose-50 text-charcoal border border-rose-200'}`}
+                  className={`p-3 rounded-xl mb-4 text-xs font-semibold ${
+                    requestFeedback.type === 'success'
+                      ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                      : 'bg-rose-50 text-rose-800 border border-rose-200'
+                  }`}
                 >
                   {requestFeedback.message}
                 </div>
@@ -436,13 +440,13 @@ const TutorComparePage = ({ compareList = [], setCompareList, onNavigate, onSele
                       onChange={(e) => setRequestForm({ ...requestForm, preferredMode: e.target.value })}
                       className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 bg-white"
                     >
-                      <option value="online"> Online</option>
-                      <option value="offline"> Offline / Home</option>
-                      <option value="both">âœ¨ Hybrid</option>
+                      <option value="online">🌐 Online</option>
+                      <option value="offline">🏡 Offline / Home</option>
+                      <option value="both">✨ Hybrid</option>
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">Budget (â‚¹/hr)</label>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">Budget (₹/hr)</label>
                     <input
                       type="number"
                       placeholder="e.g. 500"
@@ -503,6 +507,3 @@ const TutorComparePage = ({ compareList = [], setCompareList, onNavigate, onSele
 };
 
 export default TutorComparePage;
-
-
-

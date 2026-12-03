@@ -1,4 +1,4 @@
-﻿import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback } from 'react';
 import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
 
 const ToastContext = createContext(null);
@@ -38,12 +38,20 @@ export const ToastProvider = ({ children }) => {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`pointer-events-autorounded-xlp-3.5shadow-lgbordertext-smflexitems-startgap-3transition-allduration-200${t.type==='success'?'bg-emerald-50border-emerald-200text-[#0F172A]':t.type==='error'?'bg-rose-50border-rose-200text-[#0F172A]':t.type==='warning'?'bg-amber-50border-amber-200text-[#0F172A]':'bg-whiteborder-slate-200text-slate-800'}`}
+            className={`pointer-events-auto rounded-xl p-3.5 shadow-lg border text-sm flex items-start gap-3 transition-all duration-200 animate-fade-up ${
+              t.type === 'success'
+                ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                : t.type === 'error'
+                ? 'bg-rose-50 border-rose-200 text-rose-900'
+                : t.type === 'warning'
+                ? 'bg-amber-50 border-amber-200 text-amber-900'
+                : 'bg-white border-slate-200 text-slate-800'
+            }`}
           >
-            {t.type === 'success' && <CheckCircle2 className="w-5 h-5 text-charcoal shrink-0 mt-0.5" />}
-            {t.type === 'error' && <AlertCircle className="w-5 h-5 text-charcoal shrink-0 mt-0.5" />}
-            {t.type === 'warning' && <AlertCircle className="w-5 h-5 text-charcoal shrink-0 mt-0.5" />}
-            {t.type === 'info' && <Info className="w-5 h-5 text-charcoal shrink-0 mt-0.5" />}
+            {t.type === 'success' && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />}
+            {t.type === 'error' && <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />}
+            {t.type === 'warning' && <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />}
+            {t.type === 'info' && <Info className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />}
 
             <div className="flex-1 min-w-0">
               {t.title && <h4 className="font-semibold text-xs leading-4 mb-0.5">{t.title}</h4>}
@@ -77,6 +85,3 @@ export const useToast = () => {
   }
   return ctx;
 };
-
-
-

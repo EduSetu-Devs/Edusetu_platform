@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   getMyStudents,
   getStudentDetails,
@@ -30,13 +30,13 @@ import {
 } from 'lucide-react';
 
 const gradeBadgeColors = {
-  'A+': 'bg-coral text-charcoal border-purple-200',
-  'A': 'bg-blue-100 text-charcoal border-blue-200',
-  'B+': 'bg-emerald-100 text-charcoal border-emerald-200',
-  'B': 'bg-teal-100 text-charcoal border-teal-200',
-  'C': 'bg-amber-100 text-charcoal border-amber-200',
+  'A+': 'bg-purple-100 text-purple-800 border-purple-200',
+  'A': 'bg-blue-100 text-blue-800 border-blue-200',
+  'B+': 'bg-emerald-100 text-emerald-800 border-emerald-200',
+  'B': 'bg-teal-100 text-teal-800 border-teal-200',
+  'C': 'bg-amber-100 text-amber-800 border-amber-200',
   'D': 'bg-orange-100 text-orange-800 border-orange-200',
-  'F': 'bg-rose-100 text-charcoal border-rose-200',
+  'F': 'bg-rose-100 text-rose-800 border-rose-200',
   'N/A': 'bg-slate-100 text-slate-700 border-slate-200'
 };
 
@@ -122,7 +122,7 @@ const TeacherStudents = ({ onNavigateBack }) => {
         <div className="space-y-1">
           <button
             onClick={onNavigateBack}
-            className="inline-flex items-center space-x-1.5 text-xs font-semibold text-charcoal hover:text-charcoal transition-colors mb-1"
+            className="inline-flex items-center space-x-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition-colors mb-1"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Faculty Dashboard</span>
@@ -131,7 +131,7 @@ const TeacherStudents = ({ onNavigateBack }) => {
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
               My Students Roster
             </h1>
-            <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-charcoal text-white border border-indigo-200">
+            <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
               {students.length} Enrolled
             </span>
           </div>
@@ -145,7 +145,7 @@ const TeacherStudents = ({ onNavigateBack }) => {
 
         {/* Classroom Badge */}
         <div className="flex items-center space-x-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 shadow-xs">
-          <Users className="w-5 h-5 text-charcoal" />
+          <Users className="w-5 h-5 text-indigo-600" />
           <div className="text-xs">
             <p className="text-slate-400 font-bold uppercase tracking-wider text-[10px]">Authorized Scope</p>
             <p className="font-bold text-slate-800">
@@ -179,7 +179,7 @@ const TeacherStudents = ({ onNavigateBack }) => {
 
         <button
           onClick={() => fetchStudents(searchTerm)}
-          className="w-full sm:w-auto px-5 py-2.5 bg-charcoal hover:bg-charcoal text-white font-semibold text-xs rounded-xl shadow-xs transition-all flex items-center justify-center space-x-1.5 shrink-0"
+          className="w-full sm:w-auto px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow-xs transition-all flex items-center justify-center space-x-1.5 shrink-0"
         >
           <Search className="w-3.5 h-3.5" />
           <span>Search</span>
@@ -188,7 +188,7 @@ const TeacherStudents = ({ onNavigateBack }) => {
 
       {/* Error Feedback */}
       {errorMessage && (
-        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-charcoal text-xs flex items-center space-x-2">
+        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center space-x-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{errorMessage}</span>
         </div>
@@ -198,7 +198,7 @@ const TeacherStudents = ({ onNavigateBack }) => {
       <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
         {isLoading ? (
           <div className="p-12 text-center space-y-3">
-            <Loader2 className="w-8 h-8 text-charcoal mx-auto" />
+            <Loader2 className="w-8 h-8 text-indigo-600 animate-spin mx-auto" />
             <p className="text-xs text-slate-500 font-medium">Loading classroom roster...</p>
           </div>
         ) : students.length === 0 ? (
@@ -240,7 +240,7 @@ const TeacherStudents = ({ onNavigateBack }) => {
                     </td>
                     <td className="py-3.5 px-4">
                       <div className="flex items-center space-x-2.5">
-                        <div className="w-8 h-8 rounded-full bg-coral text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 to-blue-500 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
                           {student.name.charAt(0).toUpperCase()}
                         </div>
                         <div>
@@ -249,7 +249,7 @@ const TeacherStudents = ({ onNavigateBack }) => {
                         </div>
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 font-mono font-semibold text-charcoal">
+                    <td className="py-3.5 px-4 font-mono font-semibold text-indigo-600">
                       {student.studentId}
                     </td>
                     <td className="py-3.5 px-4 text-slate-600 truncate max-w-[160px]">
@@ -261,7 +261,7 @@ const TeacherStudents = ({ onNavigateBack }) => {
                     <td className="py-3.5 px-4 text-right">
                       <button
                         onClick={() => handleOpenStudentDetail(student)}
-                        className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-charcoal hover:bg-charcoal text-white font-semibold text-xs transition-colors shadow-xs"
+                        className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-xs transition-colors shadow-xs"
                       >
                         <UserCheck className="w-3.5 h-3.5" />
                         <span>View Profile & Analytics</span>
@@ -277,18 +277,18 @@ const TeacherStudents = ({ onNavigateBack }) => {
 
       {/* STUDENT DETAIL & ACADEMIC SUMMARY MODAL */}
       {selectedStudent && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs ">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
           <div className="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
             
             {/* Modal Header */}
-            <div className="p-6 bg-coral text-white flex items-center justify-between shrink-0">
+            <div className="p-6 bg-gradient-to-r from-indigo-700 to-blue-700 text-white flex items-center justify-between shrink-0">
               <div className="flex items-center space-x-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-white text-charcoal flex items-center justify-center font-bold text-xl shadow-md">
+                <div className="w-12 h-12 rounded-2xl bg-white text-indigo-700 flex items-center justify-center font-bold text-xl shadow-md">
                   {selectedStudent.name.charAt(0).toUpperCase()}
                 </div>
                 <div>
                   <h3 className="text-lg font-black tracking-tight">{selectedStudent.name}</h3>
-                  <p className="text-xs text-charcoal font-mono">
+                  <p className="text-xs text-indigo-200 font-mono">
                     ID: {selectedStudent.studentId} • Roll: {selectedStudent.rollNumber || 'N/A'} • {selectedStudent.className} ({selectedStudent.section})
                   </p>
                 </div>
@@ -305,28 +305,36 @@ const TeacherStudents = ({ onNavigateBack }) => {
             <div className="flex items-center space-x-2 px-6 pt-3 pb-2 border-b border-slate-100 bg-slate-50 text-xs font-semibold shrink-0">
               <button
                 onClick={() => setActiveTab('overview')}
-                className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${activeTab==='overview'?'bg-charcoal text-white shadow-xs':'text-slate-600hover:text-[#0F172A]'}`}
+                className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${
+                  activeTab === 'overview' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:text-indigo-600'
+                }`}
               >
                 <GraduationCap className="w-3.5 h-3.5" />
                 <span>Overview</span>
               </button>
               <button
                 onClick={() => setActiveTab('attendance')}
-                className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${activeTab==='attendance'?'bg-emerald-600text-whiteshadow-xs':'text-slate-600hover:text-[#0F172A]'}`}
+                className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${
+                  activeTab === 'attendance' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600 hover:text-emerald-600'
+                }`}
               >
                 <CalendarCheck className="w-3.5 h-3.5" />
                 <span>Attendance ({studentAttendance?.percentage ?? 0}%)</span>
               </button>
               <button
                 onClick={() => setActiveTab('marks')}
-                className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${activeTab==='marks'?'bg-coral text-white shadow-xs':'text-slate-600hover:text-[#0F172A]'}`}
+                className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${
+                  activeTab === 'marks' ? 'bg-purple-600 text-white shadow-xs' : 'text-slate-600 hover:text-purple-600'
+                }`}
               >
                 <Award className="w-3.5 h-3.5" />
                 <span>Marks & Performance ({studentMarks?.overallGrade ?? 'N/A'})</span>
               </button>
               <button
                 onClick={() => setActiveTab('homework')}
-                className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${activeTab==='homework'?'bg-blue-600text-whiteshadow-xs':'text-slate-600hover:text-[#0F172A]'}`}
+                className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${
+                  activeTab === 'homework' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 hover:text-blue-600'
+                }`}
               >
                 <ClipboardList className="w-3.5 h-3.5" />
                 <span>Homework ({studentHomework?.submitted ?? 0}/{studentHomework?.totalAssignments ?? 0})</span>
@@ -337,7 +345,7 @@ const TeacherStudents = ({ onNavigateBack }) => {
             <div className="p-6 overflow-y-auto space-y-6 flex-grow text-xs">
               {isDetailLoading ? (
                 <div className="py-12 text-center space-y-3">
-                  <Loader2 className="w-8 h-8 text-charcoal mx-auto" />
+                  <Loader2 className="w-8 h-8 text-indigo-600 animate-spin mx-auto" />
                   <p className="text-slate-500 font-medium">Fetching academic analytics...</p>
                 </div>
               ) : (
@@ -351,25 +359,25 @@ const TeacherStudents = ({ onNavigateBack }) => {
                         {/* Attendance Card */}
                         <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
                           <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-charcoal">Attendance</span>
-                            <CalendarCheck className="w-4 h-4 text-charcoal" />
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Attendance</span>
+                            <CalendarCheck className="w-4 h-4 text-emerald-600" />
                           </div>
-                          <p className="text-2xl font-black text-charcoal mt-2">
+                          <p className="text-2xl font-black text-emerald-900 mt-2">
                             {studentAttendance?.percentage ?? 0}%
                           </p>
-                          <p className="text-[11px] text-charcoal mt-0.5">
+                          <p className="text-[11px] text-emerald-700 mt-0.5">
                             {studentAttendance?.present ?? 0} present of {studentAttendance?.totalClasses ?? 0} total classes
                           </p>
                         </div>
 
                         {/* Marks GPA Card */}
-                        <div className="p-4 rounded-2xl bg-coral border border-purple-200">
+                        <div className="p-4 rounded-2xl bg-purple-50 border border-purple-200">
                           <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-charcoal">Academic Score</span>
-                            <Award className="w-4 h-4 text-charcoal" />
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-purple-800">Academic Score</span>
+                            <Award className="w-4 h-4 text-purple-600" />
                           </div>
                           <div className="flex items-baseline space-x-2 mt-2">
-                            <span className="text-2xl font-black text-charcoal">
+                            <span className="text-2xl font-black text-purple-900">
                               {studentMarks?.overallPercentage ?? 0}%
                             </span>
                             <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase border ${
@@ -378,7 +386,7 @@ const TeacherStudents = ({ onNavigateBack }) => {
                               Grade {studentMarks?.overallGrade || 'N/A'}
                             </span>
                           </div>
-                          <p className="text-[11px] text-charcoal mt-0.5">
+                          <p className="text-[11px] text-purple-700 mt-0.5">
                             {studentMarks?.totalExams ?? 0} evaluation tests recorded
                           </p>
                         </div>
@@ -386,13 +394,13 @@ const TeacherStudents = ({ onNavigateBack }) => {
                         {/* Homework Submissions Card */}
                         <div className="p-4 rounded-2xl bg-blue-50 border border-blue-200">
                           <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-charcoal">Assignments</span>
-                            <ClipboardList className="w-4 h-4 text-charcoal" />
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-blue-800">Assignments</span>
+                            <ClipboardList className="w-4 h-4 text-blue-600" />
                           </div>
-                          <p className="text-2xl font-black text-charcoal mt-2">
+                          <p className="text-2xl font-black text-blue-900 mt-2">
                             {studentHomework?.submitted ?? 0} / {studentHomework?.totalAssignments ?? 0}
                           </p>
-                          <p className="text-[11px] text-charcoal mt-0.5">
+                          <p className="text-[11px] text-blue-700 mt-0.5">
                             {studentHomework?.pending ?? 0} pending assignments
                           </p>
                         </div>
@@ -437,16 +445,16 @@ const TeacherStudents = ({ onNavigateBack }) => {
                           <p className="text-lg font-black text-slate-800 mt-1">{studentAttendance?.totalClasses ?? 0}</p>
                         </div>
                         <div className="p-3 bg-emerald-50 border border-emerald-100 rounded-xl">
-                          <p className="text-[10px] uppercase font-bold text-charcoal">Present</p>
-                          <p className="text-lg font-black text-charcoal mt-1">{studentAttendance?.present ?? 0}</p>
+                          <p className="text-[10px] uppercase font-bold text-emerald-600">Present</p>
+                          <p className="text-lg font-black text-emerald-700 mt-1">{studentAttendance?.present ?? 0}</p>
                         </div>
                         <div className="p-3 bg-rose-50 border border-rose-100 rounded-xl">
-                          <p className="text-[10px] uppercase font-bold text-charcoal">Absent</p>
-                          <p className="text-lg font-black text-charcoal mt-1">{studentAttendance?.absent ?? 0}</p>
+                          <p className="text-[10px] uppercase font-bold text-rose-600">Absent</p>
+                          <p className="text-lg font-black text-rose-700 mt-1">{studentAttendance?.absent ?? 0}</p>
                         </div>
                         <div className="p-3 bg-amber-50 border border-amber-100 rounded-xl">
-                          <p className="text-[10px] uppercase font-bold text-charcoal">Late / Leave</p>
-                          <p className="text-lg font-black text-charcoal mt-1">
+                          <p className="text-[10px] uppercase font-bold text-amber-600">Late / Leave</p>
+                          <p className="text-lg font-black text-amber-700 mt-1">
                             {(studentAttendance?.late ?? 0) + (studentAttendance?.leave ?? 0)}
                           </p>
                         </div>
@@ -473,9 +481,9 @@ const TeacherStudents = ({ onNavigateBack }) => {
                         <p className="text-[11px] text-slate-500">
                           Minimum required standard is 75%. Current status:{' '}
                           {(studentAttendance?.percentage ?? 0) >= 75 ? (
-                            <strong className="text-charcoal">Good Standing</strong>
+                            <strong className="text-emerald-600">Good Standing</strong>
                           ) : (
-                            <strong className="text-charcoal">Below Threshold</strong>
+                            <strong className="text-rose-600">Below Threshold</strong>
                           )}
                         </p>
                       </div>
@@ -486,17 +494,17 @@ const TeacherStudents = ({ onNavigateBack }) => {
                   {activeTab === 'marks' && (
                     <div className="space-y-4">
                       {/* Overall GPA Banner */}
-                      <div className="p-4 rounded-2xl bg-coral border border-purple-200 flex items-center justify-between">
+                      <div className="p-4 rounded-2xl bg-purple-50 border border-purple-200 flex items-center justify-between">
                         <div>
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-charcoal">Cumulative Performance</p>
-                          <p className="text-2xl font-black text-charcoal mt-1">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-purple-700">Cumulative Performance</p>
+                          <p className="text-2xl font-black text-purple-900 mt-1">
                             {studentMarks?.overallPercentage ?? 0}% • Grade {studentMarks?.overallGrade || 'N/A'}
                           </p>
-                          <p className="text-[11px] text-charcoal">
+                          <p className="text-[11px] text-purple-700">
                             Total Points: {studentMarks?.totalObtainedMarks ?? 0} / {studentMarks?.totalMaxMarks ?? 0}
                           </p>
                         </div>
-                        <Award className="w-10 h-10 text-charcoal" />
+                        <Award className="w-10 h-10 text-purple-600" />
                       </div>
 
                       {/* Subject Progress Cards */}
@@ -520,7 +528,7 @@ const TeacherStudents = ({ onNavigateBack }) => {
                               </div>
                               <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
                                 <div
-                                  className="h-full bg-coral rounded-full"
+                                  className="h-full bg-purple-600 rounded-full"
                                   style={{ width: `${sub.percentage}%` }}
                                 ></div>
                               </div>
@@ -542,12 +550,12 @@ const TeacherStudents = ({ onNavigateBack }) => {
                           <p className="text-lg font-black text-slate-800 mt-1">{studentHomework?.totalAssignments ?? 0}</p>
                         </div>
                         <div className="p-3 bg-emerald-50 border border-emerald-100 rounded-xl">
-                          <p className="text-[10px] uppercase font-bold text-charcoal">Submitted</p>
-                          <p className="text-lg font-black text-charcoal mt-1">{studentHomework?.submitted ?? 0}</p>
+                          <p className="text-[10px] uppercase font-bold text-emerald-600">Submitted</p>
+                          <p className="text-lg font-black text-emerald-700 mt-1">{studentHomework?.submitted ?? 0}</p>
                         </div>
                         <div className="p-3 bg-amber-50 border border-amber-100 rounded-xl">
-                          <p className="text-[10px] uppercase font-bold text-charcoal">Pending</p>
-                          <p className="text-lg font-black text-charcoal mt-1">{studentHomework?.pending ?? 0}</p>
+                          <p className="text-[10px] uppercase font-bold text-amber-600">Pending</p>
+                          <p className="text-lg font-black text-amber-700 mt-1">{studentHomework?.pending ?? 0}</p>
                         </div>
                       </div>
 
@@ -562,7 +570,9 @@ const TeacherStudents = ({ onNavigateBack }) => {
                                   <p className="font-bold text-slate-900">{sub.homeworkTitle}</p>
                                   <p className="text-[11px] text-slate-500">{sub.subject}</p>
                                 </div>
-                                <span className={`text-[10px]px-2py-0.5rounded-fullfont-bolduppercase${sub.status==='submitted'?'bg-emerald-100text-[#0F172A]':'bg-amber-100text-[#0F172A]'}`}>
+                                <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${
+                                  sub.status === 'submitted' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                                }`}>
                                   {sub.status}
                                 </span>
                               </div>
@@ -597,6 +607,3 @@ const TeacherStudents = ({ onNavigateBack }) => {
 };
 
 export default TeacherStudents;
-
-
-

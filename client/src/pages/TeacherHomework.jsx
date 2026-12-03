@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   getTeacherProfile,
   getMyHomework,
@@ -39,17 +39,17 @@ import {
 } from 'lucide-react';
 
 const statusBadgeStyles = {
-  active: 'bg-emerald-100 text-charcoal border-emerald-200',
+  active: 'bg-emerald-100 text-emerald-800 border-emerald-200',
   closed: 'bg-slate-100 text-slate-700 border-slate-200',
-  draft: 'bg-amber-100 text-charcoal border-amber-200'
+  draft: 'bg-amber-100 text-amber-800 border-amber-200'
 };
 
 const submissionBadgeStyles = {
-  submitted: 'bg-emerald-50 text-charcoal border-emerald-200 ring-1 ring-emerald-500/20',
-  late: 'bg-amber-50 text-charcoal border-amber-200 ring-1 ring-amber-500/20',
+  submitted: 'bg-emerald-50 text-emerald-700 border-emerald-200 ring-1 ring-emerald-500/20',
+  late: 'bg-amber-50 text-amber-800 border-amber-200 ring-1 ring-amber-500/20',
   pending: 'bg-slate-100 text-slate-600 border-slate-200',
   not_submitted: 'bg-slate-100 text-slate-600 border-slate-200',
-  reviewed: 'bg-blue-50 text-charcoal border-blue-200 ring-1 ring-blue-500/20'
+  reviewed: 'bg-blue-50 text-blue-700 border-blue-200 ring-1 ring-blue-500/20'
 };
 
 const formatFileSize = (size) => {
@@ -378,7 +378,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
         <div className="space-y-1">
           <button
             onClick={onNavigateBack}
-            className="inline-flex items-center space-x-1.5 text-xs font-semibold text-charcoal hover:text-charcoal transition-colors mb-1"
+            className="inline-flex items-center space-x-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition-colors mb-1"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Faculty Dashboard</span>
@@ -387,7 +387,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
               Homework & Assignment Hub
             </h1>
-            <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-charcoal text-white border border-indigo-200">
+            <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
               Classroom Assignments
             </span>
           </div>
@@ -401,7 +401,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
 
         <button
           onClick={() => setIsCreateOpen(true)}
-          className="px-5 py-2.5 bg-charcoal hover:bg-charcoal text-white font-semibold text-xs rounded-2xl shadow-md shadow-indigo-500/20 transition-all flex items-center justify-center space-x-1.5 shrink-0"
+          className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-2xl shadow-md shadow-indigo-500/20 transition-all flex items-center justify-center space-x-1.5 shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Create New Assignment</span>
@@ -410,11 +410,15 @@ const TeacherHomework = ({ onNavigateBack }) => {
 
       {/* Feedback Banner */}
       {feedback && (
-        <div className={`p-4rounded-2xlbordertext-xssm:text-smflexitems-centerspace-x-3transition-all${feedback.type==='success'?'bg-emerald-50border-emerald-200text-[#0F172A]':'bg-rose-50border-rose-200text-[#0F172A]'}`}>
+        <div className={`p-4 rounded-2xl border text-xs sm:text-sm flex items-center space-x-3 transition-all animate-fadeIn ${
+          feedback.type === 'success'
+            ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+            : 'bg-rose-50 border-rose-200 text-rose-900'
+        }`}>
           {feedback.type === 'success' ? (
-            <CheckCircle2 className="w-5 h-5 text-charcoal shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
           ) : (
-            <AlertCircle className="w-5 h-5 text-charcoal shrink-0" />
+            <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
           )}
           <span className="font-semibold">{feedback.message}</span>
         </div>
@@ -429,18 +433,18 @@ const TeacherHomework = ({ onNavigateBack }) => {
         </div>
 
         <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-charcoal">Active Tasks</p>
-          <p className="text-2xl font-black text-charcoal mt-1">{activeHw}</p>
+          <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Active Tasks</p>
+          <p className="text-2xl font-black text-emerald-900 mt-1">{activeHw}</p>
         </div>
 
         <div className="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-charcoal">Total Submissions</p>
-          <p className="text-2xl font-black text-charcoal mt-1">{totalSubmissionsCount}</p>
+          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-800">Total Submissions</p>
+          <p className="text-2xl font-black text-blue-900 mt-1">{totalSubmissionsCount}</p>
         </div>
 
         <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-charcoal">Pending Solutions</p>
-          <p className="text-2xl font-black text-charcoal mt-1">{totalPendingCount}</p>
+          <p className="text-[10px] font-bold uppercase tracking-wider text-amber-800">Pending Solutions</p>
+          <p className="text-2xl font-black text-amber-900 mt-1">{totalPendingCount}</p>
         </div>
 
       </div>
@@ -510,7 +514,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
       <div className="space-y-4">
         {isLoading ? (
           <div className="p-12 text-center bg-white rounded-3xl border border-slate-200 space-y-3">
-            <Loader2 className="w-8 h-8 text-charcoal mx-auto" />
+            <Loader2 className="w-8 h-8 text-indigo-600 animate-spin mx-auto" />
             <p className="text-xs text-slate-500 font-medium">Loading homework assignments...</p>
           </div>
         ) : homeworkList.length === 0 ? (
@@ -534,7 +538,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
                 {/* Header */}
                 <div className="space-y-2">
                   <div className="flex items-start justify-between gap-2">
-                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-charcoal text-white border border-indigo-200">
+                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
                       {hw.subject}
                     </span>
                     <span className={`text-[10px] px-2.5 py-0.5 rounded-full font-bold uppercase border ${
@@ -566,13 +570,13 @@ const TeacherHomework = ({ onNavigateBack }) => {
                   <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100 space-y-1.5">
                     <div className="flex items-center justify-between text-[11px] font-semibold text-slate-700">
                       <span>Submissions Completed</span>
-                      <span className="text-charcoal font-bold">
+                      <span className="text-indigo-600 font-bold">
                         {(hw.submitted || 0) + (hw.late || 0)} / {hw.totalStudents || 0}
                       </span>
                     </div>
                     <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
                       <div
-                        className="h-full bg-charcoal rounded-full transition-all"
+                        className="h-full bg-indigo-600 rounded-full transition-all"
                         style={{
                           width: `${
                             hw.totalStudents > 0
@@ -588,7 +592,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
                   <div className="flex items-center justify-between pt-1">
                     <button
                       onClick={() => handleOpenSubmissions(hw)}
-                      className="px-4 py-2 bg-charcoal hover:bg-charcoal text-white font-bold text-xs rounded-xl shadow-xs transition-colors flex items-center space-x-1.5"
+                      className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors flex items-center space-x-1.5"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>View Submissions</span>
@@ -598,14 +602,14 @@ const TeacherHomework = ({ onNavigateBack }) => {
                       <button
                         onClick={() => setEditingHomework({ ...hw })}
                         title="Edit Assignment"
-                        className="p-2 text-slate-500 hover:text-charcoal hover:bg-slate-100 rounded-xl transition-colors"
+                        className="p-2 text-slate-500 hover:text-indigo-600 hover:bg-slate-100 rounded-xl transition-colors"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
                       </button>
                       <button
                         onClick={() => setDeletingHomework(hw)}
                         title="Delete Assignment"
-                        className="p-2 text-slate-400 hover:text-charcoal hover:bg-rose-50 rounded-xl transition-colors"
+                        className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -622,12 +626,12 @@ const TeacherHomework = ({ onNavigateBack }) => {
 
       {/* CREATE HOMEWORK MODAL */}
       {isCreateOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs ">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-6">
             
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center space-x-2">
-                <Plus className="w-5 h-5 text-charcoal" />
+                <Plus className="w-5 h-5 text-indigo-600" />
                 <h3 className="text-base font-black text-slate-900">Create New Homework Assignment</h3>
               </div>
               <button
@@ -643,7 +647,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
               {/* Read-Only Classroom Scope */}
               <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between">
                 <span className="text-slate-500 font-medium">Assigned Class & Section:</span>
-                <span className="font-bold text-charcoal">
+                <span className="font-bold text-indigo-600">
                   {profile?.className || 'Class 10'} • Section {profile?.section || 'A'}
                 </span>
               </div>
@@ -735,11 +739,11 @@ const TeacherHomework = ({ onNavigateBack }) => {
                 <button
                   type="submit"
                   disabled={isCreating}
-                  className="px-5 py-2.5 bg-charcoal hover:bg-charcoal text-white font-semibold text-xs rounded-xl shadow-md shadow-indigo-500/20 transition-all flex items-center space-x-1.5 disabled:opacity-50"
+                  className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow-md shadow-indigo-500/20 transition-all flex items-center space-x-1.5 disabled:opacity-50"
                 >
                   {isCreating ? (
                     <>
-                      <Loader2 className="w-3.5 h-3.5 " />
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
                       <span>Publishing...</span>
                     </>
                   ) : (
@@ -759,12 +763,12 @@ const TeacherHomework = ({ onNavigateBack }) => {
 
       {/* EDIT HOMEWORK MODAL */}
       {editingHomework && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs ">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-6">
             
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center space-x-2">
-                <Edit3 className="w-5 h-5 text-charcoal" />
+                <Edit3 className="w-5 h-5 text-indigo-600" />
                 <h3 className="text-base font-black text-slate-900">Edit Homework Assignment</h3>
               </div>
               <button
@@ -847,17 +851,17 @@ const TeacherHomework = ({ onNavigateBack }) => {
                 <button
                   type="submit"
                   disabled={isUpdating}
-                  className="px-5 py-2.5 bg-charcoal hover:bg-charcoal text-white font-semibold text-xs rounded-xl shadow-md shadow-indigo-500/20 transition-all flex items-center space-x-1.5 disabled:opacity-50"
+                  className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow-md shadow-indigo-500/20 transition-all flex items-center space-x-1.5 disabled:opacity-50"
                 >
                   {isUpdating ? (
                     <>
-                      <Loader2 className="w-3.5 h-3.5 " />
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
                       <span>Updating...</span>
                     </>
                   ) : (
                     <>
                       <Save className="w-3.5 h-3.5" />
-                      <span>Save Changes </span>
+                      <span>Save Changes</span>
                     </>
                   )}
                 </button>
@@ -871,9 +875,9 @@ const TeacherHomework = ({ onNavigateBack }) => {
 
       {/* DELETE CONFIRMATION MODAL */}
       {deletingHomework && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs ">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
           <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4 text-xs">
-            <div className="w-12 h-12 rounded-2xl bg-rose-50 text-charcoal flex items-center justify-center border border-rose-200 mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center border border-rose-200 mx-auto">
               <Trash2 className="w-6 h-6" />
             </div>
             <div className="text-center space-y-1">
@@ -905,25 +909,25 @@ const TeacherHomework = ({ onNavigateBack }) => {
 
       {/* COMPREHENSIVE SUBMISSIONS REVIEW MODAL */}
       {selectedHomeworkSubmissions && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs ">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
           <div className="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
             
             {/* Modal Header */}
-            <div className="p-6 bg-coral text-white flex items-center justify-between shrink-0">
+            <div className="p-6 bg-gradient-to-r from-indigo-700 via-indigo-800 to-blue-800 text-white flex items-center justify-between shrink-0">
               <div className="space-y-1">
                 <div className="flex items-center space-x-2">
                   <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 uppercase tracking-wider">
                     {selectedHomeworkSubmissions.subject}
                   </span>
-                  <span className="text-[11px] text-charcoal">
+                  <span className="text-[11px] text-indigo-200">
                     Class: <strong>{selectedHomeworkSubmissions.className} {selectedHomeworkSubmissions.section ? `(${selectedHomeworkSubmissions.section})` : ''}</strong>
                   </span>
-                  <span className="text-[11px] text-charcoal">
+                  <span className="text-[11px] text-amber-200">
                     • Due: <strong>{selectedHomeworkSubmissions.dueDate}</strong>
                   </span>
                 </div>
                 <h3 className="text-xl font-black tracking-tight">{selectedHomeworkSubmissions.title}</h3>
-                <p className="text-xs text-charcoal/90 line-clamp-1">{selectedHomeworkSubmissions.description}</p>
+                <p className="text-xs text-indigo-200/90 line-clamp-1">{selectedHomeworkSubmissions.description}</p>
               </div>
               <button
                 onClick={() => {
@@ -945,12 +949,12 @@ const TeacherHomework = ({ onNavigateBack }) => {
                   <p className="text-lg font-black text-slate-800">{submissionsRoster.stats?.totalStudents || 0}</p>
                 </div>
                 <div className="p-2 bg-emerald-50/70 rounded-xl border border-emerald-100 shadow-2xs">
-                  <p className="text-[10px] uppercase font-bold text-charcoal">Submitted On Time</p>
-                  <p className="text-lg font-black text-charcoal">{submissionsRoster.stats?.submitted || 0}</p>
+                  <p className="text-[10px] uppercase font-bold text-emerald-700">Submitted On Time</p>
+                  <p className="text-lg font-black text-emerald-700">{submissionsRoster.stats?.submitted || 0}</p>
                 </div>
                 <div className="p-2 bg-amber-50/70 rounded-xl border border-amber-100 shadow-2xs">
-                  <p className="text-[10px] uppercase font-bold text-charcoal">Late Submissions</p>
-                  <p className="text-lg font-black text-charcoal">{submissionsRoster.stats?.late || 0}</p>
+                  <p className="text-[10px] uppercase font-bold text-amber-700">Late Submissions</p>
+                  <p className="text-lg font-black text-amber-700">{submissionsRoster.stats?.late || 0}</p>
                 </div>
                 <div className="p-2 bg-slate-100 rounded-xl border border-slate-200 shadow-2xs">
                   <p className="text-[10px] uppercase font-bold text-slate-500">Not Submitted</p>
@@ -967,14 +971,22 @@ const TeacherHomework = ({ onNavigateBack }) => {
                 <button
                   type="button"
                   onClick={() => setSubmissionFilterTab('all')}
-                  className={`px-3py-1.5rounded-lgtransition-all${submissionFilterTab==='all'?'bg-white text-charcoal shadow-xs':'text-slate-600hover:text-slate-900'}`}
+                  className={`px-3 py-1.5 rounded-lg transition-all ${
+                    submissionFilterTab === 'all'
+                      ? 'bg-white text-indigo-700 shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
                 >
                   All Students ({submissionsRoster?.stats?.totalStudents || 0})
                 </button>
                 <button
                   type="button"
                   onClick={() => setSubmissionFilterTab('submitted')}
-                  className={`px-3py-1.5rounded-lgtransition-all${submissionFilterTab==='submitted'?'bg-white text-charcoal shadow-xs':'text-slate-600hover:text-slate-900'}`}
+                  className={`px-3 py-1.5 rounded-lg transition-all ${
+                    submissionFilterTab === 'submitted'
+                      ? 'bg-white text-emerald-700 shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
                 >
                   Submitted ({(submissionsRoster?.stats?.submitted || 0) + (submissionsRoster?.stats?.late || 0)})
                 </button>
@@ -1009,7 +1021,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
             <div className="p-6 overflow-y-auto space-y-4 flex-grow text-xs bg-slate-50/40">
               {isSubmissionsLoading ? (
                 <div className="py-16 text-center space-y-3 bg-white rounded-2xl border border-slate-200">
-                  <Loader2 className="w-8 h-8 text-charcoal mx-auto" />
+                  <Loader2 className="w-8 h-8 text-indigo-600 animate-spin mx-auto" />
                   <p className="text-slate-500 font-medium">Fetching class submissions...</p>
                 </div>
               ) : filteredStudents.length === 0 ? (
@@ -1038,7 +1050,11 @@ const TeacherHomework = ({ onNavigateBack }) => {
                         {/* Student Header & Status */}
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
                           <div className="flex items-center space-x-3">
-                            <div className={`w-10h-10rounded-2xlflexitems-centerjustify-centerfont-boldtext-smshrink-0shadow-xs${isSubmitted?'bg-[#FF5A36]text-white':'bg-slate-200text-slate-600'}`}>
+                            <div className={`w-10 h-10 rounded-2xl flex items-center justify-center font-bold text-sm shrink-0 shadow-xs ${
+                              isSubmitted
+                                ? 'bg-gradient-to-tr from-indigo-600 to-blue-500 text-white'
+                                : 'bg-slate-200 text-slate-600'
+                            }`}>
                               {stu.name ? stu.name.charAt(0).toUpperCase() : 'S'}
                             </div>
                             <div>
@@ -1063,12 +1079,12 @@ const TeacherHomework = ({ onNavigateBack }) => {
                               }`}>
                                 {stu.status === 'late' ? (
                                   <>
-                                    <AlertTriangle className="w-3.5 h-3.5 text-charcoal" />
+                                    <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
                                     <span>Late Submission</span>
                                   </>
                                 ) : (
                                   <>
-                                    <CheckCircle className="w-3.5 h-3.5 text-charcoal" />
+                                    <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
                                     <span>{stu.status === 'reviewed' ? 'Graded' : 'Submitted'}</span>
                                   </>
                                 )}
@@ -1101,13 +1117,13 @@ const TeacherHomework = ({ onNavigateBack }) => {
                             {stu.grading?.marksObtained !== null && stu.grading?.marksObtained !== undefined && (
                               <div className="p-3.5 bg-blue-50/60 rounded-xl border border-blue-200 space-y-1.5">
                                 <div className="flex items-center justify-between gap-2">
-                                  <span className="text-[10px] font-bold uppercase tracking-wider text-charcoal">Grade</span>
-                                  <strong className="text-sm text-charcoal">
+                                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700">Grade</span>
+                                  <strong className="text-sm text-blue-900">
                                     {stu.grading.marksObtained} / {stu.grading.maxMarks}
                                   </strong>
                                 </div>
                                 {stu.grading.teacherFeedback && (
-                                  <p className="text-xs text-charcoal whitespace-pre-wrap">{stu.grading.teacherFeedback}</p>
+                                  <p className="text-xs text-blue-950 whitespace-pre-wrap">{stu.grading.teacherFeedback}</p>
                                 )}
                               </div>
                             )}
@@ -1115,7 +1131,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
                             <button
                               type="button"
                               onClick={() => handleOpenGrading(stu)}
-                              className="px-3 py-2 bg-charcoal hover:bg-charcoal text-white rounded-xl font-bold text-[11px] transition-colors"
+                              className="px-3 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl font-bold text-[11px] transition-colors"
                             >
                               {stu.grading?.marksObtained !== null && stu.grading?.marksObtained !== undefined
                                 ? 'Update Grade'
@@ -1125,7 +1141,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
                             {gradingStudentId === stu.studentProfileId && (
                               <div className="p-4 bg-white rounded-xl border border-indigo-200 shadow-xs space-y-3">
                                 <div className="flex items-center justify-between">
-                                  <span className="text-[10px] font-bold uppercase tracking-wider text-charcoal">Grade Submission</span>
+                                  <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700">Grade Submission</span>
                                   <span className="text-[11px] text-slate-500">Maximum: {gradingForm.maxMarks}</span>
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,160px)_1fr] gap-3">
@@ -1152,7 +1168,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
                                   </label>
                                 </div>
                                 {gradingFeedback && (
-                                  <p className={`text-[11px]font-semibold${gradingFeedback.type==='success'?'text-[#0F172A]':'text-[#0F172A]'}`}>
+                                  <p className={`text-[11px] font-semibold ${gradingFeedback.type === 'success' ? 'text-emerald-700' : 'text-rose-700'}`}>
                                     {gradingFeedback.message}
                                   </p>
                                 )}
@@ -1168,7 +1184,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
                                     type="button"
                                     onClick={() => handleSaveGrade(stu)}
                                     disabled={isGrading}
-                                    className="px-3 py-2 bg-charcoal hover:bg-charcoal text-white rounded-xl font-bold text-[11px] disabled:opacity-50"
+                                    className="px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-[11px] disabled:opacity-50"
                                   >
                                     {isGrading ? 'Saving...' : 'Save Grade'}
                                   </button>
@@ -1179,7 +1195,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
                             {/* Comment / Answer Text Box */}
                             <div className="space-y-1.5">
                               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center space-x-1">
-                                <MessageSquare className="w-3 h-3 text-charcoal" />
+                                <MessageSquare className="w-3 h-3 text-indigo-500" />
                                 <span>Student Answer / Comment</span>
                               </span>
                               <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80 text-slate-800 text-xs whitespace-pre-wrap leading-relaxed">
@@ -1193,16 +1209,16 @@ const TeacherHomework = ({ onNavigateBack }) => {
 
                             {/* External URL Reference if present */}
                             {stu.attachmentUrl && (
-                              <div className="p-3 bg-charcoal/60 border border-indigo-200 rounded-xl flex items-center justify-between">
-                                <div className="flex items-center space-x-2 text-charcoal font-semibold truncate max-w-md">
-                                  <ExternalLink className="w-4 h-4 shrink-0 text-charcoal" />
+                              <div className="p-3 bg-indigo-50/60 border border-indigo-200 rounded-xl flex items-center justify-between">
+                                <div className="flex items-center space-x-2 text-indigo-900 font-semibold truncate max-w-md">
+                                  <ExternalLink className="w-4 h-4 shrink-0 text-indigo-600" />
                                   <span className="truncate">{stu.attachmentUrl}</span>
                                 </div>
                                 <a
                                   href={stu.attachmentUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="px-3 py-1 bg-charcoal hover:bg-charcoal text-white font-bold text-[11px] rounded-lg shrink-0"
+                                  className="px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px] rounded-lg shrink-0"
                                 >
                                   Open Link
                                 </a>
@@ -1212,12 +1228,12 @@ const TeacherHomework = ({ onNavigateBack }) => {
                             {/* Uploaded File Attachments List */}
                             <div className="space-y-2">
                               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center space-x-1">
-                                <Paperclip className="w-3 h-3 text-charcoal" />
+                                <Paperclip className="w-3 h-3 text-indigo-500" />
                                 <span>Attachments ({attachmentsList.length})</span>
                               </span>
 
                               {attachmentsList.some((att) => att.mimeType === 'application/pdf' || att.mimeType?.startsWith('image/')) && (
-                                <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-charcoal">
+                                <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-800">
                                   AI analysis for PDF/image submissions is currently unavailable. You can still preview, download, grade, and provide manual feedback below.
                                 </p>
                               )}
@@ -1253,11 +1269,11 @@ const TeacherHomework = ({ onNavigateBack }) => {
                                               />
                                             </button>
                                           ) : isPdf ? (
-                                            <div className="w-10 h-10 rounded-lg bg-rose-50 border border-rose-200 text-charcoal flex items-center justify-center shrink-0">
+                                            <div className="w-10 h-10 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center shrink-0">
                                               <FileText className="w-5 h-5" />
                                             </div>
                                           ) : (
-                                            <div className="w-10 h-10 rounded-lg bg-charcoal border border-indigo-200 text-white flex items-center justify-center shrink-0">
+                                            <div className="w-10 h-10 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center shrink-0">
                                               <FileIcon className="w-5 h-5" />
                                             </div>
                                           )}
@@ -1278,7 +1294,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
                                             <button
                                               type="button"
                                               onClick={() => setPreviewImage({ url: viewUrl, filename: att.originalFilename, size: att.fileSize })}
-                                              className="px-2.5 py-1.5 bg-charcoal hover:bg-charcoal text-white rounded-lg font-bold text-[11px] transition-colors flex items-center space-x-1"
+                                              className="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg font-bold text-[11px] transition-colors flex items-center space-x-1"
                                             >
                                               <Eye className="w-3 h-3" />
                                               <span>Preview</span>
@@ -1287,7 +1303,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
                                             <button
                                               type="button"
                                               onClick={() => setPreviewPdf({ url: viewUrl, downloadUrl, filename: att.originalFilename, size: att.fileSize })}
-                                              className="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-charcoal rounded-lg font-bold text-[11px] transition-colors flex items-center space-x-1"
+                                              className="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg font-bold text-[11px] transition-colors flex items-center space-x-1"
                                             >
                                               <Eye className="w-3 h-3" />
                                               <span>View PDF</span>
@@ -1308,11 +1324,11 @@ const TeacherHomework = ({ onNavigateBack }) => {
                                             type="button"
                                             onClick={() => handleDownloadAttachment(att)}
                                             disabled={downloadingId === att.id}
-                                            className="px-2.5 py-1.5 bg-charcoal hover:bg-charcoal text-white rounded-lg font-bold text-[11px] shadow-2xs transition-colors flex items-center space-x-1 disabled:opacity-50"
+                                            className="px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-bold text-[11px] shadow-2xs transition-colors flex items-center space-x-1 disabled:opacity-50"
                                             title="Download attachment"
                                           >
                                             {downloadingId === att.id ? (
-                                              <Loader2 className="w-3 h-3 " />
+                                              <Loader2 className="w-3 h-3 animate-spin" />
                                             ) : (
                                               <Download className="w-3 h-3" />
                                             )}
@@ -1364,7 +1380,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
       {/* IMAGE PREVIEW LIGHTBOX MODAL */}
       {previewImage && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs "
+          className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs animate-fadeIn"
           onClick={() => setPreviewImage(null)}
         >
           <div
@@ -1373,7 +1389,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
           >
             <div className="flex items-center justify-between text-white text-xs pb-2 border-b border-slate-800">
               <div className="flex items-center space-x-2 truncate pr-4">
-                <ImageIcon className="w-4 h-4 text-charcoal shrink-0" />
+                <ImageIcon className="w-4 h-4 text-indigo-400 shrink-0" />
                 <span className="font-bold truncate">{previewImage.filename}</span>
                 <span className="text-slate-400 font-mono">({formatFileSize(previewImage.size)})</span>
               </div>
@@ -1407,7 +1423,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
               <a
                 href={`${previewImage.url}&download=1`}
                 download={previewImage.filename}
-                className="px-4 py-2 bg-charcoal hover:bg-charcoal text-white rounded-xl text-xs font-bold transition-colors flex items-center space-x-1.5"
+                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-colors flex items-center space-x-1.5"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download Image</span>
@@ -1420,7 +1436,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
       {/* PDF VIEWER MODAL */}
       {previewPdf && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs "
+          className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs animate-fadeIn"
           onClick={() => setPreviewPdf(null)}
         >
           <div
@@ -1429,7 +1445,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
           >
             <div className="p-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
               <div className="flex items-center space-x-2.5 truncate pr-4">
-                <FileText className="w-5 h-5 text-charcoal shrink-0" />
+                <FileText className="w-5 h-5 text-rose-400 shrink-0" />
                 <div>
                   <h4 className="font-bold text-sm truncate">{previewPdf.filename}</h4>
                   <p className="text-[10px] text-slate-400 font-mono">{formatFileSize(previewPdf.size)}</p>
@@ -1448,7 +1464,7 @@ const TeacherHomework = ({ onNavigateBack }) => {
                 <a
                   href={`${previewPdf.url}&download=1`}
                   download={previewPdf.filename}
-                  className="px-3 py-1.5 bg-charcoal hover:bg-charcoal text-white rounded-lg text-xs font-bold transition-colors flex items-center space-x-1"
+                  className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold transition-colors flex items-center space-x-1"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download</span>
@@ -1479,6 +1495,3 @@ const TeacherHomework = ({ onNavigateBack }) => {
 };
 
 export default TeacherHomework;
-
-
-

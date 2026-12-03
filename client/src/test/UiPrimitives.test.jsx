@@ -1,4 +1,4 @@
-﻿import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import React from 'react';
 import { Button } from '../components/ui/Button';
@@ -24,5 +24,3 @@ describe('Design System Primitives (Stage 1)', () => {
     expect(screen.getByText('Card Content')).toBeInTheDocument();
   });
 });
-
-

@@ -1,4 +1,4 @@
-﻿export const getTutorAssignmentMessage = (reason) => {
+export const getTutorAssignmentMessage = (reason) => {
   switch (reason) {
     case 'dob_missing':
       return 'A valid date of birth is required before a tutor request can be made. Complete the student profile first.';
@@ -28,5 +28,3 @@ export const getParentAssignmentSummary = (eligibility) => {
   if (!eligibleCount) return getTutorAssignmentMessage(children[0].reason);
   return `${eligibleCount} linked child(ren) can receive parent-managed tutor requests. Adult students must make their own requests.`;
 };
-
-

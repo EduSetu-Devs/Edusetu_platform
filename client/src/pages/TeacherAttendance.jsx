@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
   getTeacherProfile,
@@ -194,7 +194,7 @@ const TeacherAttendance = ({ onNavigateBack }) => {
         <div className="space-y-1">
           <button
             onClick={onNavigateBack}
-            className="inline-flex items-center space-x-1.5 text-xs font-semibold text-charcoal hover:text-charcoal transition-colors mb-1"
+            className="inline-flex items-center space-x-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition-colors mb-1"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Faculty Dashboard</span>
@@ -203,8 +203,8 @@ const TeacherAttendance = ({ onNavigateBack }) => {
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
               Attendance Management
             </h1>
-            <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-50 text-charcoal border border-emerald-200">
-              Daily Register 
+            <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              Daily Register
             </span>
           </div>
           <p className="text-xs sm:text-sm text-slate-500">
@@ -216,7 +216,7 @@ const TeacherAttendance = ({ onNavigateBack }) => {
         </div>
 
         <div className="flex items-center space-x-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 shadow-xs">
-          <CalendarCheck className="w-5 h-5 text-charcoal" />
+          <CalendarCheck className="w-5 h-5 text-emerald-600" />
           <div className="text-xs">
             <p className="text-slate-400 font-bold uppercase tracking-wider text-[10px]">Session Status</p>
             <p className="font-bold text-slate-800">
@@ -228,11 +228,15 @@ const TeacherAttendance = ({ onNavigateBack }) => {
 
       {/* Feedback Banner */}
       {feedback && (
-        <div className={`p-4rounded-2xlbordertext-xssm:text-smflexitems-centerspace-x-3transition-all${feedback.type==='success'?'bg-emerald-50border-emerald-200text-[#0F172A]':'bg-rose-50border-rose-200text-[#0F172A]'}`}>
+        <div className={`p-4 rounded-2xl border text-xs sm:text-sm flex items-center space-x-3 transition-all animate-fadeIn ${
+          feedback.type === 'success'
+            ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+            : 'bg-rose-50 border-rose-200 text-rose-900'
+        }`}>
           {feedback.type === 'success' ? (
-            <CheckCircle2 className="w-5 h-5 text-charcoal shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
           ) : (
-            <AlertCircle className="w-5 h-5 text-charcoal shrink-0" />
+            <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
           )}
           <span className="font-semibold">{feedback.message}</span>
         </div>
@@ -247,23 +251,23 @@ const TeacherAttendance = ({ onNavigateBack }) => {
         </div>
 
         <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-charcoal">Present</p>
-          <p className="text-2xl font-black text-charcoal mt-1">{presentCount}</p>
+          <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Present</p>
+          <p className="text-2xl font-black text-emerald-900 mt-1">{presentCount}</p>
         </div>
 
         <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-charcoal">Absent</p>
-          <p className="text-2xl font-black text-charcoal mt-1">{absentCount}</p>
+          <p className="text-[10px] font-bold uppercase tracking-wider text-rose-800">Absent</p>
+          <p className="text-2xl font-black text-rose-900 mt-1">{absentCount}</p>
         </div>
 
         <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-charcoal">Late / Leave</p>
-          <p className="text-2xl font-black text-charcoal mt-1">{lateCount}</p>
+          <p className="text-[10px] font-bold uppercase tracking-wider text-amber-800">Late / Leave</p>
+          <p className="text-2xl font-black text-amber-900 mt-1">{lateCount}</p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-charcoal border border-indigo-200 text-center col-span-2 sm:col-span-1">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-charcoal">Attendance %</p>
-          <p className="text-2xl font-black text-charcoal mt-1">{livePercentage}%</p>
+        <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-center col-span-2 sm:col-span-1">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-indigo-800">Attendance %</p>
+          <p className="text-2xl font-black text-indigo-900 mt-1">{livePercentage}%</p>
         </div>
 
       </div>
@@ -318,7 +322,7 @@ const TeacherAttendance = ({ onNavigateBack }) => {
           
           <button
             onClick={handleMarkAllPresent}
-            className="px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-charcoal border border-emerald-200 font-semibold text-xs rounded-xl transition-all flex items-center space-x-1.5"
+            className="px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-semibold text-xs rounded-xl transition-all flex items-center space-x-1.5"
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
             <span>Mark All Present</span>
@@ -326,7 +330,7 @@ const TeacherAttendance = ({ onNavigateBack }) => {
 
           <button
             onClick={handleMarkAllAbsent}
-            className="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-charcoal border border-rose-200 font-semibold text-xs rounded-xl transition-all flex items-center space-x-1.5"
+            className="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-xs rounded-xl transition-all flex items-center space-x-1.5"
           >
             <XCircle className="w-3.5 h-3.5" />
             <span>Mark All Absent</span>
@@ -337,13 +341,13 @@ const TeacherAttendance = ({ onNavigateBack }) => {
             disabled={isSaving}
             className={`px-5 py-2 font-semibold text-xs rounded-xl shadow-xs transition-all flex items-center space-x-1.5 ${
               isDirty
-                ? 'bg-charcoal hover:bg-charcoal text-white shadow-md shadow-indigo-500/20 ring-2 ring-indigo-400/50 '
-                : 'bg-charcoal hover:bg-charcoal text-white'
+                ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/20 ring-2 ring-indigo-400/50 animate-pulse'
+                : 'bg-indigo-600 hover:bg-indigo-700 text-white'
             }`}
           >
             {isSaving ? (
               <>
-                <Loader2 className="w-3.5 h-3.5 " />
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 <span>Saving...</span>
               </>
             ) : (
@@ -362,7 +366,7 @@ const TeacherAttendance = ({ onNavigateBack }) => {
       <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
         {isLoading ? (
           <div className="p-12 text-center space-y-3">
-            <Loader2 className="w-8 h-8 text-charcoal mx-auto" />
+            <Loader2 className="w-8 h-8 text-indigo-600 animate-spin mx-auto" />
             <p className="text-xs text-slate-500 font-medium">Loading classroom attendance register...</p>
           </div>
         ) : students.length === 0 ? (
@@ -395,7 +399,7 @@ const TeacherAttendance = ({ onNavigateBack }) => {
 
                     <td className="py-3.5 px-4">
                       <div className="flex items-center space-x-2.5">
-                        <div className="w-8 h-8 rounded-full bg-coral text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 to-blue-500 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
                           {student.name.charAt(0).toUpperCase()}
                         </div>
                         <div>
@@ -405,7 +409,7 @@ const TeacherAttendance = ({ onNavigateBack }) => {
                       </div>
                     </td>
 
-                    <td className="py-3.5 px-4 font-mono font-semibold text-charcoal">
+                    <td className="py-3.5 px-4 font-mono font-semibold text-indigo-600">
                       {student.studentId}
                     </td>
 
@@ -416,7 +420,11 @@ const TeacherAttendance = ({ onNavigateBack }) => {
                         <button
                           type="button"
                           onClick={() => handleStatusChange(student.studentId, 'present')}
-                          className={`px-3py-1rounded-lgfont-boldtext-xstransition-allflexitems-centerspace-x-1${student.status==='present'?'bg-emerald-600text-whiteshadow-xs':'text-slate-600hover:text-[#0F172A]hover:bg-white/60'}`}
+                          className={`px-3 py-1 rounded-lg font-bold text-xs transition-all flex items-center space-x-1 ${
+                            student.status === 'present'
+                              ? 'bg-emerald-600 text-white shadow-xs'
+                              : 'text-slate-600 hover:text-emerald-700 hover:bg-white/60'
+                          }`}
                         >
                           <Check className="w-3 h-3" />
                           <span>Present</span>
@@ -425,7 +433,11 @@ const TeacherAttendance = ({ onNavigateBack }) => {
                         <button
                           type="button"
                           onClick={() => handleStatusChange(student.studentId, 'absent')}
-                          className={`px-3py-1rounded-lgfont-boldtext-xstransition-allflexitems-centerspace-x-1${student.status==='absent'?'bg-rose-600text-whiteshadow-xs':'text-slate-600hover:text-[#0F172A]hover:bg-white/60'}`}
+                          className={`px-3 py-1 rounded-lg font-bold text-xs transition-all flex items-center space-x-1 ${
+                            student.status === 'absent'
+                              ? 'bg-rose-600 text-white shadow-xs'
+                              : 'text-slate-600 hover:text-rose-700 hover:bg-white/60'
+                          }`}
                         >
                           <X className="w-3 h-3" />
                           <span>Absent</span>
@@ -434,7 +446,11 @@ const TeacherAttendance = ({ onNavigateBack }) => {
                         <button
                           type="button"
                           onClick={() => handleStatusChange(student.studentId, 'late')}
-                          className={`px-3py-1rounded-lgfont-boldtext-xstransition-allflexitems-centerspace-x-1${student.status==='late'?'bg-amber-600text-whiteshadow-xs':'text-slate-600hover:text-[#0F172A]hover:bg-white/60'}`}
+                          className={`px-3 py-1 rounded-lg font-bold text-xs transition-all flex items-center space-x-1 ${
+                            student.status === 'late'
+                              ? 'bg-amber-600 text-white shadow-xs'
+                              : 'text-slate-600 hover:text-amber-700 hover:bg-white/60'
+                          }`}
                         >
                           <Clock className="w-3 h-3" />
                           <span>Late</span>
@@ -464,7 +480,7 @@ const TeacherAttendance = ({ onNavigateBack }) => {
 
       {/* STUDENT HISTORY MODAL */}
       {historyStudent && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs ">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
           <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-6">
             
             {/* Modal Header */}
@@ -486,7 +502,7 @@ const TeacherAttendance = ({ onNavigateBack }) => {
             {/* Modal Body */}
             {isHistoryLoading ? (
               <div className="py-8 text-center space-y-2">
-                <Loader2 className="w-6 h-6 text-charcoal mx-auto" />
+                <Loader2 className="w-6 h-6 text-indigo-600 animate-spin mx-auto" />
                 <p className="text-xs text-slate-500">Loading student attendance log...</p>
               </div>
             ) : (
@@ -499,12 +515,12 @@ const TeacherAttendance = ({ onNavigateBack }) => {
                     <p className="text-lg font-black text-slate-800 mt-1">{historyData?.totalClasses ?? 0}</p>
                   </div>
                   <div className="p-3 bg-emerald-50 border border-emerald-100 rounded-xl">
-                    <p className="text-[10px] uppercase font-bold text-charcoal">Present</p>
-                    <p className="text-lg font-black text-charcoal mt-1">{historyData?.present ?? 0}</p>
+                    <p className="text-[10px] uppercase font-bold text-emerald-600">Present</p>
+                    <p className="text-lg font-black text-emerald-700 mt-1">{historyData?.present ?? 0}</p>
                   </div>
-                  <div className="p-3 bg-charcoal border border-indigo-100 rounded-xl">
-                    <p className="text-[10px] uppercase font-bold text-charcoal">Percentage</p>
-                    <p className="text-lg font-black text-charcoal mt-1">{historyData?.percentage ?? 0}%</p>
+                  <div className="p-3 bg-indigo-50 border border-indigo-100 rounded-xl">
+                    <p className="text-[10px] uppercase font-bold text-indigo-600">Percentage</p>
+                    <p className="text-lg font-black text-indigo-700 mt-1">{historyData?.percentage ?? 0}%</p>
                   </div>
                 </div>
 
@@ -520,7 +536,13 @@ const TeacherAttendance = ({ onNavigateBack }) => {
                             <p className="text-[11px] text-slate-500">{rec.subject}</p>
                           </div>
                           <span
-                            className={`text-[10px]px-2py-0.5rounded-fullfont-bolduppercase${rec.status==='present'?'bg-emerald-100text-[#0F172A]':rec.status==='absent'?'bg-rose-100text-[#0F172A]':'bg-amber-100text-[#0F172A]'}`}
+                            className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${
+                              rec.status === 'present'
+                                ? 'bg-emerald-100 text-emerald-800'
+                                : rec.status === 'absent'
+                                ? 'bg-rose-100 text-rose-800'
+                                : 'bg-amber-100 text-amber-800'
+                            }`}
                           >
                             {rec.status}
                           </span>
@@ -554,6 +576,3 @@ const TeacherAttendance = ({ onNavigateBack }) => {
 };
 
 export default TeacherAttendance;
-
-
-

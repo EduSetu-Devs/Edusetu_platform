@@ -1,4 +1,4 @@
-﻿import apiClient from './api';
+import apiClient from './api';
 
 /**
  * Download a JSON copy of the authenticated user's personal data.

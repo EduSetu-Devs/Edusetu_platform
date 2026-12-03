@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 
 export const Card = ({
   children,
@@ -9,7 +9,7 @@ export const Card = ({
   return (
     <div
       className={`bg-white rounded-2xl border border-slate-200/90 shadow-2xs ${
-        hoverEffect ? 'hover:shadow-md hover:border-slate-300 transition-[box-shadow,border-color] duration-200 ease-out' : ''
+        hoverEffect ? 'hover:shadow-md hover:border-slate-300 transition-all duration-200' : ''
       } ${className}`}
       {...props}
     >
@@ -41,6 +41,3 @@ export const CardFooter = ({ children, className = '' }) => (
 );
 
 export default Card;
-
-
-

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * EduSetu Academic Progress Report Generator
  * Creates a printable academic progress transcript with zero external dependencies.
  * All academic values come from the caller; nothing is fabricated when data is missing.
@@ -423,5 +423,3 @@ export const generateReportCardPDF = ({
 
   printWindow.document.close();
 };
-
-

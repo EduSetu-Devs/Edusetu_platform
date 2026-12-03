@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Loader2 } from 'lucide-react';
 
 /**
@@ -17,7 +17,7 @@ const GoogleAuthButton = ({
     className="w-full py-2.5 px-4 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm rounded-xl shadow-2xs transition-all flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50"
   >
     {isLoading ? (
-      <Loader2 className="w-4 h-4  text-slate-500" />
+      <Loader2 className="w-4 h-4 animate-spin text-slate-500" />
     ) : (
       <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
         <path
@@ -43,5 +43,3 @@ const GoogleAuthButton = ({
 );
 
 export default GoogleAuthButton;
-
-

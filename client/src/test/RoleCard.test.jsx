@@ -1,4 +1,4 @@
-﻿import { render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import RoleCard from '../components/RoleCard';
 
 describe('RoleCard', () => {
@@ -8,4 +8,3 @@ describe('RoleCard', () => {
     expect(screen.getByRole('heading', { name: /Teachers/i })).toBeInTheDocument();
   });
 });
-

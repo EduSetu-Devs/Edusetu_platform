@@ -1,4 +1,4 @@
-﻿/**
+/**
  * EduSetu Course Completion Certificate Generator
  * Generates a printable completion credential from recorded course data.
  * Only courses marked complete by the platform reach this generator.
@@ -284,4 +284,3 @@ export const generateCertificatePDF = ({
 
   printWindow.document.close();
 };
-

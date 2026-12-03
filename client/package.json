@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
+    "check:health": "node scripts/check-client-health.mjs",
+    "verify": "npm run check:health && npm run lint && npm test && npm run build",
     "test": "vitest run",
     "preview": "vite preview"
   },

@@ -1,4 +1,4 @@
-﻿import { render } from '@testing-library/react';
+import { render } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { toHaveNoViolations } from 'vitest-axe/dist/matchers.js';
 import { expect } from 'vitest';
@@ -13,4 +13,3 @@ describe('Footer accessibility', () => {
     expect(results).toHaveNoViolations();
   });
 });
-

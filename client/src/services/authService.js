@@ -1,4 +1,4 @@
-﻿import apiClient from './api';
+import apiClient from './api';
 
 /**
  * Authentication is carried by an HttpOnly, SameSite session cookie.

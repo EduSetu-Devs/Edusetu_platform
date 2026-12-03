@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import AdminSubjectsTab from '../components/admin/AdminSubjectsTab';
 import {
   getAdminDashboard,
@@ -516,12 +516,12 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
   const stats = dashboardData?.stats || {};
 
   return (
-    <div className="space-y-8 ">
+    <div className="space-y-8 animate-fadeIn">
       {/* Top Banner Header */}
-      <div className="bg-coral rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="space-y-1 relative z-10">
           <div className="flex items-center space-x-2">
-            <span className="px-3 py-1 rounded-full bg-charcoal/20 text-charcoal text-xs font-bold border border-indigo-500/30 flex items-center space-x-1.5">
+            <span className="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold border border-indigo-500/30 flex items-center space-x-1.5">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Step 8 • Administrative Governance & Management</span>
             </span>
@@ -555,13 +555,17 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
       {/* Global Status Banner */}
       {statusMessage && (
         <div
-          className={`p-4rounded-2xlborderflexitems-centerjustify-betweentext-sm${statusMessage.type==='success'?'bg-emerald-50border-emerald-200text-[#0F172A]':'bg-rose-50border-rose-200text-[#0F172A]'}`}
+          className={`p-4 rounded-2xl border flex items-center justify-between animate-fadeIn text-sm ${
+            statusMessage.type === 'success'
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              : 'bg-rose-50 border-rose-200 text-rose-800'
+          }`}
         >
           <div className="flex items-center space-x-2">
             {statusMessage.type === 'success' ? (
-              <CheckCircle2 className="w-5 h-5 text-charcoal shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
             ) : (
-              <AlertCircle className="w-5 h-5 text-charcoal shrink-0" />
+              <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
             )}
             <span className="font-semibold">{statusMessage.text}</span>
           </div>
@@ -604,7 +608,11 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                   if (normalizedTab) setActiveTab(normalizedTab);
                   if (onNavigate) onNavigate(item.id);
                 }}
-                className={`w-fullflexitems-centerjustify-betweenpx-3.5py-2.5rounded-2xltext-xsfont-boldtransition-all${isActive?'bg-charcoal text-white shadow-md shadow-indigo-500/20':'text-slate-600hover:bg-slate-50hover:text-[#0F172A]'}`}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all ${
+                  isActive
+                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
+                    : 'text-slate-600 hover:bg-slate-50 hover:text-indigo-600'
+                }`}
               >
                 <div className="flex items-center space-x-2.5">
                   <Icon className="w-4 h-4" />
@@ -620,7 +628,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
         <main className="lg:col-span-9 space-y-6">
           {unsupportedTab ? (
             <div className="bg-white rounded-3xl p-10 border border-slate-200 shadow-xs text-center space-y-3">
-              <AlertCircle className="w-10 h-10 mx-auto text-charcoal" />
+              <AlertCircle className="w-10 h-10 mx-auto text-indigo-500" />
               <h2 className="text-xl font-black text-slate-900 capitalize">{unsupportedTab}</h2>
               <p className="text-sm text-slate-500">This Admin area is not available in the current module yet.</p>
             </div>
@@ -629,19 +637,19 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
           
           {/* TAB 1: OVERVIEW METRICS */}
           {activeTab === 'overview' && (
-            <div className="space-y-6 ">
+            <div className="space-y-6 animate-fadeIn">
               {isLoadingDashboard ? (
                 <div className="py-20 text-center space-y-3">
-                  <Loader2 className="w-8 h-8 text-charcoal mx-auto" />
+                  <Loader2 className="w-8 h-8 text-indigo-600 animate-spin mx-auto" />
                   <p className="text-xs text-slate-400 font-bold">Loading dashboard metrics...</p>
                 </div>
               ) : dashboardError ? (
                 <div className="py-20 text-center space-y-3">
-                  <AlertCircle className="w-8 h-8 text-charcoal mx-auto" />
+                  <AlertCircle className="w-8 h-8 text-rose-500 mx-auto" />
                   <p className="text-sm font-semibold text-slate-700">{dashboardError}</p>
                   <button
                     onClick={loadDashboard}
-                    className="px-4 py-2 rounded-xl bg-charcoal text-white text-xs font-bold"
+                    className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold"
                   >
                     Try Again
                   </button>
@@ -651,7 +659,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                   {/* Stats Grid */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     <div className="p-5 rounded-3xl bg-white border border-slate-200 shadow-xs space-y-1">
-                      <div className="w-8 h-8 rounded-xl bg-blue-50 text-charcoal flex items-center justify-center font-bold">
+                      <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
                         <GraduationCap className="w-4 h-4" />
                       </div>
                       <p className="text-2xl font-black text-slate-900">{stats.totalStudents || 0}</p>
@@ -659,7 +667,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                     </div>
 
                     <div className="p-5 rounded-3xl bg-white border border-slate-200 shadow-xs space-y-1">
-                      <div className="w-8 h-8 rounded-xl bg-charcoal text-white flex items-center justify-center font-bold">
+                      <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
                         <Users className="w-4 h-4" />
                       </div>
                       <p className="text-2xl font-black text-slate-900">{stats.totalTeachers || 0}</p>
@@ -667,7 +675,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                     </div>
 
                     <div className="p-5 rounded-3xl bg-white border border-slate-200 shadow-xs space-y-1">
-                      <div className="w-8 h-8 rounded-xl bg-emerald-50 text-charcoal flex items-center justify-center font-bold">
+                      <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
                         <HeartHandshake className="w-4 h-4" />
                       </div>
                       <p className="text-2xl font-black text-slate-900">{stats.totalParents || 0}</p>
@@ -675,7 +683,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                     </div>
 
                     <div className="p-5 rounded-3xl bg-white border border-slate-200 shadow-xs space-y-1">
-                      <div className="w-8 h-8 rounded-xl bg-coral text-charcoal flex items-center justify-center font-bold">
+                      <div className="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold">
                         <Users className="w-4 h-4" />
                       </div>
                       <p className="text-2xl font-black text-slate-900">{stats.totalUsers || 0}</p>
@@ -683,7 +691,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                     </div>
 
                     <div className="p-5 rounded-3xl bg-white border border-slate-200 shadow-xs space-y-1">
-                      <div className="w-8 h-8 rounded-xl bg-amber-50 text-charcoal flex items-center justify-center font-bold">
+                      <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
                         <GraduationCap className="w-4 h-4" />
                       </div>
                       <p className="text-2xl font-black text-slate-900">{coursesOverview?.metrics?.totalEnrollments ?? '—'}</p>
@@ -691,7 +699,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                     </div>
 
                     <div className="p-5 rounded-3xl bg-white border border-slate-200 shadow-xs space-y-1">
-                      <div className="w-8 h-8 rounded-xl bg-rose-50 text-charcoal flex items-center justify-center font-bold">
+                      <div className="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold">
                         <BookOpen className="w-4 h-4" />
                       </div>
                       <p className="text-2xl font-black text-slate-900">{coursesOverview?.metrics?.activeCourses ?? '—'}</p>
@@ -706,7 +714,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                         <p className="text-xs font-bold text-slate-400">Classes Configured</p>
                         <p className="text-xl font-black text-slate-900">{stats.totalClasses || 0}</p>
                       </div>
-                      <div className="w-10 h-10 rounded-2xl bg-amber-50 text-charcoal flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
                         <School className="w-5 h-5" />
                       </div>
                     </div>
@@ -716,7 +724,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                         <p className="text-xs font-bold text-slate-400">Class Sections</p>
                         <p className="text-xl font-black text-slate-900">{stats.totalSections || 0}</p>
                       </div>
-                      <div className="w-10 h-10 rounded-2xl bg-teal-50 text-charcoal flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center">
                         <School className="w-5 h-5" />
                       </div>
                     </div>
@@ -726,7 +734,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                         <p className="text-xs font-bold text-slate-400">Subjects Taught</p>
                         <p className="text-xl font-black text-slate-900">{stats.totalSubjects || 0}</p>
                       </div>
-                      <div className="w-10 h-10 rounded-2xl bg-coral text-charcoal flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center">
                         <BookOpen className="w-5 h-5" />
                       </div>
                     </div>
@@ -739,27 +747,27 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                       <div className="p-5 rounded-3xl bg-white border border-slate-200 shadow-xs space-y-3">
                         <div className="flex items-center justify-between">
                           <h4 className="text-xs font-black text-slate-900 flex items-center space-x-1.5">
-                            <CalendarCheck className="w-3.5 h-3.5 text-charcoal" />
+                            <CalendarCheck className="w-3.5 h-3.5 text-emerald-600" />
                             <span>Attendance Health</span>
                           </h4>
-                          <span className="text-xs font-black text-charcoal">
+                          <span className="text-xs font-black text-emerald-600">
                             {dashboardData.analytics.attendance?.overallRate || 0}%
                           </span>
                         </div>
                         <div className="grid grid-cols-2 gap-2 text-[11px] font-bold">
-                          <div className="p-2 rounded-xl bg-emerald-50 text-charcoal">
+                          <div className="p-2 rounded-xl bg-emerald-50 text-emerald-800">
                             <p className="text-slate-500 font-medium">Present</p>
                             <p className="text-sm font-black">{dashboardData.analytics.attendance?.present || 0}</p>
                           </div>
-                          <div className="p-2 rounded-xl bg-rose-50 text-charcoal">
+                          <div className="p-2 rounded-xl bg-rose-50 text-rose-800">
                             <p className="text-slate-500 font-medium">Absent</p>
                             <p className="text-sm font-black">{dashboardData.analytics.attendance?.absent || 0}</p>
                           </div>
-                          <div className="p-2 rounded-xl bg-amber-50 text-charcoal">
+                          <div className="p-2 rounded-xl bg-amber-50 text-amber-800">
                             <p className="text-slate-500 font-medium">Late</p>
                             <p className="text-sm font-black">{dashboardData.analytics.attendance?.late || 0}</p>
                           </div>
-                          <div className="p-2 rounded-xl bg-blue-50 text-charcoal">
+                          <div className="p-2 rounded-xl bg-blue-50 text-blue-800">
                             <p className="text-slate-500 font-medium">Leave</p>
                             <p className="text-sm font-black">{dashboardData.analytics.attendance?.leave || 0}</p>
                           </div>
@@ -770,10 +778,10 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                       <div className="p-5 rounded-3xl bg-white border border-slate-200 shadow-xs space-y-3">
                         <div className="flex items-center justify-between">
                           <h4 className="text-xs font-black text-slate-900 flex items-center space-x-1.5">
-                            <ClipboardList className="w-3.5 h-3.5 text-charcoal" />
+                            <ClipboardList className="w-3.5 h-3.5 text-blue-600" />
                             <span>Homework Activity</span>
                           </h4>
-                          <span className="text-xs font-black text-charcoal">
+                          <span className="text-xs font-black text-blue-600">
                             {dashboardData.analytics.homework?.active || 0} active
                           </span>
                         </div>
@@ -782,11 +790,11 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                             <span>Total Submissions:</span>
                             <span>{dashboardData.analytics.homework?.totalSubmissions || 0}</span>
                           </div>
-                          <div className="flex justify-between font-bold text-charcoal">
+                          <div className="flex justify-between font-bold text-emerald-700">
                             <span>On-Time Submissions:</span>
                             <span>{dashboardData.analytics.homework?.onTimeSubmissions || 0}</span>
                           </div>
-                          <div className="flex justify-between font-bold text-charcoal">
+                          <div className="flex justify-between font-bold text-amber-700">
                             <span>Late Submissions:</span>
                             <span>{dashboardData.analytics.homework?.lateSubmissions || 0}</span>
                           </div>
@@ -797,7 +805,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                       <div className="p-5 rounded-3xl bg-white border border-slate-200 shadow-xs space-y-3">
                         <div className="flex items-center justify-between">
                           <h4 className="text-xs font-black text-slate-900 flex items-center space-x-1.5">
-                            <Award className="w-3.5 h-3.5 text-charcoal" />
+                            <Award className="w-3.5 h-3.5 text-purple-600" />
                             <span>Grade Distribution</span>
                           </h4>
                         </div>
@@ -805,7 +813,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                           {['A+', 'A', 'B+', 'B', 'C', 'D', 'F'].map((grade) => (
                             <span
                               key={grade}
-                              className="px-2 py-1 bg-coral border border-purple-200 text-charcoal rounded-lg text-[10px] font-bold"
+                              className="px-2 py-1 bg-purple-50 border border-purple-200 text-purple-800 rounded-lg text-[10px] font-bold"
                             >
                               {grade}: {dashboardData.analytics.marks?.gradeDistribution?.[grade] || 0}
                             </span>
@@ -840,7 +848,9 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                                 </span>
                               </td>
                               <td className="py-3">
-                                <span className={`px-2py-0.5rounded-fulltext-[10px]font-bold${u.isActive?'bg-emerald-50text-[#0F172A]':'bg-rose-50text-[#0F172A]'}`}>
+                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                  u.isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'
+                                }`}>
                                   {u.isActive ? 'Active' : 'Inactive'}
                                 </span>
                               </td>
@@ -860,7 +870,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 
           {/* TAB 2: USERS DIRECTORY */}
           {activeTab === 'users' && (
-            <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-6 ">
+            <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-6 animate-fadeIn">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
                   <h3 className="text-base font-black text-slate-900">User Accounts Directory</h3>
@@ -898,7 +908,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 
                   <button
                     onClick={() => loadUsers(1)}
-                    className="px-3 py-1.5 bg-charcoal hover:bg-charcoal text-white rounded-xl text-xs font-bold shadow-xs"
+                    className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-xs"
                   >
                     Search
                   </button>
@@ -908,7 +918,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
               {/* Table */}
               {isLoadingUsers ? (
                 <div className="py-16 text-center">
-                  <Loader2 className="w-6 h-6 text-charcoal mx-auto" />
+                  <Loader2 className="w-6 h-6 text-indigo-600 animate-spin mx-auto" />
                 </div>
               ) : users.length === 0 ? (
                 <div className="py-16 text-center text-slate-400">
@@ -938,14 +948,20 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                             </span>
                           </td>
                           <td className="py-3">
-                            <span className={`px-2py-0.5rounded-fulltext-[10px]font-bold${u.isActive?'bg-emerald-50text-[#0F172A]':'bg-rose-50text-[#0F172A]'}`}>
+                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                              u.isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'
+                            }`}>
                               {u.isActive ? 'Active' : 'Inactive'}
                             </span>
                           </td>
                           <td className="py-3 text-right">
                             <button
                               onClick={() => handleToggleStatus(u)}
-                              className={`px-2.5py-1rounded-lgtext-[11px]font-boldtransition-colors${u.isActive?'bg-rose-50 text-charcoal hover:bg-rose-100':'bg-emerald-50 text-charcoal hover:bg-emerald-100'}`}
+                              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${
+                                u.isActive
+                                  ? 'bg-rose-50 text-rose-700 hover:bg-rose-100'
+                                  : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                              }`}
                             >
                               {u.isActive ? 'Deactivate' : 'Activate'}
                             </button>
@@ -984,7 +1000,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 
           {/* TAB 3: TEACHERS ROSTER */}
           {activeTab === 'teachers' && (
-            <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-6 ">
+            <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-6 animate-fadeIn">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-base font-black text-slate-900">Faculty & Class Assignments</h3>
@@ -994,7 +1010,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 
               {isLoadingTeachers ? (
                 <div className="py-16 text-center">
-                  <Loader2 className="w-6 h-6 text-charcoal mx-auto" />
+                  <Loader2 className="w-6 h-6 text-indigo-600 animate-spin mx-auto" />
                 </div>
               ) : teachers.length === 0 ? (
                 <div className="py-16 text-center text-slate-400">
@@ -1016,10 +1032,10 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                     <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
                       {teachers.map((t) => (
                         <tr key={t.id} className="hover:bg-slate-50">
-                          <td className="py-3 font-mono font-bold text-charcoal">{t.teacherId}</td>
+                          <td className="py-3 font-mono font-bold text-indigo-600">{t.teacherId}</td>
                           <td className="py-3 font-bold text-slate-900">{t.name}</td>
                           <td className="py-3">
-                            <span className="px-2 py-0.5 rounded-lg bg-charcoal text-white text-[11px] font-bold">
+                            <span className="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">
                               {t.className || 'Unassigned'} - Sec {t.section || 'N/A'}
                             </span>
                           </td>
@@ -1042,7 +1058,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                                   subjects: Array.isArray(t.subjects) ? t.subjects.join(', ') : ''
                                 });
                               }}
-                              className="px-2.5 py-1 bg-charcoal hover:bg-charcoal text-white rounded-lg text-[11px] font-bold flex items-center space-x-1 ml-auto"
+                              className="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-[11px] font-bold flex items-center space-x-1 ml-auto"
                             >
                               <Edit className="w-3 h-3" />
                               <span>Assign</span>
@@ -1059,7 +1075,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 
           {/* TAB 4: STUDENTS ROSTER */}
           {activeTab === 'students' && (
-            <div className="space-y-6 ">
+            <div className="space-y-6 animate-fadeIn">
               <section className="bg-white rounded-3xl p-6 border border-amber-200 shadow-xs space-y-5">
                 <div>
                   <h3 className="text-base font-black text-slate-900">Student Age-Eligibility Review</h3>
@@ -1069,7 +1085,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                 </div>
                 {isLoadingAgeVerifications ? (
                   <div className="py-8 text-center">
-                    <Loader2 className="w-6 h-6 text-charcoal mx-auto" />
+                    <Loader2 className="w-6 h-6 text-indigo-600 animate-spin mx-auto" />
                   </div>
                 ) : ageVerificationRequests.length === 0 ? (
                   <div className="rounded-2xl border border-dashed border-slate-200 p-6 text-center text-xs text-slate-500">
@@ -1082,7 +1098,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                         <div className="text-xs">
                           <p className="font-bold text-slate-900">{student.name} <span className="font-mono font-normal text-slate-500">({student.studentId})</span></p>
                           <p className="mt-1 text-slate-600">Submitted DOB: <span className="font-semibold">{student.dateOfBirth || 'Missing'}</span> · {student.className || 'No class listed'}</p>
-                          <p className="mt-1 text-[10px] text-charcoal">Only approve after checking reliable age evidence outside this application.</p>
+                          <p className="mt-1 text-[10px] text-amber-800">Only approve after checking reliable age evidence outside this application.</p>
                         </div>
                         <div className="flex gap-2">
                           <button
@@ -1097,7 +1113,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                             type="button"
                             disabled={savingAgeVerificationId === student.id}
                             onClick={() => handleAgeVerificationReview(student, 'rejected')}
-                            className="rounded-xl bg-rose-100 px-3 py-2 text-[11px] font-bold text-charcoal disabled:opacity-50"
+                            className="rounded-xl bg-rose-100 px-3 py-2 text-[11px] font-bold text-rose-800 disabled:opacity-50"
                           >
                             Reject
                           </button>
@@ -1116,7 +1132,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 
               {isLoadingStudents ? (
                 <div className="py-16 text-center">
-                  <Loader2 className="w-6 h-6 text-charcoal mx-auto" />
+                  <Loader2 className="w-6 h-6 text-indigo-600 animate-spin mx-auto" />
                 </div>
               ) : students.length === 0 ? (
                 <div className="py-16 text-center text-slate-400">
@@ -1138,10 +1154,10 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                     <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
                       {students.map((s) => (
                         <tr key={s.id} className="hover:bg-slate-50">
-                          <td className="py-3 font-mono font-bold text-charcoal">{s.studentId}</td>
+                          <td className="py-3 font-mono font-bold text-blue-600">{s.studentId}</td>
                           <td className="py-3 font-bold text-slate-900">{s.name}</td>
                           <td className="py-3">
-                            <span className="px-2 py-0.5 rounded-lg bg-blue-50 text-charcoal text-[11px] font-bold">
+                            <span className="px-2 py-0.5 rounded-lg bg-blue-50 text-blue-700 text-[11px] font-bold">
                               {s.className || 'Unassigned'} - Sec {s.section || 'N/A'}
                             </span>
                           </td>
@@ -1156,7 +1172,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                                   rollNumber: s.rollNumber || ''
                                 });
                               }}
-                              className="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-charcoal rounded-lg text-[11px] font-bold flex items-center space-x-1 ml-auto"
+                              className="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-[11px] font-bold flex items-center space-x-1 ml-auto"
                             >
                               <Edit className="w-3 h-3" />
                               <span>Assign</span>
@@ -1174,7 +1190,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 
           {/* TAB 5: PARENTS & WARDS */}
           {activeTab === 'parents' && (
-            <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-6 ">
+            <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-6 animate-fadeIn">
               <div>
                 <h3 className="text-base font-black text-slate-900">Parent Accounts & Linked Wards</h3>
                 <p className="text-xs text-slate-500">Manage parent profiles and link/unlink student dependents.</p>
@@ -1182,7 +1198,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 
               {isLoadingParents ? (
                 <div className="py-16 text-center">
-                  <Loader2 className="w-6 h-6 text-charcoal mx-auto" />
+                  <Loader2 className="w-6 h-6 text-indigo-600 animate-spin mx-auto" />
                 </div>
               ) : parents.length === 0 ? (
                 <div className="py-16 text-center text-slate-400">
@@ -1203,7 +1219,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                     <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
                       {parents.map((p) => (
                         <tr key={p.id} className="hover:bg-slate-50">
-                          <td className="py-3 font-mono font-bold text-charcoal">{p.parentId}</td>
+                          <td className="py-3 font-mono font-bold text-emerald-600">{p.parentId}</td>
                           <td className="py-3 font-bold text-slate-900">
                             {p.name}
                             <span className="block text-[10px] text-slate-400 font-normal">{p.relationship}</span>
@@ -1214,12 +1230,12 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                                 p.children.map((c, idx) => (
                                   <span
                                     key={idx}
-                                    className="px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-charcoal text-[11px] font-semibold flex items-center space-x-1"
+                                    className="px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold flex items-center space-x-1"
                                   >
                                     <span>{c.name} ({c.className}-{c.section})</span>
                                     <button
                                       onClick={() => handleUnlinkChild(p.parentId, c.studentId)}
-                                      className="text-slate-400 hover:text-charcoal ml-1"
+                                      className="text-slate-400 hover:text-rose-600 ml-1"
                                       title="Unlink ward"
                                     >
                                       <X className="w-3 h-3" />
@@ -1237,7 +1253,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                                 setLinkingParent(p);
                                 setLinkChildForm({ studentId: '', relationship: 'Child' });
                               }}
-                              className="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-charcoal rounded-lg text-[11px] font-bold flex items-center space-x-1 ml-auto"
+                              className="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg text-[11px] font-bold flex items-center space-x-1 ml-auto"
                             >
                               <Link className="w-3 h-3" />
                               <span>Link Child</span>
@@ -1254,7 +1270,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 
           {/* TAB 6: CLASSES & SECTIONS */}
           {activeTab === 'classes' && (
-            <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-6 ">
+            <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-6 animate-fadeIn">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
                   <h3 className="text-base font-black text-slate-900">Academic Classes & Sections</h3>
@@ -1264,7 +1280,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                 <div className="flex items-center space-x-2">
                   <button
                     onClick={() => setClassModalOpen(true)}
-                    className="px-3 py-1.5 bg-charcoal hover:bg-charcoal text-white rounded-xl text-xs font-bold flex items-center space-x-1 shadow-xs"
+                    className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center space-x-1 shadow-xs"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Class</span>
@@ -1282,7 +1298,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 
               {isLoadingClasses ? (
                 <div className="py-16 text-center">
-                  <Loader2 className="w-6 h-6 text-charcoal mx-auto" />
+                  <Loader2 className="w-6 h-6 text-indigo-600 animate-spin mx-auto" />
                 </div>
               ) : classes.length === 0 ? (
                 <div className="py-16 text-center text-slate-400">
@@ -1300,7 +1316,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                         </div>
                         <button
                           onClick={() => handleDeleteClass(cls.id)}
-                          className="p-1 text-slate-400 hover:text-charcoal rounded"
+                          className="p-1 text-slate-400 hover:text-rose-600 rounded"
                           title="Delete class"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -1320,7 +1336,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                                 <span>Sec {sec.name}</span>
                                 <button
                                   onClick={() => handleDeleteSection(sec.id)}
-                                  className="text-slate-400 hover:text-charcoal ml-1"
+                                  className="text-slate-400 hover:text-rose-600 ml-1"
                                 >
                                   <X className="w-3 h-3" />
                                 </button>
@@ -1350,7 +1366,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 
           {/* TAB 8: TUTOR VERIFICATIONS */}
           {activeTab === 'tutors' && (
-            <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-6 ">
+            <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-6 animate-fadeIn">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
                   <h3 className="text-base font-black text-slate-900">Tutor Verification & Credential Audits</h3>
@@ -1374,7 +1390,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                         loadTutorVerifications(st.id);
                       }}
                       className={`px-3 py-1 rounded-lg font-semibold transition-colors ${
-                        tutorStatusFilter === st.id ? 'bg-charcoal text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                        tutorStatusFilter === st.id ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       {st.label}
@@ -1385,7 +1401,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 
               {isLoadingTutors ? (
                 <div className="py-16 text-center">
-                  <Loader2 className="w-6 h-6 text-charcoal mx-auto" />
+                  <Loader2 className="w-6 h-6 text-indigo-600 animate-spin mx-auto" />
                 </div>
               ) : tutorVerifications.length === 0 ? (
                 <div className="py-16 text-center text-slate-400">
@@ -1402,7 +1418,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                     >
                       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/60">
                         <div className="flex items-center space-x-3">
-                          <div className="w-10 h-10 rounded-xl bg-charcoal text-white font-bold text-sm flex items-center justify-center">
+                          <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white font-bold text-sm flex items-center justify-center">
                             {tutor.user?.name?.charAt(0) || 'T'}
                           </div>
                           <div>
@@ -1416,17 +1432,17 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 
                         <div>
                           {tutor.verificationStatus === 'verified' && (
-                            <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-charcoal text-xs font-bold">
-                              âœ“ Verified
+                            <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                              ✓ Verified
                             </span>
                           )}
                           {tutor.verificationStatus === 'pending_verification' && (
-                            <span className="px-2.5 py-1 rounded-full bg-amber-100 text-charcoal text-xs font-bold">
+                            <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
                               Pending Review
                             </span>
                           )}
                           {tutor.verificationStatus === 'rejected' && (
-                            <span className="px-2.5 py-1 rounded-full bg-rose-100 text-charcoal text-xs font-bold">
+                            <span className="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">
                               Rejected
                             </span>
                           )}
@@ -1463,7 +1479,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                             href={tutor.resumeUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-charcoal text-white font-bold hover:bg-charcoal"
+                            className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 font-bold hover:bg-indigo-100"
                           >
                             <FileText className="w-3.5 h-3.5" />
                             <span>View Submitted CV / Resume</span>
@@ -1481,7 +1497,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                                 href={cUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="px-2 py-1 bg-white border border-slate-200 rounded-lg text-[11px] font-bold text-charcoal hover:bg-slate-50"
+                                className="px-2 py-1 bg-white border border-slate-200 rounded-lg text-[11px] font-bold text-indigo-600 hover:bg-slate-50"
                               >
                                 Doc #{cIdx + 1}
                               </a>
@@ -1503,7 +1519,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                         {tutor.verificationStatus !== 'rejected' && (
                           <button
                             onClick={() => handleRejectTutor(tutor.id)}
-                            className="px-3.5 py-1.5 bg-white border border-rose-200 text-charcoal hover:bg-rose-50 rounded-xl text-xs font-bold transition-colors"
+                            className="px-3.5 py-1.5 bg-white border border-rose-200 text-rose-700 hover:bg-rose-50 rounded-xl text-xs font-bold transition-colors"
                           >
                             Reject Verification
                           </button>
@@ -1532,7 +1548,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 
       {/* MODAL 1: TEACHER ASSIGNMENT */}
       {editingTeacher && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 ">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn">
           <div className="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl border border-slate-200 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h4 className="text-sm font-black text-slate-900">Assign Teacher: {editingTeacher.name}</h4>
@@ -1585,7 +1601,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 bg-charcoal hover:bg-charcoal text-white rounded-xl font-bold shadow-xs"
+                  className="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold shadow-xs"
                 >
                   Save Assignment
                 </button>
@@ -1597,7 +1613,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 
       {/* MODAL 2: STUDENT ASSIGNMENT */}
       {editingStudent && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 ">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn">
           <div className="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl border border-slate-200 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h4 className="text-sm font-black text-slate-900">Assign Student: {editingStudent.name}</h4>
@@ -1662,7 +1678,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 
       {/* MODAL 3: LINK CHILD TO PARENT */}
       {linkingParent && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 ">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn">
           <div className="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl border border-slate-200 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h4 className="text-sm font-black text-slate-900">Link Child to {linkingParent.name}</h4>
@@ -1685,7 +1701,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
               </div>
 
               <div>
-                <label className="font-bold text-slate-700">Relationship            </label>
+                <label className="font-bold text-slate-700">Relationship</label>
                 <input
                   type="text"
                   placeholder="e.g. Son, Daughter, Ward"
@@ -1717,7 +1733,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 
       {/* MODAL 4: ADD CLASS */}
       {classModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 ">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn">
           <div className="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl border border-slate-200 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h4 className="text-sm font-black text-slate-900">Create Academic Class</h4>
@@ -1760,7 +1776,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 bg-charcoal hover:bg-charcoal text-white rounded-xl font-bold shadow-xs"
+                  className="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold shadow-xs"
                 >
                   Create Class
                 </button>
@@ -1772,7 +1788,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 
       {/* MODAL 5: ADD SECTION */}
       {sectionModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 ">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn">
           <div className="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl border border-slate-200 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h4 className="text-sm font-black text-slate-900">Add Class Section</h4>
@@ -1833,7 +1849,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 
       {/* MODAL 6: ADD SUBJECT */}
       {subjectModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 ">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn">
           <div className="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl border border-slate-200 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h4 className="text-sm font-black text-slate-900">Add Course Subject</h4>
@@ -1844,7 +1860,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 
             <form onSubmit={handleCreateSubject} className="space-y-3 text-xs">
               <div>
-                <label className="font-bold text-slate-700">Subject Name </label>
+                <label className="font-bold text-slate-700">Subject Name</label>
                 <input
                   type="text"
                   placeholder="e.g. Advanced Mathematics"
@@ -1888,7 +1904,7 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 bg-coral hover:bg-coral text-white rounded-xl font-bold shadow-xs"
+                  className="px-4 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold shadow-xs"
                 >
                   Create Subject
                 </button>
@@ -1904,5 +1920,3 @@ const AdminDashboard = ({ initialTab = 'overview', onNavigate }) => {
 };
 
 export default AdminDashboard;
-
-

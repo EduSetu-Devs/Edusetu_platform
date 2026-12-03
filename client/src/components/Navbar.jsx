@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { useAuth } from '../context/AuthContext';
 import NotificationBell from './NotificationBell';
 import {
@@ -19,15 +19,15 @@ import {
 
 
 const roleBadges = {
-  student: 'bg-blue-100 text-charcoal border-blue-200',
-  teacher: 'bg-charcoal text-white border-indigo-200',
-  parent: 'bg-emerald-100 text-charcoal border-emerald-200',
-  school: 'bg-teal-100 text-charcoal border-teal-200',
-  admin: 'bg-amber-100 text-charcoal border-amber-200'
+  student: 'bg-blue-100 text-blue-800 border-blue-200',
+  teacher: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+  parent: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+  school: 'bg-teal-100 text-teal-800 border-teal-200',
+  admin: 'bg-amber-100 text-amber-800 border-amber-200'
 };
 
 
-const Navbar = ({ backendConnected: _backendConnected, isChecking: _isChecking, currentView, onNavigate }) => {
+const Navbar = ({ backendConnected, isChecking, currentView, onNavigate }) => {
   const { user, isAuthenticated, logout } = useAuth();
 
   return (
@@ -37,14 +37,14 @@ const Navbar = ({ backendConnected: _backendConnected, isChecking: _isChecking, 
         {/* Logo & Brand */}
         <button 
           onClick={() => onNavigate('home')}
-          className="flex items-center space-x-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-lg"
+          className="flex items-center space-x-3 text-left focus:outline-none"
         >
-          <div className="w-10 h-10 rounded-xl bg-charcoal flex items-center justify-center text-coral shadow-md shadow-slate-900/20">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 via-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
             <GraduationCap className="w-6 h-6" />
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-xl font-bold text-charcoal tracking-tight">
+              <span className="text-xl font-bold bg-gradient-to-r from-emerald-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
                 EduSetu
               </span>
             </div>
@@ -56,7 +56,9 @@ const Navbar = ({ backendConnected: _backendConnected, isChecking: _isChecking, 
         <div className="hidden md:flex items-center space-x-1 text-xs font-semibold">
           <button
             onClick={() => onNavigate('home')}
-            className={`px-3py-1.5rounded-lgtransition-colors${currentView==='home'?'bg-slate-900text-white':'text-slate-600hover:text-[#0F172A]'}`}
+            className={`px-3 py-1.5 rounded-lg transition-colors ${
+              currentView === 'home' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-600 hover:text-indigo-600'
+            }`}
           >
             Overview
           </button>
@@ -65,9 +67,11 @@ const Navbar = ({ backendConnected: _backendConnected, isChecking: _isChecking, 
           {!isAuthenticated && (
             <button
               onClick={() => onNavigate('register')}
-              className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='register'?'bg-charcoal text-charcoal font-bold border border-indigo-200':'text-slate-600hover:text-[#0F172A]'}`}
+              className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${
+                currentView === 'register' ? 'bg-indigo-50 text-indigo-700 font-bold border border-indigo-200' : 'text-slate-600 hover:text-indigo-600'
+              }`}
             >
-              <UserPlus className="w-3.5 h-3.5 text-charcoal" />
+              <UserPlus className="w-3.5 h-3.5 text-indigo-600" />
               <span>Role Portals</span>
             </button>
           )}
@@ -77,7 +81,9 @@ const Navbar = ({ backendConnected: _backendConnected, isChecking: _isChecking, 
             <>
               <button
                 onClick={() => onNavigate('student-dashboard')}
-                className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='student-dashboard'?'bg-blue-50 text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}
+                className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${
+                  currentView === 'student-dashboard' ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600'
+                }`}
               >
                 <LayoutDashboard className="w-3.5 h-3.5" />
                 <span>Dashboard</span>
@@ -85,34 +91,40 @@ const Navbar = ({ backendConnected: _backendConnected, isChecking: _isChecking, 
 
               <button
                 onClick={() => onNavigate('student-attendance')}
-                className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='student-attendance'?'bg-emerald-50 text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}
+                className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${
+                  currentView === 'student-attendance' ? 'bg-emerald-50 text-emerald-600 font-bold' : 'text-slate-600 hover:text-emerald-600'
+                }`}
               >
-                <CalendarCheck className="w-3.5 h-3.5 text-charcoal" />
+                <CalendarCheck className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Attendance</span>
               </button>
 
               <button
                 onClick={() => onNavigate('student-homework')}
-                className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='student-homework'?'bg-charcoal text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}
+                className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${
+                  currentView === 'student-homework' ? 'bg-indigo-50 text-indigo-600 font-bold' : 'text-slate-600 hover:text-indigo-600'
+                }`}
               >
-                <ClipboardList className="w-3.5 h-3.5 text-charcoal" />
+                <ClipboardList className="w-3.5 h-3.5 text-indigo-600" />
                 <span>Homework</span>
               </button>
 
               <button
                 onClick={() => onNavigate('student-marks')}
-                className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='student-marks'?'bg-coral text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}
+                className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${
+                  currentView === 'student-marks' ? 'bg-purple-50 text-purple-600 font-bold' : 'text-slate-600 hover:text-purple-600'
+                }`}
               >
-                <Award className="w-3.5 h-3.5 text-charcoal" />
+                <Award className="w-3.5 h-3.5 text-purple-600" />
                 <span>Marks</span>
               </button>
 
-              <button onClick={() => onNavigate('student-classes')} className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='student-classes'?'bg-amber-50 text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}>
-                <CalendarCheck className="w-3.5 h-3.5 text-charcoal" /><span>My Classes</span>
+              <button onClick={() => onNavigate('student-classes')} className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${currentView === 'student-classes' ? 'bg-amber-50 text-amber-700 font-bold' : 'text-slate-600 hover:text-amber-600'}`}>
+                <CalendarCheck className="w-3.5 h-3.5 text-amber-600" /><span>My Classes</span>
               </button>
-              <button onClick={() => onNavigate('student-ai')} className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='student-ai'?'bg-charcoal text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}><Sparkles className="w-3.5 h-3.5 text-charcoal" /><span>AI Learning</span></button>
-              <button onClick={() => onNavigate('my-tutor-requests')} className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='my-tutor-requests'?'bg-teal-50 text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}><Inbox className="w-3.5 h-3.5 text-charcoal" /><span>Tutor Bookings</span></button>
-              <button onClick={() => onNavigate('my-bookings')} className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='my-bookings'?'bg-charcoal text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}><CalendarCheck className="w-3.5 h-3.5 text-charcoal" /><span>My Classes</span></button>
+              <button onClick={() => onNavigate('student-ai')} className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${currentView === 'student-ai' ? 'bg-indigo-50 text-indigo-700 font-bold' : 'text-slate-600 hover:text-indigo-600'}`}><Sparkles className="w-3.5 h-3.5 text-indigo-600" /><span>AI Learning</span></button>
+              <button onClick={() => onNavigate('my-tutor-requests')} className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${currentView === 'my-tutor-requests' ? 'bg-teal-50 text-teal-700 font-bold' : 'text-slate-600 hover:text-teal-600'}`}><Inbox className="w-3.5 h-3.5 text-teal-600" /><span>Tutor Bookings</span></button>
+              <button onClick={() => onNavigate('my-bookings')} className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${currentView === 'my-bookings' ? 'bg-indigo-50 text-indigo-700 font-bold' : 'text-slate-600 hover:text-indigo-600'}`}><CalendarCheck className="w-3.5 h-3.5 text-indigo-600" /><span>My Classes</span></button>
             </>
           )}
 
@@ -121,7 +133,9 @@ const Navbar = ({ backendConnected: _backendConnected, isChecking: _isChecking, 
             <>
               <button
                 onClick={() => onNavigate('teacher-dashboard')}
-                className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='teacher-dashboard'?'bg-charcoal text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}
+                className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${
+                  currentView === 'teacher-dashboard' ? 'bg-indigo-50 text-indigo-700 font-bold' : 'text-slate-600 hover:text-indigo-600'
+                }`}
               >
                 <LayoutDashboard className="w-3.5 h-3.5" />
                 <span>Dashboard</span>
@@ -129,49 +143,55 @@ const Navbar = ({ backendConnected: _backendConnected, isChecking: _isChecking, 
 
               <button
                 onClick={() => onNavigate('teacher-students')}
-                className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='teacher-students'?'bg-charcoal text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}
+                className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${
+                  currentView === 'teacher-students' ? 'bg-indigo-50 text-indigo-700 font-bold' : 'text-slate-600 hover:text-indigo-600'
+                }`}
               >
-                <Users className="w-3.5 h-3.5 text-charcoal" />
+                <Users className="w-3.5 h-3.5 text-indigo-600" />
                 <span>My Students</span>
               </button>
 
               <button
                 onClick={() => onNavigate('teacher-attendance')}
-                className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='teacher-attendance'?'bg-emerald-50 text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}
+                className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${
+                  currentView === 'teacher-attendance' ? 'bg-emerald-50 text-emerald-700 font-bold' : 'text-slate-600 hover:text-emerald-600'
+                }`}
               >
-                <CalendarCheck className="w-3.5 h-3.5 text-charcoal" />
+                <CalendarCheck className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Attendance</span>
               </button>
 
               <button
                 onClick={() => onNavigate('teacher-homework')}
-                className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='teacher-homework'?'bg-blue-50 text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}
+                className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${
+                  currentView === 'teacher-homework' ? 'bg-blue-50 text-blue-700 font-bold' : 'text-slate-600 hover:text-blue-600'
+                }`}
               >
-                <ClipboardList className="w-3.5 h-3.5 text-charcoal" />
+                <ClipboardList className="w-3.5 h-3.5 text-blue-600" />
                 <span>Homework</span>
               </button>
 
               <button
                 onClick={() => onNavigate('teacher-classes')}
-                className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='teacher-classes'?'bg-amber-50 text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}
+                className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${currentView === 'teacher-classes' ? 'bg-amber-50 text-amber-700 font-bold' : 'text-slate-600 hover:text-amber-600'}`}
               >
-                <CalendarCheck className="w-3.5 h-3.5 text-charcoal" /><span>Classes</span>
+                <CalendarCheck className="w-3.5 h-3.5 text-amber-600" /><span>Classes</span>
               </button>
 
               <button
                 onClick={() => onNavigate('teacher-tutor-profile')}
-                className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='teacher-tutor-profile'?'bg-charcoal text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}
+                className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${currentView === 'teacher-tutor-profile' ? 'bg-indigo-50 text-indigo-700 font-bold' : 'text-slate-600 hover:text-indigo-600'}`}
               >
-                <GraduationCap className="w-3.5 h-3.5 text-charcoal" /><span>Tutor Profile</span>
+                <GraduationCap className="w-3.5 h-3.5 text-indigo-600" /><span>Tutor Profile</span>
               </button>
 
               <button
                 onClick={() => onNavigate('teacher-tutor-requests')}
-                className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='teacher-tutor-requests'?'bg-teal-50 text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}
+                className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${currentView === 'teacher-tutor-requests' ? 'bg-teal-50 text-teal-700 font-bold' : 'text-slate-600 hover:text-teal-600'}`}
               >
-                <Inbox className="w-3.5 h-3.5 text-charcoal" /><span>Requests</span>
+                <Inbox className="w-3.5 h-3.5 text-teal-600" /><span>Requests</span>
               </button>
-              <button onClick={() => onNavigate('my-bookings')} className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='my-bookings'?'bg-charcoal text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}><CalendarCheck className="w-3.5 h-3.5 text-charcoal" /><span>Bookings</span></button>
+              <button onClick={() => onNavigate('my-bookings')} className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${currentView === 'my-bookings' ? 'bg-indigo-50 text-indigo-700 font-bold' : 'text-slate-600 hover:text-indigo-600'}`}><CalendarCheck className="w-3.5 h-3.5 text-indigo-600" /><span>Bookings</span></button>
             </>
           )}
 
@@ -180,31 +200,37 @@ const Navbar = ({ backendConnected: _backendConnected, isChecking: _isChecking, 
             <>
               <button
                 onClick={() => onNavigate('parent-dashboard')}
-                className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='parent-dashboard'?'bg-emerald-50 text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}
+                className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${
+                  currentView === 'parent-dashboard' ? 'bg-emerald-50 text-emerald-700 font-bold' : 'text-slate-600 hover:text-emerald-600'
+                }`}
               >
-                <LayoutDashboard className="w-3.5 h-3.5 text-charcoal" />
+                <LayoutDashboard className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Parent Portal</span>
               </button>
 
               <button
                 onClick={() => onNavigate('parent-messages')}
-                className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='parent-messages'?'bg-emerald-50 text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}
+                className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${
+                  currentView === 'parent-messages' ? 'bg-emerald-50 text-emerald-700 font-bold' : 'text-slate-600 hover:text-emerald-600'
+                }`}
               >
-                <MessageSquare className="w-3.5 h-3.5 text-charcoal" />
+                <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Messages</span>
               </button>
 
-              <button onClick={() => onNavigate('my-tutor-requests')} className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='my-tutor-requests'?'bg-teal-50 text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}>
-                <Inbox className="w-3.5 h-3.5 text-charcoal" /><span>Tutor Bookings</span>
+              <button onClick={() => onNavigate('my-tutor-requests')} className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${currentView === 'my-tutor-requests' ? 'bg-teal-50 text-teal-700 font-bold' : 'text-slate-600 hover:text-teal-600'}`}>
+                <Inbox className="w-3.5 h-3.5 text-teal-600" /><span>Tutor Bookings</span>
               </button>
-              <button onClick={() => onNavigate('my-bookings')} className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='my-bookings'?'bg-charcoal text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}><CalendarCheck className="w-3.5 h-3.5 text-charcoal" /><span>My Classes</span></button>
+              <button onClick={() => onNavigate('my-bookings')} className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${currentView === 'my-bookings' ? 'bg-indigo-50 text-indigo-700 font-bold' : 'text-slate-600 hover:text-indigo-600'}`}><CalendarCheck className="w-3.5 h-3.5 text-indigo-600" /><span>My Classes</span></button>
             </>
           )}
 
           {isAuthenticated && user?.role === 'school' && (
             <button
               onClick={() => onNavigate('school-portal')}
-              className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='school-portal'?'bg-charcoal text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}
+              className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${
+                currentView === 'school-portal' ? 'bg-indigo-50 text-indigo-700 font-bold' : 'text-slate-600 hover:text-indigo-600'
+              }`}
             >
               <Building className="w-3.5 h-3.5 text-slate-500" />
               <span>Institution Portal</span>
@@ -216,12 +242,14 @@ const Navbar = ({ backendConnected: _backendConnected, isChecking: _isChecking, 
             <>
               <button
                 onClick={() => onNavigate('admin-dashboard')}
-                className={`px-3py-1.5rounded-lgtransition-colorsflexitems-centerspace-x-1.5${currentView==='admin-dashboard'?'bg-charcoal text-white font-bold shadow-xs':'text-[#0F172A] hover:bg-charcoal font-bold'}`}
+                className={`px-3 py-1.5 rounded-lg transition-colors flex items-center space-x-1.5 ${
+                  currentView === 'admin-dashboard' ? 'bg-indigo-900 text-white font-bold shadow-xs' : 'text-indigo-900 hover:bg-indigo-50 font-bold'
+                }`}
               >
-                <LayoutDashboard className="w-3.5 h-3.5 text-charcoal" />
+                <LayoutDashboard className="w-3.5 h-3.5 text-amber-500" />
                 <span>Admin Console</span>
               </button>
-              <button onClick={() => onNavigate('admin-marketplace')} className={`px-3py-1.5rounded-lgtransition-colors${currentView==='admin-marketplace'?'bg-amber-50 text-charcoal font-bold':'text-slate-600hover:text-[#0F172A]'}`}>Marketplace</button>
+              <button onClick={() => onNavigate('admin-marketplace')} className={`px-3 py-1.5 rounded-lg transition-colors ${currentView === 'admin-marketplace' ? 'bg-amber-50 text-amber-800 font-bold' : 'text-slate-600 hover:text-amber-700'}`}>Marketplace</button>
             </>
           )}
 
@@ -229,7 +257,9 @@ const Navbar = ({ backendConnected: _backendConnected, isChecking: _isChecking, 
           {isAuthenticated && (
             <button
               onClick={() => onNavigate('profile')}
-              className={`px-3py-1.5rounded-lgtransition-colors${currentView==='profile'?'bg-charcoal text-[#0F172A]':'text-slate-600hover:text-[#0F172A]'}`}
+              className={`px-3 py-1.5 rounded-lg transition-colors ${
+                currentView === 'profile' ? 'bg-indigo-50 text-indigo-600' : 'text-slate-600 hover:text-indigo-600'
+              }`}
             >
               My Account
             </button>
@@ -273,9 +303,9 @@ const Navbar = ({ backendConnected: _backendConnected, isChecking: _isChecking, 
                   onNavigate('home');
                 }}
                 title="Sign Out of EduSetu"
-                className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-charcoal bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors text-xs font-bold shadow-2xs"
+                className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors text-xs font-bold shadow-2xs"
               >
-                <LogOut className="w-3.5 h-3.5 text-charcoal" />
+                <LogOut className="w-3.5 h-3.5 text-rose-600" />
                 <span>Log Out</span>
               </button>
             </div>
@@ -283,7 +313,11 @@ const Navbar = ({ backendConnected: _backendConnected, isChecking: _isChecking, 
             <div className="flex items-center space-x-2">
               <button
                 onClick={() => onNavigate('login')}
-                className={`flexitems-centerspace-x-1.5px-3.5py-2rounded-xltext-xsfont-semiboldtransition-[background-color,color,box-shadow]duration-150ease-out${currentView==='login'?'bg-[#0F172A]text-whiteshadow-sm':'text-[#0F172A]hover:bg-slate-200bg-slate-100'}`}
+                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                  currentView === 'login'
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : 'text-slate-700 hover:text-indigo-600 bg-slate-100 hover:bg-slate-200'
+                }`}
               >
                 <LogIn className="w-3.5 h-3.5" />
                 <span>Sign In</span>
@@ -291,9 +325,10 @@ const Navbar = ({ backendConnected: _backendConnected, isChecking: _isChecking, 
 
               <button
                 onClick={() => onNavigate('register')}
-                className="flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-coral hover:bg-coral-hover text-white font-bold text-xs shadow-md shadow-coral/20 transition-[transform,background-color] duration-150 ease-out active:scale-[0.97]"
+                className="flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 hover:from-indigo-700 hover:to-purple-800 text-white font-extrabold text-xs shadow-md shadow-indigo-500/30 hover:shadow-indigo-500/50 ring-2 ring-indigo-400/40 transition-all hover:scale-[1.02] animate-pulse"
               >
-                <span>Get Started</span>
+                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                <span>Choose Role / Register 🚀</span>
               </button>
             </div>
           )}
@@ -306,6 +341,3 @@ const Navbar = ({ backendConnected: _backendConnected, isChecking: _isChecking, 
 };
 
 export default Navbar;
-
-
-

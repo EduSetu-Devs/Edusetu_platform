@@ -1,4 +1,4 @@
-﻿import apiClient from './api';
+import apiClient from './api';
 import { requestWithResult } from './httpHelper';
 
 // Public Tutor Search & Profiles

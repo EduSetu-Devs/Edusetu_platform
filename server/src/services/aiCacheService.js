@@ -1,4 +1,4 @@
-﻿const { AIQuestionCache } = require('../models');
+const { AIQuestionCache } = require('../models');
 const { getClient: getRedisClient, isReady: isRedisReady } = require('./redisClient');
 const logger = require('../utils/logger');
 
@@ -21,7 +21,7 @@ class AICacheService {
     return question
       .toLowerCase()
       .trim()
-      .replace(/[?.,!;:~`'"â€œâ€â€˜â€™()[\]{}]+/g, '')
+      .replace(/[?.,!;:~`'"“”‘’()[\]{}]+/g, '')
       .replace(/\s+/g, ' ');
   }
 

@@ -1,4 +1,4 @@
-﻿const path = require('path');
+const path = require('path');
 const dotenv = require('dotenv');
 const fs = require('fs');
 const logger = require('../utils/logger');
@@ -101,7 +101,7 @@ const connectDB = async () => {
       throw error;
     }
     logger.warn('----------------------------------------------------');
-    logger.warn(`âš ï¸  [Database Status] MySQL database connection issue.`);
+    logger.warn(`⚠️  [Database Status] MySQL database connection issue.`);
     logger.warn(`    Target: ${DB_DIALECT}://${DB_USER}@${DB_HOST}:${DB_PORT}/${DB_NAME}`);
     logger.warn(`    Error: ${error.message}`);
     logger.warn('    The server will continue running in offline database mode.');

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Comprehensive dataset of 48 verified Indian educators and tutors across 15+ major education hubs.
  * Covers: JEE, NEET, CBSE, ICSE, IB, State Boards, Python/Coding, Commerce, Humanities, and Regional Languages.
  */
@@ -10,7 +10,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'ashutosh.tripathi.tutor@edusetu.in',
     phone: '9829012341',
     profileImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-    headline: 'Senior Physics Faculty (Ex-Allen Kota) â€¢ JEE Advanced & Mains Specialist',
+    headline: 'Senior Physics Faculty (Ex-Allen Kota) • JEE Advanced & Mains Specialist',
     bio: 'B.Tech from IIT Roorkee with 11+ years of dedicated coaching in Kota. Specialized in Electrodynamics, Rotational Motion, and Modern Physics. Mentored over 140+ students into top IITs and NITs with concept-first derivations.',
     qualifications: 'B.Tech (IIT Roorkee), Ex-Allen & Resonance Kota',
     degree: 'B.Tech Mechanical Engineering',
@@ -42,7 +42,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'meenakshi.rathore.tutor@edusetu.in',
     phone: '9829012342',
     profileImage: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
-    headline: 'NEET-UG Biology Mentor â€¢ AIIMS Jodhpur Alumna â€¢ 360/360 Biology Prep',
+    headline: 'NEET-UG Biology Mentor • AIIMS Jodhpur Alumna • 360/360 Biology Prep',
     bio: 'MBBS graduate from AIIMS Jodhpur with 8 years of specialized mentoring for NEET-UG aspirants. In-depth NCERT line-by-line breakdown, mnemonic memory techniques, and high-yield genetics diagrams.',
     qualifications: 'MBBS (AIIMS Jodhpur), Certified Medical Educator',
     degree: 'MBBS',
@@ -73,7 +73,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'vipin.singhal.tutor@edusetu.in',
     phone: '9829012343',
     profileImage: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
-    headline: 'Organic & Inorganic Chemistry Expert â€¢ M.Sc IIT Kanpur',
+    headline: 'Organic & Inorganic Chemistry Expert • M.Sc IIT Kanpur',
     bio: 'Passionate chemistry mentor with 9 years of experience de-mystifying organic reaction mechanisms, named reactions, and coordination compounds. Simplifying chemistry for CBSE and JEE aspirants.',
     qualifications: 'M.Sc Chemistry (IIT Kanpur), CSIR-NET JRF Rank 18',
     degree: 'M.Sc Chemistry',
@@ -103,7 +103,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'sanjay.khandelwal.tutor@edusetu.in',
     phone: '9829012344',
     profileImage: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80',
-    headline: 'Mathematics & Calculus Mentor â€¢ BITS Pilani Alum â€¢ Olympiad Trainer',
+    headline: 'Mathematics & Calculus Mentor • BITS Pilani Alum • Olympiad Trainer',
     bio: 'BITS Pilani alumnus with 12 years of coaching experience in Jaipur. Specializing in Coordinate Geometry, Integral Calculus, and PRMO/RMO mathematics foundation.',
     qualifications: 'B.E. (BITS Pilani), M.Sc Mathematics',
     degree: 'B.E. Computer Science & M.Sc Math',
@@ -133,7 +133,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'deepika.shekhawat.tutor@edusetu.in',
     phone: '9829012345',
     profileImage: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80',
-    headline: 'CBSE & ICSE English Specialist â€¢ Creative Writing & Communication Mentor',
+    headline: 'CBSE & ICSE English Specialist • Creative Writing & Communication Mentor',
     bio: 'Gold medalist from Rajasthan University with an MA in English Literature. Specializes in analytical comprehension, prose/poetry appreciation, and grammar mastery for Classes 8 to 12.',
     qualifications: 'MA English (Gold Medalist), B.Ed',
     degree: 'MA English Literature',
@@ -165,9 +165,9 @@ const INDIAN_TUTORS_DATA = [
     email: 'harshvardhan.gupta.tutor@edusetu.in',
     phone: '9811023451',
     profileImage: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80',
-    headline: 'Ph.D. IIT Delhi â€¢ Senior Physics Consultant for CBSE 12 & Advanced JEE',
+    headline: 'Ph.D. IIT Delhi • Senior Physics Consultant for CBSE 12 & Advanced JEE',
     bio: 'Over 14 years of teaching excellence. Ph.D. in Applied Physics from IIT Delhi. Focused on conceptual rigor, numerical problem breakdowns, and removing physics anxiety for students.',
-    qualifications: 'Ph.D. Physics (IIT Delhi), M.Sc Physics (St. Stephenâ€™s College)',
+    qualifications: 'Ph.D. Physics (IIT Delhi), M.Sc Physics (St. Stephen’s College)',
     degree: 'Ph.D. Applied Physics',
     university: 'IIT Delhi',
     experienceYears: 14,
@@ -187,7 +187,7 @@ const INDIAN_TUTORS_DATA = [
     ],
     days: ['monday', 'tuesday', 'thursday', 'saturday'],
     reviews: [
-      { rating: 5, comment: 'The finest Physics teacher in Delhi NCR. His explanation of Faradayâ€™s Law is legendary.' }
+      { rating: 5, comment: 'The finest Physics teacher in Delhi NCR. His explanation of Faraday’s Law is legendary.' }
     ]
   },
   {
@@ -195,7 +195,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'pooja.aggarwal.tutor@edusetu.in',
     phone: '9811023452',
     profileImage: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&q=80',
-    headline: 'CBSE Class 10 & 12 Board Maths Specialist â€¢ 100% Pass Rate Track Record',
+    headline: 'CBSE Class 10 & 12 Board Maths Specialist • 100% Pass Rate Track Record',
     bio: 'M.Sc Mathematics from Hansraj College (Delhi University). Specialized in making Algebra, Trigonometry, and Vectors simple for students who feel nervous about maths. Step-by-step board answer writing techniques.',
     qualifications: 'M.Sc Mathematics (Hansraj College, DU), B.Ed',
     degree: 'M.Sc Mathematics',
@@ -217,7 +217,7 @@ const INDIAN_TUTORS_DATA = [
     ],
     days: ['monday', 'wednesday', 'friday', 'sunday'],
     reviews: [
-      { rating: 5, comment: 'Pooja Maâ€™am is extremely patient. My score jumped from 58% to 92% in CBSE Class 10!' }
+      { rating: 5, comment: 'Pooja Ma’am is extremely patient. My score jumped from 58% to 92% in CBSE Class 10!' }
     ]
   },
   {
@@ -225,7 +225,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'simran.kaur.tutor@edusetu.in',
     phone: '9811023453',
     profileImage: 'https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=400&q=80',
-    headline: 'Python, AI & CBSE CS/IP Mentor â€¢ B.Tech DTU â€¢ Young Coder Trainer',
+    headline: 'Python, AI & CBSE CS/IP Mentor • B.Tech DTU • Young Coder Trainer',
     bio: 'Software engineer turned educator. B.Tech from Delhi Technological University (DTU). Teaches Python programming, SQL databases, AI fundamentals, and CBSE Class 11-12 Computer Science with hands-on projects.',
     qualifications: 'B.Tech CSE (DTU Delhi), Certified Python Instructor',
     degree: 'B.Tech Computer Engineering',
@@ -248,7 +248,7 @@ const INDIAN_TUTORS_DATA = [
     ],
     days: ['tuesday', 'thursday', 'saturday', 'sunday'],
     reviews: [
-      { rating: 5, comment: 'Simran Maâ€™am made Python coding feel like playing a game. Best computer teacher ever!' }
+      { rating: 5, comment: 'Simran Ma’am made Python coding feel like playing a game. Best computer teacher ever!' }
     ]
   },
   {
@@ -256,13 +256,13 @@ const INDIAN_TUTORS_DATA = [
     email: 'amitabh.sen.tutor@edusetu.in',
     phone: '9811023454',
     profileImage: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80',
-    headline: 'Economics & Business Studies Expert â€¢ SRCC Alum & FMS MBA',
+    headline: 'Economics & Business Studies Expert • SRCC Alum & FMS MBA',
     bio: 'Shri Ram College of Commerce (SRCC) graduate with an MBA from FMS Delhi. 13 years of coaching for Microeconomics, Macroeconomics, Indian Economic Development, and CUET Commerce entrance.',
     qualifications: 'B.Com Hons (SRCC), MBA (FMS Delhi)',
     degree: 'B.Com (Hons) & MBA',
     university: 'SRCC, Delhi University',
     experienceYears: 13,
-    teachingExperience: 'Trained dozens of students who scored 100/100 in CBSE Economics and cracked SRCC / St. Stephenâ€™s.',
+    teachingExperience: 'Trained dozens of students who scored 100/100 in CBSE Economics and cracked SRCC / St. Stephen’s.',
     teachingMode: 'both',
     city: 'Gurgaon',
     area: 'DLF Phase 4',
@@ -287,7 +287,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'rameshwar.shastri.tutor@edusetu.in',
     phone: '9811023455',
     profileImage: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
-    headline: 'Sanskrit & Hindi Grammar Master â€¢ Acharya from Sampurnanand Sanskrit Univ',
+    headline: 'Sanskrit & Hindi Grammar Master • Acharya from Sampurnanand Sanskrit Univ',
     bio: 'Dedicated Sanskrit and Hindi teacher with 15 years of classical and modern pedagogy experience. Simplifying Sandhi, Samas, Dhaturoop, and CBSE Class 6-10 Sanskrit syllabus.',
     qualifications: 'Acharya (Sanskrit), MA Hindi, B.Ed',
     degree: 'Acharya & MA Hindi',
@@ -320,7 +320,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'raghavendra.rao.tutor@edusetu.in',
     phone: '9845012351',
     profileImage: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80',
-    headline: 'IISc Alumnus â€¢ Advanced Mathematics, Calculus & Olympiad Coach',
+    headline: 'IISc Alumnus • Advanced Mathematics, Calculus & Olympiad Coach',
     bio: 'M.S. in Mathematical Sciences from Indian Institute of Science (IISc Bengaluru). 12 years of coaching high-achieving students for JEE Advanced, KVPY, and Mathematical Olympiads.',
     qualifications: 'M.S. Research (IISc Bengaluru), B.Sc (Hons) Math',
     degree: 'M.S. Mathematical Sciences',
@@ -350,7 +350,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'aditi.krishnan.tutor@edusetu.in',
     phone: '9845012352',
     profileImage: 'https://images.unsplash.com/photo-1534751516642-a171edd270f2?auto=format&fit=crop&w=400&q=80',
-    headline: 'M.Tech IIIT-Bangalore â€¢ Python, Data Science & School AI Instructor',
+    headline: 'M.Tech IIIT-Bangalore • Python, Data Science & School AI Instructor',
     bio: 'Former senior data scientist with 6 years of passionate teaching. Making programming, logical thinking, Python, and web fundamentals intuitive for middle and high school students.',
     qualifications: 'M.Tech Computer Science (IIIT Bangalore)',
     degree: 'M.Tech Computer Science',
@@ -373,7 +373,7 @@ const INDIAN_TUTORS_DATA = [
     ],
     days: ['tuesday', 'thursday', 'saturday', 'sunday'],
     reviews: [
-      { rating: 5, comment: 'Aditi Maâ€™am helped my son build his first Machine Learning demo for the school science fair!' }
+      { rating: 5, comment: 'Aditi Ma’am helped my son build his first Machine Learning demo for the school science fair!' }
     ]
   },
   {
@@ -381,7 +381,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'vinay.hegde.tutor@edusetu.in',
     phone: '9845012353',
     profileImage: 'https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=400&q=80',
-    headline: 'B.Tech NIT Surathkal â€¢ Physics & Chemistry for CBSE & ICSE (Class 8-10)',
+    headline: 'B.Tech NIT Surathkal • Physics & Chemistry for CBSE & ICSE (Class 8-10)',
     bio: 'Engineer by training, teacher by heart. 8 years helping students build rock-solid conceptual foundations in Physics and Chemistry. Focus on real-world experiments and diagrams.',
     qualifications: 'B.Tech (NIT Surathkal)',
     degree: 'B.Tech Electrical & Electronics',
@@ -413,7 +413,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'venkat.murthy.tutor@edusetu.in',
     phone: '9848012361',
     profileImage: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=400&q=80',
-    headline: 'EAMCET & JEE Advanced Maths Legend â€¢ 16+ Years Experience in Hyderabad',
+    headline: 'EAMCET & JEE Advanced Maths Legend • 16+ Years Experience in Hyderabad',
     bio: 'Renowned mathematics tutor in Hyderabad with over 16 years of track record in EAMCET, JEE Mains, and Advanced. Master of shortcut methods and analytical clarity.',
     qualifications: 'M.Sc Mathematics (Osmania University), B.Ed',
     degree: 'M.Sc Mathematics',
@@ -443,7 +443,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'sowmya.reddy.tutor@edusetu.in',
     phone: '9848012362',
     profileImage: 'https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=400&q=80',
-    headline: 'BITS Hyderabad Alumna â€¢ Java, Python & High School CS Specialist',
+    headline: 'BITS Hyderabad Alumna • Java, Python & High School CS Specialist',
     bio: 'B.Tech in Computer Science from BITS Pilani Hyderabad Campus. Specializes in CBSE / ICSE computer science, ICSE Java (BlueJ), object-oriented programming, and algorithms.',
     qualifications: 'B.Tech Computer Science (BITS Hyderabad)',
     degree: 'B.Tech CSE',
@@ -466,7 +466,7 @@ const INDIAN_TUTORS_DATA = [
     ],
     days: ['tuesday', 'thursday', 'saturday'],
     reviews: [
-      { rating: 5, comment: 'ICSE Java BlueJ was a nightmare for me until Sowmya Maâ€™am started tutoring me. Got 100/100!' }
+      { rating: 5, comment: 'ICSE Java BlueJ was a nightmare for me until Sowmya Ma’am started tutoring me. Got 100/100!' }
     ]
   },
 
@@ -476,7 +476,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'sameer.kulkarni.tutor@edusetu.in',
     phone: '9822012371',
     profileImage: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=400&q=80',
-    headline: 'Ph.D. COEP Pune â€¢ Engineering Mechanics & Higher Mathematics Guru',
+    headline: 'Ph.D. COEP Pune • Engineering Mechanics & Higher Mathematics Guru',
     bio: 'Ph.D. from College of Engineering Pune (COEP) with 15+ years experience. Expert tutor for Class 11-12 Physics, Differential Equations, and First-Year Engineering Mathematics.',
     qualifications: 'Ph.D. (COEP Pune), M.Tech',
     degree: 'Ph.D. Mechanical & Applied Math',
@@ -507,11 +507,11 @@ const INDIAN_TUTORS_DATA = [
     email: 'cyrus.batliwala.tutor@edusetu.in',
     phone: '9820012381',
     profileImage: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=400&q=80',
-    headline: 'ICSE, ISC & IB English & World History Specialist â€¢ St. Xavierâ€™s Mumbai',
+    headline: 'ICSE, ISC & IB English & World History Specialist • St. Xavier’s Mumbai',
     bio: 'Over 13 years of mentoring students in South Mumbai and Bandra. Specializing in Shakespearean drama, critical literary analysis, creative writing, and Cambridge IGCSE/IB World History.',
-    qualifications: 'MA English Literature (St. Xavierâ€™s College Mumbai)',
+    qualifications: 'MA English Literature (St. Xavier’s College Mumbai)',
     degree: 'MA English Literature',
-    university: 'St. Xavierâ€™s College, Mumbai',
+    university: 'St. Xavier’s College, Mumbai',
     experienceYears: 13,
     teachingExperience: 'Former teacher at top ICSE schools in Mumbai. Private tutor to high-profile families.',
     teachingMode: 'both',
@@ -538,9 +538,9 @@ const INDIAN_TUTORS_DATA = [
     email: 'neha.shah.tutor@edusetu.in',
     phone: '9820012382',
     profileImage: 'https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&w=400&q=80',
-    headline: 'M.Sc IIT Bombay â€¢ Pure Mathematics, Statistics & CBSE 10/12 Specialist',
+    headline: 'M.Sc IIT Bombay • Pure Mathematics, Statistics & CBSE 10/12 Specialist',
     bio: 'M.Sc in Applied Statistics & Informatics from IIT Bombay. 8 years helping Mumbai students master Probability, Linear Programming, and Class 10/12 Board Mathematics with ease.',
-    qualifications: 'M.Sc (IIT Bombay), B.Sc (St. Xavierâ€™s Mumbai)',
+    qualifications: 'M.Sc (IIT Bombay), B.Sc (St. Xavier’s Mumbai)',
     degree: 'M.Sc Applied Statistics',
     university: 'IIT Bombay',
     experienceYears: 8,
@@ -560,7 +560,7 @@ const INDIAN_TUTORS_DATA = [
     ],
     days: ['monday', 'tuesday', 'thursday', 'friday'],
     reviews: [
-      { rating: 5, comment: 'Neha Maâ€™am helped my son understand Probability conceptually instead of just memorizing.' }
+      { rating: 5, comment: 'Neha Ma’am helped my son understand Probability conceptually instead of just memorizing.' }
     ]
   },
   {
@@ -568,7 +568,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'jamshed.vevai.tutor@edusetu.in',
     phone: '9820012383',
     profileImage: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=400&q=80',
-    headline: 'Chartered Accountant (FCA) â€¢ Accountancy & Financial Management Mentor',
+    headline: 'Chartered Accountant (FCA) • Accountancy & Financial Management Mentor',
     bio: 'Practicing Chartered Accountant with 11 years of academic teaching. Specialist in Class 11-12 Accountancy (Partnership, Company Accounts, Cash Flow) and CA Foundation preparation.',
     qualifications: 'FCA (ICAI), B.Com Hons (HR College Mumbai)',
     degree: 'Chartered Accountant (FCA)',
@@ -598,7 +598,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'tanvi.joshi.tutor@edusetu.in',
     phone: '9822012372',
     profileImage: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80',
-    headline: 'Ferguson College Alumna â€¢ Biology & General Science for Class 8-10',
+    headline: 'Ferguson College Alumna • Biology & General Science for Class 8-10',
     bio: 'M.Sc in Zoology from Ferguson College Pune with a B.Ed. 6 years of enthusiastic science teaching with microscopic slide demos and interactive mind maps.',
     qualifications: 'M.Sc Zoology (Ferguson College Pune), B.Ed',
     degree: 'M.Sc Zoology',
@@ -621,7 +621,7 @@ const INDIAN_TUTORS_DATA = [
     ],
     days: ['tuesday', 'thursday', 'saturday'],
     reviews: [
-      { rating: 5, comment: 'Tanvi Maâ€™amâ€™s diagrammatic summaries are gold for CBSE Class 10 Science.' }
+      { rating: 5, comment: 'Tanvi Ma’am’s diagrammatic summaries are gold for CBSE Class 10 Science.' }
     ]
   },
 
@@ -631,7 +631,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'anand.jha.tutor@edusetu.in',
     phone: '9431012391',
     profileImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-    headline: 'Patna Science College Alum â€¢ Super-30 Pedagogy in Mathematics for JEE',
+    headline: 'Patna Science College Alum • Super-30 Pedagogy in Mathematics for JEE',
     bio: '14 years of hardcore mathematics teaching in Patna. Specializing in high-speed algebraic manipulation, coordinate geometry, and breaking down tough JEE problems using intuitive first principles.',
     qualifications: 'M.Sc Mathematics (Patna Science College), Ex-Super30 Teaching Associate',
     degree: 'M.Sc Pure Mathematics',
@@ -653,7 +653,7 @@ const INDIAN_TUTORS_DATA = [
     ],
     days: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'],
     reviews: [
-      { rating: 5, comment: 'Jha Sir teaches maths from the grassroot level. He doesnâ€™t let you leave without understanding.' }
+      { rating: 5, comment: 'Jha Sir teaches maths from the grassroot level. He doesn’t let you leave without understanding.' }
     ]
   },
   {
@@ -661,7 +661,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'satish.sharma.tutor@edusetu.in',
     phone: '9431012392',
     profileImage: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=400&q=80',
-    headline: 'Concepts of Physics (HC Verma Specialist) â€¢ Class 11-12 & JEE Physics',
+    headline: 'Concepts of Physics (HC Verma Specialist) • Class 11-12 & JEE Physics',
     bio: 'M.Sc in Physics with 12 years of coaching students on every single problem in HC Verma. Step-by-step free body diagrams and energy conservation principles made crystal clear.',
     qualifications: 'M.Sc Physics (Patna University), B.Ed',
     degree: 'M.Sc Physics',
@@ -693,7 +693,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'subhashish.banerjee.tutor@edusetu.in',
     phone: '9830012401',
     profileImage: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80',
-    headline: 'Presidency College Alum â€¢ Pure Mathematics & Advanced Calculus',
+    headline: 'Presidency College Alum • Pure Mathematics & Advanced Calculus',
     bio: '18 years of academic teaching in Kolkata. Former guest lecturer at Calcutta University. Master of Rigorous Mathematical Proofs, Real Analysis, and ISC / CBSE Class 11-12 Mathematics.',
     qualifications: 'M.Sc Pure Mathematics (Presidency College, Kolkata)',
     degree: 'M.Sc Pure Mathematics',
@@ -723,7 +723,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'mousumi.chatterjee.tutor@edusetu.in',
     phone: '9830012402',
     profileImage: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
-    headline: 'Jadavpur University Alumna â€¢ ICSE/ISC English Literature & Language Specialist',
+    headline: 'Jadavpur University Alumna • ICSE/ISC English Literature & Language Specialist',
     bio: 'MA in English Literature from Jadavpur University. 12 years of helping ICSE and ISC students analyze poetry, drama (Macbeth, Tempest), and write high-scoring grammatical answers.',
     qualifications: 'MA English (Jadavpur University), B.Ed',
     degree: 'MA English Literature',
@@ -753,7 +753,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'ananya.sengupta.tutor@edusetu.in',
     phone: '9830012403',
     profileImage: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80',
-    headline: 'M.Sc Chemistry (Calcutta Univ) â€¢ Physical & Inorganic Chemistry for Class 9-12',
+    headline: 'M.Sc Chemistry (Calcutta Univ) • Physical & Inorganic Chemistry for Class 9-12',
     bio: '10 years of mentoring students in Kolkata for CBSE and WB Board Chemistry. Simplifying the Periodic Table, Chemical Bonding, and Thermodynamics with vivid analogies.',
     qualifications: 'M.Sc Chemistry (University of Calcutta), B.Ed',
     degree: 'M.Sc Chemistry',
@@ -776,7 +776,7 @@ const INDIAN_TUTORS_DATA = [
     ],
     days: ['monday', 'tuesday', 'thursday', 'friday'],
     reviews: [
-      { rating: 5, comment: 'Chemical bonding was always abstract for me, but Ananya Maâ€™am made it so intuitive.' }
+      { rating: 5, comment: 'Chemical bonding was always abstract for me, but Ananya Ma’am made it so intuitive.' }
     ]
   },
 
@@ -786,7 +786,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'tariq.ansari.tutor@edusetu.in',
     phone: '9415012411',
     profileImage: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
-    headline: 'AMU Alum â€¢ Chemistry & NEET-UG Specialist â€¢ 11 Years in Lucknow',
+    headline: 'AMU Alum • Chemistry & NEET-UG Specialist • 11 Years in Lucknow',
     bio: 'M.Sc Chemistry from Aligarh Muslim University (AMU). Over 11 years coaching UP Board, CBSE, and NEET aspirants in Lucknow. Focused on Organic reactions and numerical calculations.',
     qualifications: 'M.Sc Chemistry (AMU Aligarh), CSIR-NET',
     degree: 'M.Sc Chemistry',
@@ -816,7 +816,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'vandana.shukla.tutor@edusetu.in',
     phone: '9415012412',
     profileImage: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&q=80',
-    headline: 'Ph.D. Lucknow University â€¢ Hindi Literature, Grammar & CBSE Hindi Expert',
+    headline: 'Ph.D. Lucknow University • Hindi Literature, Grammar & CBSE Hindi Expert',
     bio: 'Ph.D. in Hindi Literature from Lucknow University with 14 years of teaching experience. Master of Hindi Vyakaran, Ras, Chhand, Alankar, and high-scoring essay writing for board students.',
     qualifications: 'Ph.D. Hindi, MA Sanskrit, B.Ed',
     degree: 'Ph.D. Hindi Literature',
@@ -847,7 +847,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'devendra.singh.tutor@edusetu.in',
     phone: '9415012413',
     profileImage: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80',
-    headline: 'B.Tech IIT Kanpur â€¢ Mathematics & Physics Foundation for Class 9-12',
+    headline: 'B.Tech IIT Kanpur • Mathematics & Physics Foundation for Class 9-12',
     bio: 'B.Tech from IIT Kanpur with 7 years of personalized tutoring in Kanpur and online. Passionate about developing genuine mathematical curiosity in young minds.',
     qualifications: 'B.Tech (IIT Kanpur)',
     degree: 'B.Tech Civil Engineering',
@@ -880,7 +880,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'sundaram.natarajan.tutor@edusetu.in',
     phone: '9840012421',
     profileImage: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80',
-    headline: 'IIT Madras M.Sc â€¢ 16 Years Mentoring CBSE & JEE/NEET Physics in Chennai',
+    headline: 'IIT Madras M.Sc • 16 Years Mentoring CBSE & JEE/NEET Physics in Chennai',
     bio: 'M.Sc Physics from IIT Madras with 16 years of coaching excellence in Anna Nagar and Adyar. In-depth conceptual physics, ray optics, and electromagnetism breakdown.',
     qualifications: 'M.Sc Physics (IIT Madras), B.Sc (Loyola College Chennai)',
     degree: 'M.Sc Physics',
@@ -910,7 +910,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'karthik.subramanian.tutor@edusetu.in',
     phone: '9840012422',
     profileImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-    headline: 'B.Tech Anna University â€¢ CBSE Class 10 & 12 Mathematics Master',
+    headline: 'B.Tech Anna University • CBSE Class 10 & 12 Mathematics Master',
     bio: '8 years of dedicated mathematics tutoring in Chennai. Master of CBSE question patterns, NCERT Exemplar walkthroughs, and eliminating silly algebraic errors.',
     qualifications: 'B.Tech (CEG Anna University)',
     degree: 'B.Tech Information Technology',
@@ -932,7 +932,7 @@ const INDIAN_TUTORS_DATA = [
     ],
     days: ['tuesday', 'thursday', 'saturday', 'sunday'],
     reviews: [
-      { rating: 5, comment: 'Karthik Sirâ€™s weekly tests and error analysis gave me the confidence to score 95 in Class 12 Maths.' }
+      { rating: 5, comment: 'Karthik Sir’s weekly tests and error analysis gave me the confidence to score 95 in Class 12 Maths.' }
     ]
   },
 
@@ -942,7 +942,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'ketan.patel.tutor@edusetu.in',
     phone: '9898012431',
     profileImage: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80',
-    headline: 'Commerce, Accountancy & Economics Specialist â€¢ M.Com & CA Inter',
+    headline: 'Commerce, Accountancy & Economics Specialist • M.Com & CA Inter',
     bio: '9 years of coaching experience in Ahmedabad for CBSE, GSEB, and ISC commerce students. Specializing in Financial Accounting, GST concepts, and Microeconomics.',
     qualifications: 'M.Com (Gujarat University), CA Inter Qualified',
     degree: 'M.Com Accountancy',
@@ -965,7 +965,7 @@ const INDIAN_TUTORS_DATA = [
     ],
     days: ['monday', 'wednesday', 'friday', 'saturday'],
     reviews: [
-      { rating: 5, comment: 'Accounting partnership accounts became crystal clear under Ketan Sirâ€™s mentorship.' }
+      { rating: 5, comment: 'Accounting partnership accounts became crystal clear under Ketan Sir’s mentorship.' }
     ]
   },
   {
@@ -973,7 +973,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'manish.malviya.tutor@edusetu.in',
     phone: '9893012441',
     profileImage: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80',
-    headline: 'M.Sc DAVV Indore â€¢ Mathematics & NTSE / Olympiad Trainer for Class 8-10',
+    headline: 'M.Sc DAVV Indore • Mathematics & NTSE / Olympiad Trainer for Class 8-10',
     bio: '7 years of coaching middle and high school students in Indore. Focus on logical reasoning, mental maths speed, geometry proofs, and NTSE Stage 1 & 2 preparation.',
     qualifications: 'M.Sc Mathematics (DAVV Indore), B.Ed',
     degree: 'M.Sc Mathematics',
@@ -995,7 +995,7 @@ const INDIAN_TUTORS_DATA = [
     ],
     days: ['tuesday', 'thursday', 'saturday', 'sunday'],
     reviews: [
-      { rating: 5, comment: 'Manish Sirâ€™s mental math tricks helped me crack NTSE with ease!' }
+      { rating: 5, comment: 'Manish Sir’s mental math tricks helped me crack NTSE with ease!' }
     ]
   },
   {
@@ -1003,7 +1003,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'gurpreet.sandhu.tutor@edusetu.in',
     phone: '9872012451',
     profileImage: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=400&q=80',
-    headline: 'Panjab University Alum â€¢ NEET Biology & Botany Expert in Chandigarh',
+    headline: 'Panjab University Alum • NEET Biology & Botany Expert in Chandigarh',
     bio: 'M.Sc in Botany from Panjab University Chandigarh. 10 years of mentoring medical aspirants across Chandigarh, Mohali, and Panchkula (Tricity). High-retention visual diagrams for Genetics and Plant Physiology.',
     qualifications: 'M.Sc Botany (Panjab University Chandigarh), CSIR-NET',
     degree: 'M.Sc Botany',
@@ -1026,7 +1026,7 @@ const INDIAN_TUTORS_DATA = [
     ],
     days: ['monday', 'wednesday', 'friday', 'saturday'],
     reviews: [
-      { rating: 5, comment: 'Plant Physiology was so tough for me, but Sandhu Sirâ€™s flowcharts made it unforgettable!' }
+      { rating: 5, comment: 'Plant Physiology was so tough for me, but Sandhu Sir’s flowcharts made it unforgettable!' }
     ]
   },
   {
@@ -1034,7 +1034,7 @@ const INDIAN_TUTORS_DATA = [
     email: 'harleen.kaur.tutor@edusetu.in',
     phone: '9872012452',
     profileImage: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80',
-    headline: 'CELTA Certified â€¢ Spoken English, Debate & Board English Specialist',
+    headline: 'CELTA Certified • Spoken English, Debate & Board English Specialist',
     bio: 'Cambridge CELTA certified trainer with an MA in English. 8 years helping students master fluent spoken English, confidence, vocabulary, and CBSE / ICSE English literature.',
     qualifications: 'MA English, Cambridge CELTA Certified',
     degree: 'MA English & CELTA',
@@ -1056,7 +1056,7 @@ const INDIAN_TUTORS_DATA = [
     ],
     days: ['tuesday', 'thursday', 'saturday', 'sunday'],
     reviews: [
-      { rating: 5, comment: 'My daughter overcame her stage fear and won the inter-school debate under Harleen Maâ€™am.' }
+      { rating: 5, comment: 'My daughter overcame her stage fear and won the inter-school debate under Harleen Ma’am.' }
     ]
   }
 ];

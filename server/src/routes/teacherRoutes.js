@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const router = express.Router();
 const authMiddleware = require('../middleware/authMiddleware');
 const { authorizeRoles } = require('../middleware/roleMiddleware');
@@ -146,7 +146,7 @@ router.get('/marks/summary', getClassResultSummary);
 router.get('/marks/student/:studentId', getStudentMarks);
 router.get('/marks/student/:studentId/result', getStudentResult);
 
-// Teacher â†” Parent Messaging Endpoints (Step 7A)
+// Teacher ↔ Parent Messaging Endpoints (Step 7A)
 router.get('/conversations', getConversations);
 router.get('/message-contacts', getMessageContacts);
 router.post('/conversations', createConversation);

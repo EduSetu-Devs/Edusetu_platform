@@ -92,7 +92,7 @@ class MockAIProvider extends BaseAIProvider {
       }));
 
     recs.unshift({
-      subject: `${s} â€” ${t}`,
+      subject: `${s} — ${t}`,
       actions: [
         `Master foundational theorems, rules, and definition statements for ${t}.`,
         `Complete 5-8 targeted practice problems to build derivation confidence.`,
@@ -236,15 +236,15 @@ class MockAIProvider extends BaseAIProvider {
       }
       if (isHindi) {
         return {
-          explanation: 'Python à¤®à¥‡à¤‚ Loop à¤à¤• à¤à¤¸à¥€ à¤¤à¤•à¤¨à¥€à¤• (control structure) à¤¹à¥ˆ à¤œà¤¿à¤¸à¤•à¤¾ à¤‰à¤ªà¤¯à¥‹à¤— à¤•à¤¿à¤¸à¥€ à¤•à¥‹à¤¡ à¤¬à¥à¤²à¥‰à¤• à¤•à¥‹ à¤¬à¤¾à¤°-à¤¬à¤¾à¤° (repeatedly) à¤šà¤²à¤¾à¤¨à¥‡ à¤•à¥‡ à¤²à¤¿à¤ à¤•à¤¿à¤¯à¤¾ à¤œà¤¾à¤¤à¤¾ à¤¹à¥ˆà¥¤',
+          explanation: 'Python में Loop एक ऐसी तकनीक (control structure) है जिसका उपयोग किसी कोड ब्लॉक को बार-बार (repeatedly) चलाने के लिए किया जाता है।',
           steps: [
-            '1. For Loop: à¤•à¤¿à¤¸à¥€ sequence (à¤œà¥ˆà¤¸à¥‡ list, tuple, string, à¤¯à¤¾ range) à¤•à¥‡ à¤ªà¥à¤°à¤¤à¥à¤¯à¥‡à¤• element à¤ªà¤° à¤à¤•-à¤à¤• à¤•à¤°à¤•à¥‡ iterate à¤•à¤°à¤¤à¤¾ à¤¹à¥ˆà¥¤ Example: for i in range(5): print(i)',
-            '2. While Loop: à¤œà¤¬ à¤¤à¤• à¤¦à¥€ à¤—à¤ˆ condition True à¤°à¤¹à¤¤à¥€ à¤¹à¥ˆ, à¤¤à¤¬ à¤¤à¤• à¤•à¥‹à¤¡ à¤•à¥‹ à¤¬à¤¾à¤°-à¤¬à¤¾à¤° execute à¤•à¤°à¤¤à¤¾ à¤°à¤¹à¤¤à¤¾ à¤¹à¥ˆà¥¤ Example: count = 0; while count < 5: count += 1',
-            '3. Control Statements: break (à¤²à¥‚à¤ª à¤•à¥‹ à¤¤à¥à¤°à¤‚à¤¤ à¤°à¥‹à¤•à¤¨à¥‡ à¤•à¥‡ à¤²à¤¿à¤) à¤”à¤° continue (à¤…à¤—à¤²à¥‡ à¤šà¤•à¥à¤° à¤ªà¤° à¤œà¤¾à¤¨à¥‡ à¤•à¥‡ à¤²à¤¿à¤) à¤•à¤¾ à¤‡à¤¸à¥à¤¤à¥‡à¤®à¤¾à¤² à¤¹à¥‹à¤¤à¤¾ à¤¹à¥ˆà¥¤'
+            '1. For Loop: किसी sequence (जैसे list, tuple, string, या range) के प्रत्येक element पर एक-एक करके iterate करता है। Example: for i in range(5): print(i)',
+            '2. While Loop: जब तक दी गई condition True रहती है, तब तक कोड को बार-बार execute करता रहता है। Example: count = 0; while count < 5: count += 1',
+            '3. Control Statements: break (लूप को तुरंत रोकने के लिए) और continue (अगले चक्र पर जाने के लिए) का इस्तेमाल होता है।'
           ],
-          example: '# Example: 1 à¤¸à¥‡ 5 à¤¤à¤• print à¤•à¤°à¤¨à¤¾\nfor i in range(1, 6):\n    print("Number:", i)',
-          summary: 'Loops à¤•à¥‹à¤¡ à¤•à¥‹ à¤¦à¥‹à¤¹à¤°à¤¾à¤¨à¥‡ à¤¸à¥‡ à¤¬à¤šà¤¾à¤¤à¥‡ à¤¹à¥ˆà¤‚ à¤”à¤° à¤ªà¥à¤°à¥‹à¤—à¥à¤°à¤¾à¤® à¤•à¥‹ à¤¤à¥‡à¤œà¤¼ à¤”à¤° à¤¸à¤‚à¤•à¥à¤·à¤¿à¤ªà¥à¤¤ à¤¬à¤¨à¤¾à¤¤à¥‡ à¤¹à¥ˆà¤‚à¥¤',
-          practiceQuestions: ['Python à¤®à¥‡à¤‚ for loop à¤”à¤° while loop à¤®à¥‡à¤‚ à¤•à¥à¤¯à¤¾ à¤…à¤‚à¤¤à¤° à¤¹à¥ˆ?', 'range() function à¤•à¤¾ à¤•à¥à¤¯à¤¾ à¤‰à¤ªà¤¯à¥‹à¤— à¤¹à¥ˆ?']
+          example: '# Example: 1 से 5 तक print करना\nfor i in range(1, 6):\n    print("Number:", i)',
+          summary: 'Loops कोड को दोहराने से बचाते हैं और प्रोग्राम को तेज़ और संक्षिप्त बनाते हैं।',
+          practiceQuestions: ['Python में for loop और while loop में क्या अंतर है?', 'range() function का क्या उपयोग है?']
         };
       }
       return {
@@ -265,40 +265,40 @@ class MockAIProvider extends BaseAIProvider {
       const isHindi = qLower.includes('kya') || qLower.includes('kaise') || qLower.includes('batao');
       if (isDeep) {
         return {
-          explanation: "[Deep-Dive Masterclass: Photosynthesis Biochemical Mechanism] Photosynthesis is the anabolic process by which photoautotrophs convert light radiant energy into chemical energy stored in glucose bonds: 6COâ‚‚ + 6Hâ‚‚O + Photons -> Câ‚†Hâ‚â‚‚Oâ‚† + 6Oâ‚‚.",
+          explanation: "[Deep-Dive Masterclass: Photosynthesis Biochemical Mechanism] Photosynthesis is the anabolic process by which photoautotrophs convert light radiant energy into chemical energy stored in glucose bonds: 6CO₂ + 6H₂O + Photons -> C₆H₁₂O₆ + 6O₂.",
           steps: [
-            "1. Dual-Phase Mechanism: A) Light-Dependent Reactions (in Thylakoid membranes): Photons split water (Photolysis: 2Hâ‚‚O -> 4Hâº + 4eâ» + Oâ‚‚), generating ATP and NADPH. B) Light-Independent Calvin Cycle (in Stroma): COâ‚‚ is fixed by RuBisCO enzyme to produce G3P / Glucose.",
-            "2. Limiting Factors (Blackman's Law): Photosynthetic rate is constrained by the factor in shortest supply: Light intensity, COâ‚‚ concentration (optimal ~0.04%), or Temperature (enzyme denaturation above 40Â°C).",
+            "1. Dual-Phase Mechanism: A) Light-Dependent Reactions (in Thylakoid membranes): Photons split water (Photolysis: 2H₂O -> 4H⁺ + 4e⁻ + O₂), generating ATP and NADPH. B) Light-Independent Calvin Cycle (in Stroma): CO₂ is fixed by RuBisCO enzyme to produce G3P / Glucose.",
+            "2. Limiting Factors (Blackman's Law): Photosynthetic rate is constrained by the factor in shortest supply: Light intensity, CO₂ concentration (optimal ~0.04%), or Temperature (enzyme denaturation above 40°C).",
             "3. Ecological Significance: Produces 100% of atmospheric oxygen required for aerobic respiration and serves as the primary trophic energy source for the biosphere.",
-            "4. Common Exam Pitfalls: Trap A: Plants DO undergo cellular respiration 24 hours a day using mitochondria; photosynthesis only operates when light is absorbed. Trap B: The oxygen released comes from splitting WATER (Hâ‚‚O), NOT from carbon dioxide."
+            "4. Common Exam Pitfalls: Trap A: Plants DO undergo cellular respiration 24 hours a day using mitochondria; photosynthesis only operates when light is absorbed. Trap B: The oxygen released comes from splitting WATER (H₂O), NOT from carbon dioxide."
           ],
-          example: "Chemical Reaction: 6COâ‚‚ + 6Hâ‚‚O + Solar Photons (Chlorophyll) -> Câ‚†Hâ‚â‚‚Oâ‚† (Glucose) + 6Oâ‚‚ (Atmospheric Oxygen)",
+          example: "Chemical Reaction: 6CO₂ + 6H₂O + Solar Photons (Chlorophyll) -> C₆H₁₂O₆ (Glucose) + 6O₂ (Atmospheric Oxygen)",
           summary: "Photosynthesis couples photon absorption in thylakoids with RuBisCO carbon fixation in stroma to power living systems."
         };
       }
       if (isHindi) {
         return {
-          explanation: 'Photosynthesis (à¤ªà¥à¤°à¤•à¤¾à¤¶ à¤¸à¤‚à¤¶à¥à¤²à¥‡à¤·à¤£) à¤µà¤¹ à¤ªà¥à¤°à¤•à¥à¤°à¤¿à¤¯à¤¾ à¤¹à¥ˆ à¤œà¤¿à¤¸à¤•à¥‡ à¤¦à¥à¤µà¤¾à¤°à¤¾ à¤¹à¤°à¥‡ à¤ªà¥Œà¤§à¥‡ à¤¸à¥‚à¤°à¥à¤¯ à¤•à¥‡ à¤ªà¥à¤°à¤•à¤¾à¤¶, à¤ªà¤¾à¤¨à¥€ à¤”à¤° à¤•à¤¾à¤°à¥à¤¬à¤¨ à¤¡à¤¾à¤‡à¤‘à¤•à¥à¤¸à¤¾à¤‡à¤¡ à¤•à¥€ à¤®à¤¦à¤¦ à¤¸à¥‡ à¤…à¤ªà¤¨à¤¾ à¤­à¥‹à¤œà¤¨ (à¤—à¥à¤²à¥‚à¤•à¥‹à¤œ) à¤¬à¤¨à¤¾à¤¤à¥‡ à¤¹à¥ˆà¤‚à¥¤',
+          explanation: 'Photosynthesis (प्रकाश संश्लेषण) वह प्रक्रिया है जिसके द्वारा हरे पौधे सूर्य के प्रकाश, पानी और कार्बन डाइऑक्साइड की मदद से अपना भोजन (ग्लूकोज) बनाते हैं।',
           steps: [
-            '1. à¤ªà¥Œà¤§à¥‡ à¤•à¥€ à¤œà¤¡à¤¼à¥‡à¤‚ à¤®à¤¿à¤Ÿà¥à¤Ÿà¥€ à¤¸à¥‡ à¤ªà¤¾à¤¨à¥€ à¤”à¤° à¤–à¤¨à¤¿à¤œ à¤¸à¥‹à¤–à¤¤à¥€ à¤¹à¥ˆà¤‚à¥¤',
-            '2. à¤ªà¤¤à¥à¤¤à¥‹à¤‚ à¤®à¥‡à¤‚ à¤®à¥Œà¤œà¥‚à¤¦ à¤¸à¥à¤Ÿà¥‹à¤®à¥‡à¤Ÿà¤¾ (à¤°à¤‚à¤§à¥à¤°) à¤¹à¤µà¤¾ à¤¸à¥‡ à¤•à¤¾à¤°à¥à¤¬à¤¨ à¤¡à¤¾à¤‡à¤‘à¤•à¥à¤¸à¤¾à¤‡à¤¡ (COâ‚‚) à¤²à¥‡à¤¤à¥‡ à¤¹à¥ˆà¤‚à¥¤',
-            '3. à¤ªà¤¤à¥à¤¤à¥‹à¤‚ à¤•à¤¾ à¤¹à¤°à¤¾ à¤µà¤°à¥à¤£à¤• (à¤•à¥à¤²à¥‹à¤°à¥‹à¤«à¤¿à¤²) à¤¸à¥‚à¤°à¥à¤¯ à¤•à¥‡ à¤ªà¥à¤°à¤•à¤¾à¤¶ à¤•à¥‹ à¤…à¤µà¤¶à¥‹à¤·à¤¿à¤¤ à¤•à¤°à¤¤à¤¾ à¤¹à¥ˆà¥¤',
-            '4. à¤ªà¥Œà¤§à¥‡ à¤—à¥à¤²à¥‚à¤•à¥‹à¤œ (à¤Šà¤°à¥à¤œà¤¾) à¤¬à¤¨à¤¾à¤¤à¥‡ à¤¹à¥ˆà¤‚ à¤”à¤° à¤‘à¤•à¥à¤¸à¥€à¤œà¤¨ (Oâ‚‚) à¤—à¥ˆà¤¸ à¤¬à¤¾à¤¹à¤° à¤›à¥‹à¤¡à¤¼à¤¤à¥‡ à¤¹à¥ˆà¤‚à¥¤'
+            '1. पौधे की जड़ें मिट्टी से पानी और खनिज सोखती हैं।',
+            '2. पत्तों में मौजूद स्टोमेटा (रंध्र) हवा से कार्बन डाइऑक्साइड (CO₂) लेते हैं।',
+            '3. पत्तों का हरा वर्णक (क्लोरोफिल) सूर्य के प्रकाश को अवशोषित करता है।',
+            '4. पौधे ग्लूकोज (ऊर्जा) बनाते हैं और ऑक्सीजन (O₂) गैस बाहर छोड़ते हैं।'
           ],
-          example: 'à¤°à¤¾à¤¸à¤¾à¤¯à¤¨à¤¿à¤• à¤¸à¤®à¥€à¤•à¤°à¤£: 6COâ‚‚ + 6Hâ‚‚O + à¤¸à¥‚à¤°à¥à¤¯ à¤•à¤¾ à¤ªà¥à¤°à¤•à¤¾à¤¶ -> Câ‚†Hâ‚â‚‚Oâ‚† (à¤—à¥à¤²à¥‚à¤•à¥‹à¤œ) + 6Oâ‚‚ (à¤‘à¤•à¥à¤¸à¥€à¤œà¤¨).',
-          summary: 'Photosynthesis à¤œà¥€à¤µà¤¨ à¤•à¥‡ à¤²à¤¿à¤ à¤…à¤¨à¤¿à¤µà¤¾à¤°à¥à¤¯ à¤¹à¥ˆ à¤•à¥à¤¯à¥‹à¤‚à¤•à¤¿ à¤¯à¤¹ à¤ªà¥ƒà¤¥à¥à¤µà¥€ à¤ªà¤° à¤‘à¤•à¥à¤¸à¥€à¤œà¤¨ à¤”à¤° à¤ªà¥Œà¤§à¥‹à¤‚ à¤•à¥‡ à¤°à¥‚à¤ª à¤®à¥‡à¤‚ à¤­à¥‹à¤œà¤¨ à¤ªà¥à¤°à¤¦à¤¾à¤¨ à¤•à¤°à¤¤à¤¾ à¤¹à¥ˆà¥¤'
+          example: 'रासायनिक समीकरण: 6CO₂ + 6H₂O + सूर्य का प्रकाश -> C₆H₁₂O₆ (ग्लूकोज) + 6O₂ (ऑक्सीजन).',
+          summary: 'Photosynthesis जीवन के लिए अनिवार्य है क्योंकि यह पृथ्वी पर ऑक्सीजन और पौधों के रूप में भोजन प्रदान करता है।'
         };
       }
       return {
         explanation: 'Photosynthesis is the biochemical process by which green plants and algae synthesize glucose (energy) from carbon dioxide and water using sunlight absorbed by chlorophyll.',
         steps: [
-          'Step 1: Water (Hâ‚‚O) is absorbed from the soil by roots and transported to leaves via xylem.',
-          'Step 2: Carbon dioxide (COâ‚‚) enters through tiny pores on leaves called stomata.',
+          'Step 1: Water (H₂O) is absorbed from the soil by roots and transported to leaves via xylem.',
+          'Step 2: Carbon dioxide (CO₂) enters through tiny pores on leaves called stomata.',
           'Step 3: Chlorophyll pigment inside chloroplasts captures solar photon energy.',
           'Step 4: Light energy splits water molecules, producing chemical energy (ATP/NADPH).',
-          'Step 5: Glucose (Câ‚†Hâ‚â‚‚Oâ‚†) is produced for plant nourishment, and Oxygen (Oâ‚‚) is released as a byproduct.'
+          'Step 5: Glucose (C₆H₁₂O₆) is produced for plant nourishment, and Oxygen (O₂) is released as a byproduct.'
         ],
-        example: 'Chemical Equation: 6COâ‚‚ + 6Hâ‚‚O + Sunlight -> Câ‚†Hâ‚â‚‚Oâ‚† + 6Oâ‚‚.',
+        example: 'Chemical Equation: 6CO₂ + 6H₂O + Sunlight -> C₆H₁₂O₆ + 6O₂.',
         summary: 'Photosynthesis sustains life on Earth by providing oxygen for respiration and organic energy for the food chain.',
         practiceQuestions: ['What are the light and dark reactions in photosynthesis?', 'Why do leaves appear green under white light?']
       };
@@ -323,15 +323,15 @@ class MockAIProvider extends BaseAIProvider {
       }
       if (isHindi) {
         return {
-          explanation: "à¤¨à¥à¤¯à¥‚à¤Ÿà¤¨ à¤•à¥‡ à¤—à¤¤à¤¿ à¤•à¥‡ à¤¤à¥€à¤¨ à¤®à¥‚à¤²à¤­à¥‚à¤¤ à¤¨à¤¿à¤¯à¤® (Newton's Laws of Motion) à¤•à¤¿à¤¸à¥€ à¤µà¤¸à¥à¤¤à¥ à¤ªà¤° à¤²à¤—à¤¨à¥‡ à¤µà¤¾à¤²à¥‡ à¤¬à¤² à¤”à¤° à¤‰à¤¸à¤•à¥€ à¤—à¤¤à¤¿ à¤•à¥‡ à¤¸à¤®à¥à¤¬à¤‚à¤§ à¤•à¥‹ à¤¸à¤®à¤à¤¾à¤¤à¥‡ à¤¹à¥ˆà¤‚à¥¤",
+          explanation: "न्यूटन के गति के तीन मूलभूत नियम (Newton's Laws of Motion) किसी वस्तु पर लगने वाले बल और उसकी गति के सम्बंध को समझाते हैं।",
           steps: [
-            "1. à¤ªà¥à¤°à¤¥à¤® à¤¨à¤¿à¤¯à¤® (à¤œà¤¡à¤¼à¤¤à¥à¤µ à¤•à¤¾ à¤¨à¤¿à¤¯à¤® / Law of Inertia): à¤•à¥‹à¤ˆ à¤µà¤¸à¥à¤¤à¥ à¤¤à¤¬ à¤¤à¤• à¤…à¤ªà¤¨à¥€ à¤µà¤¿à¤°à¤¾à¤® à¤…à¤µà¤¸à¥à¤¥à¤¾ à¤¯à¤¾ à¤à¤•à¤¸à¤®à¤¾à¤¨ à¤—à¤¤à¤¿ à¤®à¥‡à¤‚ à¤°à¤¹à¤¤à¥€ à¤¹à¥ˆ, à¤œà¤¬ à¤¤à¤• à¤•à¤¿ à¤‰à¤¸ à¤ªà¤° à¤•à¥‹à¤ˆ à¤¬à¤¾à¤¹à¤°à¥€ à¤…à¤¸à¤‚à¤¤à¥à¤²à¤¿à¤¤ à¤¬à¤² à¤¨ à¤²à¤—à¤¾à¤¯à¤¾ à¤œà¤¾à¤à¥¤",
-            "2. à¤¦à¥à¤µà¤¿à¤¤à¥€à¤¯ à¤¨à¤¿à¤¯à¤® (à¤¸à¤‚à¤µà¥‡à¤— à¤”à¤° à¤¬à¤² / F = ma): à¤•à¤¿à¤¸à¥€ à¤µà¤¸à¥à¤¤à¥ à¤•à¥‡ à¤¸à¤‚à¤µà¥‡à¤— à¤ªà¤°à¤¿à¤µà¤°à¥à¤¤à¤¨ à¤•à¥€ à¤¦à¤° à¤²à¤—à¤¾à¤ à¤—à¤ à¤¬à¤² à¤•à¥‡ à¤¸à¤®à¤¾à¤¨à¥à¤ªà¤¾à¤¤à¥€ à¤¹à¥‹à¤¤à¥€ à¤¹à¥ˆ: à¤¬à¤² (F) = à¤¦à¥à¤°à¤µà¥à¤¯à¤®à¤¾à¤¨ (m) Ã— à¤¤à¥à¤µà¤°à¤£ (a)à¥¤",
-            "3. à¤¤à¥ƒà¤¤à¥€à¤¯ à¤¨à¤¿à¤¯à¤® (à¤•à¥à¤°à¤¿à¤¯à¤¾-à¤ªà¥à¤°à¤¤à¤¿à¤•à¥à¤°à¤¿à¤¯à¤¾ / Action & Reaction): à¤ªà¥à¤°à¤¤à¥à¤¯à¥‡à¤• à¤•à¥à¤°à¤¿à¤¯à¤¾ à¤•à¥€ à¤¸à¤¦à¥ˆà¤µ à¤¬à¤°à¤¾à¤¬à¤° à¤”à¤° à¤µà¤¿à¤ªà¤°à¥€à¤¤ à¤¦à¤¿à¤¶à¤¾ à¤®à¥‡à¤‚ à¤ªà¥à¤°à¤¤à¤¿à¤•à¥à¤°à¤¿à¤¯à¤¾ à¤¹à¥‹à¤¤à¥€ à¤¹à¥ˆà¥¤"
+            "1. प्रथम नियम (जड़त्व का नियम / Law of Inertia): कोई वस्तु तब तक अपनी विराम अवस्था या एकसमान गति में रहती है, जब तक कि उस पर कोई बाहरी असंतुलित बल न लगाया जाए।",
+            "2. द्वितीय नियम (संवेग और बल / F = ma): किसी वस्तु के संवेग परिवर्तन की दर लगाए गए बल के समानुपाती होती है: बल (F) = द्रव्यमान (m) × त्वरण (a)।",
+            "3. तृतीय नियम (क्रिया-प्रतिक्रिया / Action & Reaction): प्रत्येक क्रिया की सदैव बराबर और विपरीत दिशा में प्रतिक्रिया होती है।"
           ],
-          example: "à¤‰à¤¦à¤¾à¤¹à¤°à¤£: 5 kg à¤•à¥€ à¤—à¥‡à¤‚à¤¦ à¤•à¥‹ 3 m/sÂ² à¤•à¥€ à¤—à¤¤à¤¿ à¤¸à¥‡ à¤¤à¥à¤µà¤°à¤¿à¤¤ à¤•à¤°à¤¨à¥‡ à¤•à¥‡ à¤²à¤¿à¤ à¤†à¤µà¤¶à¥à¤¯à¤• à¤¬à¤² F = 5 Ã— 3 = 15 Newtons à¤¹à¥‹à¤—à¤¾à¥¤",
-          summary: "à¤¨à¥à¤¯à¥‚à¤Ÿà¤¨ à¤•à¥‡ à¤¨à¤¿à¤¯à¤® à¤­à¥Œà¤¤à¤¿à¤• à¤µà¤¿à¤œà¥à¤žà¤¾à¤¨ à¤•à¤¾ à¤†à¤§à¤¾à¤° à¤¹à¥ˆà¤‚à¥¤ F = ma à¤¸à¥‡ à¤¬à¤² à¤•à¤¾ à¤ªà¤°à¤¿à¤®à¤¾à¤£ à¤œà¥à¤žà¤¾à¤¤ à¤¹à¥‹à¤¤à¤¾ à¤¹à¥ˆ, à¤”à¤° à¤¤à¥€à¤¸à¤°à¤¾ à¤¨à¤¿à¤¯à¤® à¤¬à¤¤à¤¾à¤¤à¤¾ à¤¹à¥ˆ à¤•à¤¿ à¤¬à¤² à¤¹à¤®à¥‡à¤¶à¤¾ à¤¯à¥à¤—à¥à¤® (pairs) à¤®à¥‡à¤‚ à¤¹à¥‹à¤¤à¥‡ à¤¹à¥ˆà¤‚à¥¤",
-          practiceQuestions: ["à¤°à¥‰à¤•à¥‡à¤Ÿ à¤•à¤¿à¤¸ à¤¨à¤¿à¤¯à¤® à¤•à¥‡ à¤¸à¤¿à¤¦à¥à¤§à¤¾à¤‚à¤¤ à¤ªà¤° à¤‰à¤¡à¤¼à¤¤à¤¾ à¤¹à¥ˆ?", "à¤œà¤¡à¤¼à¤¤à¥à¤µ (Inertia) à¤•à¤¾ à¤¦à¥à¤°à¤µà¥à¤¯à¤®à¤¾à¤¨ à¤¸à¥‡ à¤•à¥à¤¯à¤¾ à¤¸à¤®à¥à¤¬à¤‚à¤§ à¤¹à¥ˆ?"]
+          example: "उदाहरण: 5 kg की गेंद को 3 m/s² की गति से त्वरित करने के लिए आवश्यक बल F = 5 × 3 = 15 Newtons होगा।",
+          summary: "न्यूटन के नियम भौतिक विज्ञान का आधार हैं। F = ma से बल का परिमाण ज्ञात होता है, और तीसरा नियम बताता है कि बल हमेशा युग्म (pairs) में होते हैं।",
+          practiceQuestions: ["रॉकेट किस नियम के सिद्धांत पर उड़ता है?", "जड़त्व (Inertia) का द्रव्यमान से क्या सम्बंध है?"]
         };
       }
       return {
@@ -352,7 +352,7 @@ class MockAIProvider extends BaseAIProvider {
       const isHindi = qLower.includes('kya') || qLower.includes('kaise') || qLower.includes('batao') || qLower.includes('kahiye');
       if (isDeep) {
         return {
-          explanation: "[Deep-Dive Masterclass: Ohmâ€™s Law & Microscopic Current Derivation] Ohmâ€™s Law states that at constant temperature and physical conditions, the electric current (I) through a conductor is directly proportional to the potential difference (V) across its ends: V = I Ã— R.",
+          explanation: "[Deep-Dive Masterclass: Ohm’s Law & Microscopic Current Derivation] Ohm’s Law states that at constant temperature and physical conditions, the electric current (I) through a conductor is directly proportional to the potential difference (V) across its ends: V = I × R.",
           steps: [
             "1. Physical Intuition & Mental Model: Imagine water circulating in a pipe. Potential difference (Voltage V) is the pump pressure; Current (I) is the flow volume of water per second; Resistance (R) is constriction or obstacles in the pipe. More pressure = more flow; narrower pipe = less flow (I = V / R).",
             "2. Formal Microscopic Derivation: In an electric field E = V/L, conduction electrons undergo acceleration and collide with lattice ions. Average drift velocity: v_d = (e * E * Ï„) / m, where Ï„ is relaxation time. Electric current I = n * e * A * v_d = (n * eÂ² * A * Ï„ / m) * (V / L). Rearranging yields V = [ m / (n * eÂ² * Ï„) * (L / A) ] * I = I * R. Here, Resistivity Ï = m / (n * eÂ² * Ï„) and Resistance R = Ï * (L / A).",
@@ -366,20 +366,20 @@ class MockAIProvider extends BaseAIProvider {
       }
       if (isHindi) {
         return {
-          explanation: "à¤“à¤® à¤•à¤¾ à¤¨à¤¿à¤¯à¤® (Ohm's Law) à¤•à¤¹à¤¤à¤¾ à¤¹à¥ˆ à¤•à¤¿ à¤¯à¤¦à¤¿ à¤•à¤¿à¤¸à¥€ à¤šà¤¾à¤²à¤• (conductor) à¤•à¥€ à¤­à¥Œà¤¤à¤¿à¤• à¤…à¤µà¤¸à¥à¤¥à¤¾à¤à¤ (à¤œà¥ˆà¤¸à¥‡ à¤¤à¤¾à¤ªà¤®à¤¾à¤¨) à¤¸à¥à¤¥à¤¿à¤° à¤°à¤¹à¥‡à¤‚, à¤¤à¥‹ à¤‰à¤¸à¤•à¥‡ à¤¦à¥‹à¤¨à¥‹à¤‚ à¤¸à¤¿à¤°à¥‹à¤‚ à¤•à¥‡ à¤¬à¥€à¤š à¤•à¤¾ à¤µà¤¿à¤­à¤µà¤¾à¤‚à¤¤à¤° (Voltage, V) à¤‰à¤¸à¤®à¥‡à¤‚ à¤ªà¥à¤°à¤µà¤¾à¤¹à¤¿à¤¤ à¤µà¤¿à¤¦à¥à¤¯à¥à¤¤ à¤§à¤¾à¤°à¤¾ (Current, I) à¤•à¥‡ à¤¸à¤®à¤¾à¤¨à¥à¤ªà¤¾à¤¤à¥€ à¤¹à¥‹à¤¤à¤¾ à¤¹à¥ˆ: V âˆ I, à¤…à¤°à¥à¤¥à¤¾à¤¤à¥ V = I Ã— Rà¥¤",
+          explanation: "ओम का नियम (Ohm's Law) कहता है कि यदि किसी चालक (conductor) की भौतिक अवस्थाएँ (जैसे तापमान) स्थिर रहें, तो उसके दोनों सिरों के बीच का विभवांतर (Voltage, V) उसमें प्रवाहित विद्युत धारा (Current, I) के समानुपाती होता है: V ∝ I, अर्थात् V = I × R।",
           steps: [
-            "1. à¤•à¤¥à¤¨ (Statement): à¤¸à¥à¤¥à¤¿à¤° à¤¤à¤¾à¤ªà¤®à¤¾à¤¨ à¤ªà¤° V âˆ I (à¤µà¤¿à¤­à¤µà¤¾à¤‚à¤¤à¤° à¤µà¤¿à¤¦à¥à¤¯à¥à¤¤ à¤§à¤¾à¤°à¤¾ à¤•à¥‡ à¤¸à¥€à¤§à¥‡ à¤…à¤¨à¥à¤ªà¤¾à¤¤à¥€ à¤¹à¥ˆ)à¥¤",
-            "2. à¤¸à¥‚à¤¤à¥à¤° (Formula): V = I Ã— R, à¤œà¤¹à¤¾à¤ V = à¤µà¥‹à¤²à¥à¤Ÿà¥‡à¤œ (Volts), I = à¤µà¤¿à¤¦à¥à¤¯à¥à¤¤ à¤§à¤¾à¤°à¤¾ (Amperes), à¤”à¤° R = à¤ªà¥à¤°à¤¤à¤¿à¤°à¥‹à¤§ (Resistance, Ohms Î©)à¥¤",
-            "3. à¤ªà¥à¤°à¤¤à¤¿à¤°à¥‹à¤§ (Resistance): R = V / I à¤šà¤¾à¤²à¤• à¤•à¤¾ à¤µà¤¹ à¤†à¤‚à¤¤à¤°à¤¿à¤• à¤—à¥à¤£ à¤¹à¥ˆ à¤œà¥‹ à¤µà¤¿à¤¦à¥à¤¯à¥à¤¤ à¤§à¤¾à¤°à¤¾ à¤•à¥‡ à¤ªà¥à¤°à¤µà¤¾à¤¹ à¤®à¥‡à¤‚ à¤°à¥à¤•à¤¾à¤µà¤Ÿ à¤¡à¤¾à¤²à¤¤à¤¾ à¤¹à¥ˆà¥¤",
-            "4. à¤µà¥à¤¯à¤¾à¤µà¤¹à¤¾à¤°à¤¿à¤• à¤¨à¤¿à¤¯à¤®: à¤¯à¤¦à¤¿ à¤ªà¥à¤°à¤¤à¤¿à¤°à¥‹à¤§ (R) à¤¸à¥à¤¥à¤¿à¤° à¤¹à¥ˆ à¤”à¤° à¤µà¥‹à¤²à¥à¤Ÿà¥‡à¤œ à¤¦à¥‹à¤—à¥à¤¨à¤¾ à¤•à¤° à¤¦à¤¿à¤¯à¤¾ à¤œà¤¾à¤, à¤¤à¥‹ à¤§à¤¾à¤°à¤¾ (I) à¤­à¥€ à¤¦à¥‹à¤—à¥à¤¨à¥€ à¤¹à¥‹ à¤œà¤¾à¤à¤—à¥€à¥¤"
+            "1. कथन (Statement): स्थिर तापमान पर V ∝ I (विभवांतर विद्युत धारा के सीधे अनुपाती है)।",
+            "2. सूत्र (Formula): V = I × R, जहाँ V = वोल्टेज (Volts), I = विद्युत धारा (Amperes), और R = प्रतिरोध (Resistance, Ohms Ω)।",
+            "3. प्रतिरोध (Resistance): R = V / I चालक का वह आंतरिक गुण है जो विद्युत धारा के प्रवाह में रुकावट डालता है।",
+            "4. व्यावहारिक नियम: यदि प्रतिरोध (R) स्थिर है और वोल्टेज दोगुना कर दिया जाए, तो धारा (I) भी दोगुनी हो जाएगी।"
           ],
-          example: "à¤‰à¤¦à¤¾à¤¹à¤°à¤£: à¤¯à¤¦à¤¿ à¤•à¤¿à¤¸à¥€ à¤¬à¤²à¥à¤¬ à¤•à¤¾ à¤ªà¥à¤°à¤¤à¤¿à¤°à¥‹à¤§ R = 10 Î© à¤¹à¥ˆ à¤”à¤° à¤ªà¤°à¤¿à¤ªà¤¥ à¤®à¥‡à¤‚ I = 2 A à¤•à¥€ à¤§à¤¾à¤°à¤¾ à¤¬à¤¹ à¤°à¤¹à¥€ à¤¹à¥ˆ, à¤¤à¥‹ à¤†à¤µà¤¶à¥à¤¯à¤• à¤µà¥‹à¤²à¥à¤Ÿà¥‡à¤œ V = I Ã— R = 2 Ã— 10 = 20 Volts à¤¹à¥‹à¤—à¤¾à¥¤",
-          summary: "à¤“à¤® à¤•à¤¾ à¤¨à¤¿à¤¯à¤® à¤µà¤¿à¤¦à¥à¤¯à¥à¤¤ à¤ªà¤°à¤¿à¤ªà¤¥à¥‹à¤‚ à¤•à¤¾ à¤®à¥‚à¤² à¤†à¤§à¤¾à¤° à¤¹à¥ˆ: V = I Ã— Rà¥¤ à¤‡à¤¸à¤•à¤¾ à¤‰à¤ªà¤¯à¥‹à¤— à¤µà¥‹à¤²à¥à¤Ÿà¥‡à¤œ, à¤•à¤°à¤‚à¤Ÿ à¤¯à¤¾ à¤ªà¥à¤°à¤¤à¤¿à¤°à¥‹à¤§ à¤®à¥‡à¤‚ à¤¸à¥‡ à¤•à¤¿à¤¸à¥€ à¤…à¤œà¥à¤žà¤¾à¤¤ à¤®à¤¾à¤¨ à¤•à¥‹ à¤œà¥à¤žà¤¾à¤¤ à¤•à¤°à¤¨à¥‡ à¤•à¥‡ à¤²à¤¿à¤ à¤•à¤¿à¤¯à¤¾ à¤œà¤¾à¤¤à¤¾ à¤¹à¥ˆà¥¤",
-          practiceQuestions: ["à¤¯à¤¦à¤¿ 24V à¤•à¥€ à¤¬à¥ˆà¤Ÿà¤°à¥€ à¤¸à¥‡ 4Î© à¤•à¤¾ à¤ªà¥à¤°à¤¤à¤¿à¤°à¥‹à¤§à¤• à¤œà¥‹à¤¡à¤¼à¤¾ à¤œà¤¾à¤, à¤¤à¥‹ à¤•à¤¿à¤¤à¤¨à¥€ à¤§à¤¾à¤°à¤¾ à¤ªà¥à¤°à¤µà¤¾à¤¹à¤¿à¤¤ à¤¹à¥‹à¤—à¥€?", "à¤“à¤®à¤¿à¤• (Ohmic) à¤”à¤° à¤…à¤¨-à¤“à¤®à¤¿à¤• (Non-Ohmic) à¤šà¤¾à¤²à¤•à¥‹à¤‚ à¤®à¥‡à¤‚ à¤•à¥à¤¯à¤¾ à¤…à¤‚à¤¤à¤° à¤¹à¥ˆ?"]
+          example: "उदाहरण: यदि किसी बल्ब का प्रतिरोध R = 10 Ω है और परिपथ में I = 2 A की धारा बह रही है, तो आवश्यक वोल्टेज V = I × R = 2 × 10 = 20 Volts होगा।",
+          summary: "ओम का नियम विद्युत परिपथों का मूल आधार है: V = I × R। इसका उपयोग वोल्टेज, करंट या प्रतिरोध में से किसी अज्ञात मान को ज्ञात करने के लिए किया जाता है।",
+          practiceQuestions: ["यदि 24V की बैटरी से 4Ω का प्रतिरोधक जोड़ा जाए, तो कितनी धारा प्रवाहित होगी?", "ओमिक (Ohmic) और अन-ओमिक (Non-Ohmic) चालकों में क्या अंतर है?"]
         };
       }
       return {
-        explanation: "Ohmâ€™s Law states that the electric current (I) flowing through a metallic conductor between two points is directly proportional to the potential difference (Voltage, V) across those points, provided physical conditions such as temperature remain constant: V âˆ I, which yields V = I Ã— R.",
+        explanation: "Ohm’s Law states that the electric current (I) flowing through a metallic conductor between two points is directly proportional to the potential difference (Voltage, V) across those points, provided physical conditions such as temperature remain constant: V ∝ I, which yields V = I × R.",
         steps: [
           "Step 1: Fundamental Law: At constant temperature, Voltage is directly proportional to Current: V âˆ I.",
           "Step 2: Governing Formula: V = I Ã— R (where V is Voltage in Volts [V], I is Current in Amperes [A], and R is Resistance in Ohms [Î©]).",
@@ -410,15 +410,15 @@ class MockAIProvider extends BaseAIProvider {
       }
       if (isHindi) {
         return {
-          explanation: "à¤Šà¤°à¥à¤œà¤¾ à¤¸à¤‚à¤°à¤•à¥à¤·à¤£ à¤•à¤¾ à¤¨à¤¿à¤¯à¤® (Law of Conservation of Energy) à¤¯à¤¹ à¤¬à¤¤à¤¾à¤¤à¤¾ à¤¹à¥ˆ à¤•à¤¿ à¤Šà¤°à¥à¤œà¤¾ à¤•à¥‹ à¤¨ à¤¤à¥‹ à¤‰à¤¤à¥à¤ªà¤¨à¥à¤¨ à¤•à¤¿à¤¯à¤¾ à¤œà¤¾ à¤¸à¤•à¤¤à¤¾ à¤¹à¥ˆ à¤”à¤° à¤¨ à¤¹à¥€ à¤¨à¤·à¥à¤Ÿ à¤•à¤¿à¤¯à¤¾ à¤œà¤¾ à¤¸à¤•à¤¤à¤¾ à¤¹à¥ˆ; à¤‡à¤¸à¥‡ à¤•à¥‡à¤µà¤² à¤à¤• à¤°à¥‚à¤ª à¤¸à¥‡ à¤¦à¥‚à¤¸à¤°à¥‡ à¤°à¥‚à¤ª à¤®à¥‡à¤‚ à¤¬à¤¦à¤²à¤¾ à¤œà¤¾ à¤¸à¤•à¤¤à¤¾ à¤¹à¥ˆà¥¤ à¤¬à¥à¤°à¤¹à¥à¤®à¤¾à¤‚à¤¡ à¤•à¥€ à¤•à¥à¤² à¤Šà¤°à¥à¤œà¤¾ à¤¹à¤®à¥‡à¤¶à¤¾ à¤¸à¥à¤¥à¤¿à¤° à¤°à¤¹à¤¤à¥€ à¤¹à¥ˆà¥¤",
+          explanation: "ऊर्जा संरक्षण का नियम (Law of Conservation of Energy) यह बताता है कि ऊर्जा को न तो उत्पन्न किया जा सकता है और न ही नष्ट किया जा सकता है; इसे केवल एक रूप से दूसरे रूप में बदला जा सकता है। ब्रह्मांड की कुल ऊर्जा हमेशा स्थिर रहती है।",
           steps: [
-            "1. à¤®à¥‚à¤² à¤¸à¤¿à¤¦à¥à¤§à¤¾à¤‚à¤¤: à¤•à¥à¤² à¤ªà¥à¤°à¤¾à¤°à¤‚à¤­à¤¿à¤• à¤Šà¤°à¥à¤œà¤¾ = à¤•à¥à¤² à¤…à¤‚à¤¤à¤¿à¤® à¤Šà¤°à¥à¤œà¤¾ (E_total = Constant)à¥¤",
-            "2. à¤¯à¤¾à¤‚à¤¤à¥à¤°à¤¿à¤• à¤Šà¤°à¥à¤œà¤¾ à¤¸à¤‚à¤°à¤•à¥à¤·à¤£: Total Mechanical Energy = Kinetic Energy (à¤—à¤¤à¤¿à¤œ à¤Šà¤°à¥à¤œà¤¾) + Potential Energy (à¤¸à¥à¤¥à¤¿à¤¤à¤¿à¤œ à¤Šà¤°à¥à¤œà¤¾) = Â½mvÂ² + mgh = à¤¸à¥à¤¥à¤¿à¤°à¥¤",
-            "3. à¤Šà¤°à¥à¤œà¤¾ à¤°à¥‚à¤ªà¤¾à¤‚à¤¤à¤°à¤£: à¤œà¥ˆà¤¸à¥‡ à¤ªà¤¨à¤¬à¤¿à¤œà¤²à¥€ à¤¸à¤‚à¤¯à¤‚à¤¤à¥à¤° (Hydroelectric plant) à¤®à¥‡à¤‚ à¤ªà¤¾à¤¨à¥€ à¤•à¥€ à¤¸à¥à¤¥à¤¿à¤¤à¤¿à¤œ à¤Šà¤°à¥à¤œà¤¾ (PE) à¤—à¤¿à¤°à¤•à¤° à¤—à¤¤à¤¿à¤œ à¤Šà¤°à¥à¤œà¤¾ (KE) à¤¬à¤¨à¤¤à¥€ à¤¹à¥ˆ à¤”à¤° à¤Ÿà¤°à¤¬à¤¾à¤‡à¤¨ à¤•à¥‡ à¤œà¤¼à¤°à¤¿à¤ à¤µà¤¿à¤¦à¥à¤¯à¥à¤¤ à¤Šà¤°à¥à¤œà¤¾ (Electrical Energy) à¤®à¥‡à¤‚ à¤¬à¤¦à¤² à¤œà¤¾à¤¤à¥€ à¤¹à¥ˆà¥¤"
+            "1. मूल सिद्धांत: कुल प्रारंभिक ऊर्जा = कुल अंतिम ऊर्जा (E_total = Constant)।",
+            "2. यांत्रिक ऊर्जा संरक्षण: Total Mechanical Energy = Kinetic Energy (गतिज ऊर्जा) + Potential Energy (स्थितिज ऊर्जा) = ½mv² + mgh = स्थिर।",
+            "3. ऊर्जा रूपांतरण: जैसे पनबिजली संयंत्र (Hydroelectric plant) में पानी की स्थितिज ऊर्जा (PE) गिरकर गतिज ऊर्जा (KE) बनती है और टरबाइन के ज़रिए विद्युत ऊर्जा (Electrical Energy) में बदल जाती है।"
           ],
-          example: "à¤‰à¤¦à¤¾à¤¹à¤°à¤£: à¤à¤• à¤¸à¤°à¤² à¤²à¥‹à¤²à¤• (Simple Pendulum) à¤œà¤¬ à¤…à¤ªà¤¨à¥‡ à¤‰à¤šà¥à¤šà¤¤à¤® à¤¬à¤¿à¤‚à¤¦à¥ à¤ªà¤° à¤¹à¥‹à¤¤à¤¾ à¤¹à¥ˆ à¤¤à¥‹ à¤‰à¤¸à¤®à¥‡à¤‚ à¤•à¥‡à¤µà¤² à¤¸à¥à¤¥à¤¿à¤¤à¤¿à¤œ à¤Šà¤°à¥à¤œà¤¾ (PE) à¤¹à¥‹à¤¤à¥€ à¤¹à¥ˆ, à¤”à¤° à¤œà¤¬ à¤µà¤¹ à¤®à¤§à¥à¤¯ à¤¬à¤¿à¤‚à¤¦à¥ à¤¸à¥‡ à¤¤à¥‡à¤œà¤¼à¥€ à¤¸à¥‡ à¤—à¥à¤œà¤°à¤¤à¤¾ à¤¹à¥ˆ à¤¤à¥‹ à¤¸à¤¾à¤°à¥€ à¤Šà¤°à¥à¤œà¤¾ à¤—à¤¤à¤¿à¤œ à¤Šà¤°à¥à¤œà¤¾ (KE) à¤®à¥‡à¤‚ à¤¬à¤¦à¤² à¤œà¤¾à¤¤à¥€ à¤¹à¥ˆà¥¤",
-          summary: "à¤Šà¤°à¥à¤œà¤¾ à¤°à¥‚à¤ª à¤¬à¤¦à¤²à¤¤à¥€ à¤¹à¥ˆ à¤²à¥‡à¤•à¤¿à¤¨ à¤•à¤­à¥€ à¤–à¤¼à¤¤à¥à¤® à¤¨à¤¹à¥€à¤‚ à¤¹à¥‹à¤¤à¥€à¥¤ à¤—à¤£à¤¿à¤¤à¥€à¤¯ à¤°à¥‚à¤ª à¤¸à¥‡: Î”E_system + Î”E_surroundings = 0à¥¤",
-          practiceQuestions: ["à¤®à¥à¤•à¥à¤¤ à¤°à¥‚à¤ª à¤¸à¥‡ à¤—à¤¿à¤°à¤¤à¥€ à¤¹à¥à¤ˆ à¤•à¤¿à¤¸à¥€ à¤—à¥‡à¤‚à¤¦ à¤®à¥‡à¤‚ à¤—à¤¤à¤¿à¤œ à¤”à¤° à¤¸à¥à¤¥à¤¿à¤¤à¤¿à¤œ à¤Šà¤°à¥à¤œà¤¾ à¤•à¤¾ à¤°à¥‚à¤ªà¤¾à¤‚à¤¤à¤°à¤£ à¤¸à¤®à¤à¤¾à¤‡à¤à¥¤", "à¤•à¥à¤¯à¤¾ à¤˜à¤°à¥à¤·à¤£ (friction) à¤•à¥€ à¤¸à¥à¤¥à¤¿à¤¤à¤¿ à¤®à¥‡à¤‚ à¤­à¥€ à¤Šà¤°à¥à¤œà¤¾ à¤¸à¤‚à¤°à¤•à¥à¤·à¤£ à¤•à¤¾ à¤¨à¤¿à¤¯à¤® à¤²à¤¾à¤—à¥‚ à¤¹à¥‹à¤¤à¤¾ à¤¹à¥ˆ?"]
+          example: "उदाहरण: एक सरल लोलक (Simple Pendulum) जब अपने उच्चतम बिंदु पर होता है तो उसमें केवल स्थितिज ऊर्जा (PE) होती है, और जब वह मध्य बिंदु से तेज़ी से गुजरता है तो सारी ऊर्जा गतिज ऊर्जा (KE) में बदल जाती है।",
+          summary: "ऊर्जा रूप बदलती है लेकिन कभी ख़त्म नहीं होती। गणितीय रूप से: ΔE_system + ΔE_surroundings = 0।",
+          practiceQuestions: ["मुक्त रूप से गिरती हुई किसी गेंद में गतिज और स्थितिज ऊर्जा का रूपांतरण समझाइए।", "क्या घर्षण (friction) की स्थिति में भी ऊर्जा संरक्षण का नियम लागू होता है?"]
         };
       }
       return {
@@ -443,7 +443,7 @@ class MockAIProvider extends BaseAIProvider {
             "1. Structural Compartmentalization: Nucleus (stores chromosomal genomic DNA), Mitochondria (ATP production via oxidative phosphorylation), Endoplasmic Reticulum & Golgi Apparatus (protein folding, sorting, and lipid synthesis).",
             "2. Molecular Architecture of DNA: Double-helix antiparallel polymer of deoxyribonucleotides. Nitrogenous bases follow Chargaff's rules: Adenine pairs with Thymine (A=T via 2 hydrogen bonds), and Guanine pairs with Cytosine (Gâ‰¡C via 3 hydrogen bonds).",
             "3. Central Dogma of Molecular Biology: Genetic flow: DNA replication -> Transcription (mRNA synthesis in nucleus) -> Translation (Polypeptide synthesis at ribosomes).",
-            "4. High-Yield Exam Pitfalls: Trap A: Mitochondria and chloroplasts are semi-autonomous (Endosymbiotic Theory) â€” they possess their own circular DNA and 70S ribosomes. Trap B: Plant cells possess cell walls and chloroplasts; animal cells have neither."
+            "4. High-Yield Exam Pitfalls: Trap A: Mitochondria and chloroplasts are semi-autonomous (Endosymbiotic Theory) — they possess their own circular DNA and 70S ribosomes. Trap B: Plant cells possess cell walls and chloroplasts; animal cells have neither."
           ],
           example: "Human Genome Reference: 23 pairs of chromosomes (46 total) encoding roughly 21,000 protein-coding genes.",
           summary: "Cellular compartmentalization and complementary base pairing (A-T, G-C) guarantee metabolic efficiency and high-fidelity genetic replication."
@@ -468,10 +468,10 @@ class MockAIProvider extends BaseAIProvider {
         return {
           explanation: "[Deep-Dive Masterclass: Acids, Bases & Chemical Thermodynamics] Acid-base chemistry examines proton and electron transfers that govern molecular bonding, equilibrium constants, and biological buffer systems.",
           steps: [
-            "1. Theoretical Frameworks: A) Arrhenius: Acids release Hâº in water; Bases release OHâ». B) BrÃ¸nsted-Lowry: Acids are proton (Hâº) donors; Bases are proton acceptors. C) Lewis: Acids are electron-pair acceptors; Bases are electron-pair donors.",
-            "2. Mathematical Definition of pH: pH = -logâ‚â‚€[Hâº]. Water auto-ionization: K_w = [Hâº][OHâ»] = 1.0 Ã— 10â»Â¹â´ at 25Â°C. Hence, pH + pOH = 14.",
-            "3. Solved Exemplar: Calculate pH of 0.005 M Hâ‚‚SOâ‚„ (strong diprotic acid). Complete dissociation: [Hâº] = 2 Ã— 0.005 M = 0.010 M = 1.0 Ã— 10â»Â² M. pH = -logâ‚â‚€(10â»Â²) = 2.0.",
-            "4. High-Yield Exam Traps: Trap A: Diluting a strong acid infinitely NEVER makes it basic (a 10â»â¸ M HCl solution has pH â‰ˆ 6.98 due to water auto-ionization, NOT 8). Trap B: Strong vs Concentrated â€” 'strong' means complete dissociation, 'concentrated' means high molarity."
+            "1. Theoretical Frameworks: A) Arrhenius: Acids release H⁺ in water; Bases release OH⁻. B) Brønsted-Lowry: Acids are proton (H⁺) donors; Bases are proton acceptors. C) Lewis: Acids are electron-pair acceptors; Bases are electron-pair donors.",
+            "2. Mathematical Definition of pH: pH = -log₁₀[H⁺]. Water auto-ionization: K_w = [H⁺][OH⁻] = 1.0 × 10⁻¹⁴ at 25°C. Hence, pH + pOH = 14.",
+            "3. Solved Exemplar: Calculate pH of 0.005 M H₂SO₄ (strong diprotic acid). Complete dissociation: [H⁺] = 2 × 0.005 M = 0.010 M = 1.0 × 10⁻² M. pH = -log₁₀(10⁻²) = 2.0.",
+            "4. High-Yield Exam Traps: Trap A: Diluting a strong acid infinitely NEVER makes it basic (a 10⁻⁸ M HCl solution has pH ≈ 6.98 due to water auto-ionization, NOT 8). Trap B: Strong vs Concentrated — 'strong' means complete dissociation, 'concentrated' means high molarity."
           ],
           example: "Neutralization: Strong acid + Strong base -> Salt + Water + Heat (Exothermic: Î”H â‰ˆ -57.1 kJ/mol).",
           summary: "Acids and bases drive aqueous equilibria. pH is a logarithmic scale (-log[Hâº]) where each integer represents a 10-fold change in acidity."
@@ -481,10 +481,10 @@ class MockAIProvider extends BaseAIProvider {
         explanation: "Chemistry studies matter, atomic structure, and chemical interactions through which valence electrons form bonds to create stable compounds.",
         steps: [
           "Atomic Structure: Atoms consist of a dense nucleus (protons and neutrons) surrounded by valence electron shells.",
-          "Chemical Bonding: Ionic bonds involve complete electron transfer (e.g. Naâº and Clâ» forming NaCl), whereas covalent bonds involve electron sharing (e.g. Hâ‚‚O, COâ‚‚).",
+          "Chemical Bonding: Ionic bonds involve complete electron transfer (e.g. Na⁺ and Cl⁻ forming NaCl), whereas covalent bonds involve electron sharing (e.g. H₂O, CO₂).",
           "Acids and Bases: Acids release Hâº ions in aqueous solution (pH < 7), while bases release OHâ» ions (pH > 7). Neutral substances like pure water have pH = 7."
         ],
-        example: "Neutralization Reaction: Hydrochloric acid reacts with Sodium hydroxide to produce salt and water: HCl + NaOH -> NaCl + Hâ‚‚O.",
+        example: "Neutralization Reaction: Hydrochloric acid reacts with Sodium hydroxide to produce salt and water: HCl + NaOH -> NaCl + H₂O.",
         summary: "Chemical properties and reactivity are determined by electron configurations, bond electronegativity, and thermodynamic stability.",
         practiceQuestions: ["What is the pH of a 0.01 M HCl solution?", "Explain the difference between covalent and ionic bonds with examples."]
       };

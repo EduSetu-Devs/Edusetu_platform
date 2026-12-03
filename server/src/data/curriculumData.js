@@ -59,7 +59,7 @@ const CURRICULUM_DATA = {
         { activity: "Newton's Laws of Motion & Inertia", description: "Learn First Law (Inertia), Second Law (F = ma), and Third Law (Action-Reaction pairs)." },
         { activity: 'Gravitation & Free Fall', description: 'Understand Universal Law of Gravitation, acceleration due to gravity (g = 9.8 m/sÂ²), and weight vs. mass.' },
         { activity: 'Work, Power & Conservation of Energy', description: 'Calculate mechanical work (W = F * d), kinetic energy (Â½mvÂ²), and potential energy (mgh).' },
-        { activity: 'Electricity & Ohmâ€™s Law', description: 'Master circuit diagrams, electric potential, current, and Ohmâ€™s law formula V = I * R.' }
+        { activity: 'Electricity & Ohm’s Law', description: 'Master circuit diagrams, electric potential, current, and Ohm’s law formula V = I * R.' }
       ],
       quiz: [
         { question: 'What is the SI unit of Force?', answer: 'Newton', hint: 'Named after Sir Isaac.', explanation: 'The SI unit of force is the Newton (N), defined as 1 kgÂ·m/sÂ².' },
@@ -78,9 +78,9 @@ const CURRICULUM_DATA = {
         { activity: 'Carbon Compounds & Functional Groups', description: 'Explore versatile nature of carbon, catenation, hydrocarbons (alkanes, alkenes, alkynes), and revision.' }
       ],
       quiz: [
-        { question: 'What is the chemical formula of water?', answer: 'H2O', hint: 'Two hydrogen atoms and one oxygen atom.', explanation: 'Water consists of 2 hydrogen atoms bonded to 1 oxygen atom: Hâ‚‚O.' },
+        { question: 'What is the chemical formula of water?', answer: 'H2O', hint: 'Two hydrogen atoms and one oxygen atom.', explanation: 'Water consists of 2 hydrogen atoms bonded to 1 oxygen atom: H₂O.' },
         { question: 'What is the pH value of pure neutral water at 25Â°C?', answer: '7', hint: 'The exact center of the 0-14 pH scale.', explanation: 'A neutral solution has a pH of exactly 7.0.' },
-        { question: 'What gas is evolved when dilute hydrochloric acid reacts with zinc metal?', answer: 'Hydrogen', hint: 'Lightest gas, burns with a pop sound.', explanation: 'Zn + 2HCl -> ZnClâ‚‚ + Hâ‚‚â†‘. Hydrogen gas is released.' },
+        { question: 'What gas is evolved when dilute hydrochloric acid reacts with zinc metal?', answer: 'Hydrogen', hint: 'Lightest gas, burns with a pop sound.', explanation: 'Zn + 2HCl -> ZnCl₂ + H₂↑. Hydrogen gas is released.' },
         { question: 'What is the atomic number of Carbon?', answer: '6', hint: 'Has 6 protons.', explanation: 'Carbon has 6 protons, giving it atomic number 6.' },
         { question: 'Are substances with a pH less than 7 acidic or basic?', answer: 'acidic', hint: 'Sour taste, turns blue litmus red.', explanation: 'pH < 7 indicates acidity, while pH > 7 indicates basicity.' }
       ]
@@ -88,7 +88,7 @@ const CURRICULUM_DATA = {
     biology: {
       plan: [
         { activity: 'Cell Biology & Organelles', description: 'Compare plant and animal cells. Learn functions of the nucleus, mitochondria, chloroplasts, and cell membrane.' },
-        { activity: 'Photosynthesis & Plant Nutrition', description: 'Examine light and dark reactions. Write the equation 6COâ‚‚ + 6Hâ‚‚O + light -> Câ‚†Hâ‚â‚‚Oâ‚† + 6Oâ‚‚.' },
+        { activity: 'Photosynthesis & Plant Nutrition', description: 'Examine light and dark reactions. Write the equation 6CO₂ + 6H₂O + light -> C₆H₁₂O₆ + 6O₂.' },
         { activity: 'Human Digestion & Respiration', description: 'Trace food digestion from mouth to intestines, and cellular respiration in mitochondria (ATP production).' },
         { activity: 'Circulation & Transportation in Animals', description: 'Understand heart structure, double circulation, arteries, veins, capillaries, and blood components.' },
         { activity: 'Genetics, DNA & Heredity Basics', description: "Learn Mendel's laws of inheritance, dominant and recessive alleles, and DNA double helix structure." }
@@ -96,7 +96,7 @@ const CURRICULUM_DATA = {
       quiz: [
         { question: 'Which organelle is known as the powerhouse of the cell?', answer: 'Mitochondria', hint: 'Produces ATP through cellular respiration.', explanation: 'Mitochondria generate cellular energy in the form of ATP, earning the title powerhouse.' },
         { question: 'What green pigment in plant leaves absorbs sunlight for photosynthesis?', answer: 'Chlorophyll', hint: 'Found in chloroplasts.', explanation: 'Chlorophyll is the green photoreceptor pigment that captures solar energy.' },
-        { question: 'Which gas is released by green plants during the process of photosynthesis?', answer: 'Oxygen', hint: 'Essential gas for human breathing.', explanation: 'Plants split water molecules to release oxygen (Oâ‚‚) into the atmosphere.' },
+        { question: 'Which gas is released by green plants during the process of photosynthesis?', answer: 'Oxygen', hint: 'Essential gas for human breathing.', explanation: 'Plants split water molecules to release oxygen (O₂) into the atmosphere.' },
         { question: 'What is the genetic hereditary material found inside the cell nucleus?', answer: 'DNA', hint: 'Three-letter abbreviation for deoxyribonucleic acid.', explanation: 'DNA carries the genetic instructions for development and functioning.' },
         { question: 'Which blood vessels carry oxygenated blood away from the heart to the body? (Arteries or Veins)', answer: 'Arteries', hint: 'Starts with A for Away.', explanation: 'Arteries carry blood away from the heart under high pressure.' }
       ]

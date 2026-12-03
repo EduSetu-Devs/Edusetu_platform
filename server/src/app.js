@@ -24,6 +24,12 @@ const app = express();
 // Trust reverse proxy (e.g. Render load balancer, Nginx, Cloudflare)
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
+// Express 5 defaults to the "simple" query parser. Keep the richer parser the
+// API was written against so bracketed filters and repeated keys behave the same.
+app.set('query parser', 'extended');
+// Escape HTML-significant characters in JSON strings so a stored payload cannot
+// break out when an API response is rendered into a page.
+app.set('json escape', true);
 
 // Middleware: Request Correlation ID (Observability)
 app.use((req, res, next) => {
@@ -99,8 +105,16 @@ app.use('/api/auth/admin/login', adminLimiter);
 app.use('/api/auth/verify-admin-password', adminLimiter);
 
 // Middleware: Request body parsing with safe limits (1mb for JSON; file uploads use streaming Multer)
-app.use(express.json({ limit: '1mb' }));
-app.use(express.urlencoded({ extended: true, limit: '1mb' }));
+app.use(express.json({ limit: '1mb', strict: true }));
+app.use(express.urlencoded({ extended: true, limit: '1mb', parameterLimit: 1000 }));
+
+// Express 5 leaves req.body undefined when no parser matched the request (for
+// example a DELETE with no payload). Controllers destructure req.body directly,
+// so normalise it to an empty object to keep those handlers total.
+app.use((req, res, next) => {
+  if (req.body === undefined) req.body = {};
+  next();
+});
 
 // CSRF protection for cookie-authenticated state-changing requests
 app.use(csrfProtection);
@@ -134,7 +148,7 @@ app.use('/api', apiRoutes);
 const clientDistPath = path.resolve(__dirname, '../../client/dist');
 if (fs.existsSync(clientDistPath)) {
   app.use(express.static(clientDistPath));
-  app.get('*', (req, res, next) => {
+  app.get('/{*splat}', (req, res, next) => {
     if (req.path.startsWith('/api') || req.path.startsWith('/socket.io')) {
       return next();
     }

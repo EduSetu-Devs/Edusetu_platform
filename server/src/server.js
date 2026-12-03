@@ -40,10 +40,10 @@ const startServer = async () => {
     // Start listening on configured port
     const server = httpServer.listen(PORT, () => {
       logger.info('====================================================');
-      logger.info(`ðŸš€ EduSetu Backend Server running in [${process.env.NODE_ENV || 'development'}] mode`);
-      logger.info(`ðŸŒ Server URL: http://localhost:${PORT}`);
-      logger.info(`âš¡ WebSocket Server: Ready for real-time events`);
-      logger.info(`ðŸ©º Health check: http://localhost:${PORT}/api/health`);
+      logger.info(`EduSetu Backend Server running in [${process.env.NODE_ENV || 'development'}] mode`);
+      logger.info(`Server URL: http://localhost:${PORT}`);
+      logger.info('WebSocket Server: Ready for real-time events');
+      logger.info(`Health check: http://localhost:${PORT}/api/health`);
       logger.info('====================================================');
     });
 

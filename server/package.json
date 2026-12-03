@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "test": "node --test testChatMessaging.js testAIStudyAssistant.js testTutorRecommendations.js testRegistrationOtpService.js testRegistrationProfileService.js testServiceBoundaries.js testSafetyGuardrails.js testIntegration.js",
+    "test": "node --test testExpress5Behavior.js testChatMessaging.js testAIStudyAssistant.js testTutorRecommendations.js testRegistrationOtpService.js testRegistrationProfileService.js testServiceBoundaries.js testSafetyGuardrails.js testIntegration.js",
     "test:integration": "node scripts/run-integration-tests.js",
     "test:all": "npm test && npm run test:integration",
     "test:safety": "node --test testSafetyGuardrails.js",
@@ -38,7 +38,7 @@
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
-    "express": "^4.21.2",
+    "express": "^5.3.0",
     "express-rate-limit": "^8.7.0",
     "firebase-admin": "^14.5.1",
     "helmet": "^8.3.0",

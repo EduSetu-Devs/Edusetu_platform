@@ -1,28 +1,30 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { describe, it, expect } from 'vitest';
 import HomePage from '../pages/HomePage';
 
+const renderHome = (props = {}) =>
+  render(
+    <MemoryRouter>
+      <HomePage isAuthenticated={false} userRole={null} {...props} />
+    </MemoryRouter>
+  );
+
 describe('HomePage', () => {
-  it('renders unauthenticated hero CTAs and triggers navigation', () => {
-    const onNavigate = vi.fn();
-    render(<HomePage isAuthenticated={false} userRole={null} onNavigate={onNavigate} />);
+  it('renders unauthenticated hero CTAs as real links', () => {
+    renderHome();
 
     expect(screen.getByText('Unified Learning & School Operations')).toBeInTheDocument();
-    fireEvent.click(screen.getByText('Create Account'));
-    expect(onNavigate).toHaveBeenCalledWith('register');
-
-    fireEvent.click(screen.getByText('Sign In to Your Role'));
-    expect(onNavigate).toHaveBeenCalledWith('login');
+    expect(screen.getByRole('link', { name: /Create Account/i })).toHaveAttribute('href', '/register');
+    expect(screen.getByRole('link', { name: /Sign In to Your Role/i })).toHaveAttribute('href', '/login');
   });
 
   it('renders role-specific quick actions when authenticated', () => {
-    const onNavigate = vi.fn();
-    render(<HomePage isAuthenticated userRole="student" onNavigate={onNavigate} />);
+    renderHome({ isAuthenticated: true, userRole: 'student' });
 
     expect(screen.getByText('Student Dashboard')).toBeInTheDocument();
     expect(screen.getByText('Marks & Grades')).toBeInTheDocument();
-    fireEvent.click(screen.getByText('Student Dashboard'));
-    expect(onNavigate).toHaveBeenCalledWith('student-dashboard');
+    expect(screen.getByRole('link', { name: /Student Dashboard/i })).toHaveAttribute('href', '/student');
   });
 });

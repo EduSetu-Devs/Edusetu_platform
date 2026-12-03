@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router';
 import { useAuth } from '../context/AuthContext';
+import { viewToPath } from '../router/routes';
 import {
   getTeacherProfile,
   updateTeacherProfile,
@@ -546,16 +548,17 @@ const TeacherDashboard = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
 
-          <div onClick={onNavigateToClasses} className="p-6 rounded-3xl bg-white border border-amber-200/80 shadow-sm hover:shadow-md hover:border-amber-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group">
+          <div className="relative p-6 rounded-3xl bg-white border border-amber-200/80 shadow-sm hover:shadow-md hover:border-amber-400 transition-all flex flex-col justify-between space-y-4 group">
+            <Link to={viewToPath['teacher-classes']} aria-label="Open My Classes" className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2" />
             <div className="space-y-3"><div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200 group-hover:scale-105 transition-transform"><CalendarCheck className="w-6 h-6" /></div><div><div className="flex items-center justify-between"><h3 className="text-base font-bold text-slate-900 group-hover:text-amber-600">My Classes</h3><ArrowRight className="w-4 h-4 text-slate-400" /></div><p className="text-xs text-slate-500 mt-1 leading-relaxed">Schedule online or offline classes and manage their lifecycle.</p></div></div>
             <div className="pt-3 border-t border-slate-100"><span className="text-[10px] font-bold text-amber-700">Open classroom manager &rarr;</span></div>
           </div>
           
           {/* Card 1: My Students (ACTIVE) */}
           <div
-            onClick={onNavigateToStudents}
-            className="p-6 rounded-3xl bg-white border border-indigo-200/80 shadow-sm hover:shadow-md hover:border-indigo-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
+            className="relative p-6 rounded-3xl bg-white border border-indigo-200/80 shadow-sm hover:shadow-md hover:border-indigo-400 transition-all flex flex-col justify-between space-y-4 group"
           >
+            <Link to={viewToPath['teacher-students']} aria-label="Open My Students roster" className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2" />
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-200 group-hover:scale-105 transition-transform">
                 <Users className="w-6 h-6" />
@@ -582,9 +585,9 @@ const TeacherDashboard = ({
 
           {/* Card 2: Attendance Marking (ACTIVE) */}
           <div
-            onClick={onNavigateToAttendance}
-            className="p-6 rounded-3xl bg-white border border-emerald-200/80 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
+            className="relative p-6 rounded-3xl bg-white border border-emerald-200/80 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all flex flex-col justify-between space-y-4 group"
           >
+            <Link to={viewToPath['teacher-attendance']} aria-label="Mark attendance" className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2" />
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200 group-hover:scale-105 transition-transform">
                 <CalendarCheck className="w-6 h-6" />
@@ -611,9 +614,9 @@ const TeacherDashboard = ({
 
           {/* Card 3: Homework & Assignments (ACTIVE) */}
           <div
-            onClick={onNavigateToHomework}
-            className="p-6 rounded-3xl bg-white border border-blue-200/80 shadow-sm hover:shadow-md hover:border-blue-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
+            className="relative p-6 rounded-3xl bg-white border border-blue-200/80 shadow-sm hover:shadow-md hover:border-blue-400 transition-all flex flex-col justify-between space-y-4 group"
           >
+            <Link to={viewToPath['teacher-homework']} aria-label="Manage homework" className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2" />
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200 group-hover:scale-105 transition-transform">
                 <ClipboardList className="w-6 h-6" />
@@ -640,9 +643,9 @@ const TeacherDashboard = ({
 
           {/* Card 4: Marks & Grading (ACTIVE) */}
           <div
-            onClick={onNavigateToMarks}
-            className="p-6 rounded-3xl bg-white border border-purple-200/80 shadow-sm hover:shadow-md hover:border-purple-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
+            className="relative p-6 rounded-3xl bg-white border border-purple-200/80 shadow-sm hover:shadow-md hover:border-purple-400 transition-all flex flex-col justify-between space-y-4 group"
           >
+            <Link to={viewToPath['teacher-marks']} aria-label="Open gradebook" className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2" />
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-200 group-hover:scale-105 transition-transform">
                 <FileSpreadsheet className="w-6 h-6" />
@@ -668,9 +671,9 @@ const TeacherDashboard = ({
           </div>
 
           <div
-            onClick={onNavigateToAI}
-            className="p-6 rounded-3xl bg-white border border-rose-200/80 shadow-sm hover:shadow-md hover:border-rose-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
+            className="relative p-6 rounded-3xl bg-white border border-rose-200/80 shadow-sm hover:shadow-md hover:border-rose-400 transition-all flex flex-col justify-between space-y-4 group"
           >
+            <Link to={viewToPath['teacher-ai']} aria-label="Open AI insights" className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2" />
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center border border-rose-200 group-hover:scale-105 transition-transform">
                 <Sparkles className="w-6 h-6" />
@@ -689,9 +692,9 @@ const TeacherDashboard = ({
           </div>
 
           <div
-            onClick={onNavigateToMessages}
-            className="p-6 rounded-3xl bg-white border border-teal-200/80 shadow-sm hover:shadow-md hover:border-teal-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
+            className="relative p-6 rounded-3xl bg-white border border-teal-200/80 shadow-sm hover:shadow-md hover:border-teal-400 transition-all flex flex-col justify-between space-y-4 group"
           >
+            <Link to={viewToPath['teacher-messages']} aria-label="Open parent messages" className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2" />
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center border border-teal-200 group-hover:scale-105 transition-transform">
                 <MessageSquare className="w-6 h-6" />
@@ -799,9 +802,9 @@ const TeacherDashboard = ({
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
           {/* Card 1: Tutor Profile */}
           <div
-            onClick={onNavigateToTutorProfile}
-            className="p-6 rounded-3xl bg-gradient-to-br from-indigo-50/50 to-white border border-indigo-200/80 shadow-sm hover:shadow-md hover:border-indigo-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
+            className="relative p-6 rounded-3xl bg-gradient-to-br from-indigo-50/50 to-white border border-indigo-200/80 shadow-sm hover:shadow-md hover:border-indigo-400 transition-all flex flex-col justify-between space-y-4 group"
           >
+            <Link to={viewToPath['teacher-tutor-profile']} aria-label="Edit public tutor profile" className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2" />
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center border border-indigo-300 group-hover:scale-105 transition-transform">
                 <GraduationCap className="w-6 h-6" />
@@ -828,9 +831,9 @@ const TeacherDashboard = ({
 
           {/* Card 2: Incoming Requests */}
           <div
-            onClick={onNavigateToRequests}
-            className="p-6 rounded-3xl bg-gradient-to-br from-teal-50/50 to-white border border-teal-200/80 shadow-sm hover:shadow-md hover:border-teal-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
+            className="relative p-6 rounded-3xl bg-gradient-to-br from-teal-50/50 to-white border border-teal-200/80 shadow-sm hover:shadow-md hover:border-teal-400 transition-all flex flex-col justify-between space-y-4 group"
           >
+            <Link to={viewToPath['teacher-tutor-requests']} aria-label="Review booking requests" className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2" />
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center border border-teal-300 group-hover:scale-105 transition-transform">
                 <Inbox className="w-6 h-6" />
@@ -857,9 +860,9 @@ const TeacherDashboard = ({
 
           {/* Card 3: Active Bookings */}
           <div
-            onClick={onNavigateToBookings}
-            className="p-6 rounded-3xl bg-gradient-to-br from-amber-50/50 to-white border border-amber-200/80 shadow-sm hover:shadow-md hover:border-amber-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
+            className="relative p-6 rounded-3xl bg-gradient-to-br from-amber-50/50 to-white border border-amber-200/80 shadow-sm hover:shadow-md hover:border-amber-400 transition-all flex flex-col justify-between space-y-4 group"
           >
+            <Link to={viewToPath['my-bookings']} aria-label="Manage tutoring bookings" className="absolute inset-0 z-10 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2" />
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center border border-amber-300 group-hover:scale-105 transition-transform">
                 <CalendarCheck className="w-6 h-6" />

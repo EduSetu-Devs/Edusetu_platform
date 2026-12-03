@@ -83,7 +83,7 @@ const RoleCard = () => {
           <Sparkles className="w-4 h-4 text-purple-600 animate-spin" />
           <span>3D Interactive Ecosystem Pillars</span>
         </div>
-        <h2 className="text-3xl sm:text-5xl font-black text-slate-950 tracking-tight">
+        <h2 id="roles-heading" className="text-3xl sm:text-5xl font-black text-slate-950 tracking-tight">
           Designed for the Entire School Ecosystem
         </h2>
         <p className="text-slate-600 mt-4 text-base sm:text-lg leading-relaxed">
@@ -95,8 +95,9 @@ const RoleCard = () => {
         {roles.map((role, idx) => {
           const Icon = role.icon;
           return (
-            <div
+            <article
               key={role.id}
+              aria-labelledby={`role-${role.id}-title`}
               style={{ animationDelay: `${idx * 150}ms` }}
               className={`rounded-3xl border ${role.borderColor} bg-white/95 backdrop-blur-xl p-7 shadow-xl hover:shadow-2xl hover:-translate-y-3 transition-all duration-500 flex flex-col justify-between group animate-fade-up hover:border-indigo-400 transform-gpu hover:rotate-x-2 hover:rotate-y-2`}
             >
@@ -105,7 +106,7 @@ const RoleCard = () => {
                   <Icon className="w-8 h-8" />
                 </div>
 
-                <h3 className="text-2xl font-black text-slate-950 group-hover:text-indigo-600 transition-colors">{role.title}</h3>
+                <h3 id={`role-${role.id}-title`} className="text-2xl font-black text-slate-950 group-hover:text-indigo-600 transition-colors">{role.title}</h3>
                 <p className="text-xs text-slate-500 mt-2 mb-6 leading-relaxed">{role.description}</p>
 
                 <div className="space-y-3 border-t border-slate-100 pt-5">
@@ -123,13 +124,13 @@ const RoleCard = () => {
 
               <div className="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between">
                 <span className={`text-xs font-bold px-3.5 py-1.5 rounded-full ${role.bgLight} ${role.textColor} shadow-xs`}>
-                  Active 3D Role
+                  Active role
                 </span>
-                <div className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-all shadow-sm">
+                <div className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-all shadow-sm" aria-hidden="true">
                   <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-white" />
                 </div>
               </div>
-            </div>
+            </article>
           );
         })}
       </div>

@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router';
 import { useAuth } from '../context/AuthContext';
+import { viewToPath } from '../router/routes';
 import {
   getStudentProfile,
   updateStudentProfile,
@@ -299,13 +301,13 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
           </div>
 
           <div className="flex items-center space-x-2 w-full md:w-auto">
-            <button
-              onClick={() => onNavigateToClassroom ? onNavigateToClassroom(liveSession.id) : onNavigateToClasses()}
+            <Link
+              to={liveSession.id ? `/classroom/${liveSession.id}` : viewToPath['student-classes']}
               className="w-full md:w-auto px-5 py-2.5 rounded-xl bg-white text-rose-600 hover:bg-rose-50 font-black text-xs shadow-md transition-all flex items-center justify-center space-x-2"
             >
-              <span>🚀 Join Live Classroom</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+              <span>Join Live Classroom</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       )}
@@ -374,20 +376,18 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <button
-          type="button"
-          onClick={onNavigateToTutors}
+        <Link
+          to={viewToPath['find-tutors']}
           className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-700"
         >
-          Find a Tutor <ArrowRight className="h-4 w-4" />
-        </button>
-        <button
-          type="button"
-          onClick={onNavigateToAI}
+          Find a Tutor <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+        <Link
+          to={viewToPath['student-ai']}
           className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-700"
         >
-          <Sparkles className="h-4 w-4" /> AI Study Assistant
-        </button>
+          <Sparkles className="h-4 w-4" aria-hidden="true" /> AI Study Assistant
+        </Link>
       </div>
       <p className={`-mt-5 text-xs ${
         eligibilityError ? 'text-rose-700' :
@@ -784,14 +784,10 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
                 </div>
 
                 <div className="pt-2 border-t border-slate-100 flex gap-2">
-                  <button
-                    type="button"
-                    onClick={onNavigateToClasses}
-                    className="flex-1 py-2.5 px-3 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl font-bold text-xs transition-colors flex items-center justify-center space-x-1.5"
-                  >
+                  <Link to={viewToPath['student-classes']} className="flex-1 py-2.5 px-3 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl font-bold text-xs transition-colors flex items-center justify-center space-x-1.5">
                     <span>Class Room</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
                   <button
                     type="button"
                     onClick={() => handleDownloadCertificate(c)}
@@ -819,7 +815,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {/* Card 1: My Classes */}
-          <div className="p-6 rounded-3xl bg-white border-2 border-amber-500/40 hover:border-amber-500 shadow-sm transition-all flex flex-col justify-between space-y-4 cursor-pointer group" onClick={onNavigateToClasses}>
+          <div className="p-6 rounded-3xl bg-white border-2 border-amber-500/40 hover:border-amber-500 shadow-sm transition-all flex flex-col justify-between space-y-4 group">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200">
@@ -844,10 +840,10 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
               </div>
             </div>
             <div className="pt-2 border-t border-slate-100">
-              <button onClick={onNavigateToClasses} className="w-full py-2.5 px-3 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-bold text-xs shadow-xs transition-colors flex items-center justify-center space-x-1.5">
+              <Link to={viewToPath['student-classes']} className="w-full py-2.5 px-3 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-bold text-xs shadow-xs transition-colors flex items-center justify-center space-x-1.5">
                 <span>Open My Classes</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
             </div>
           </div>
           
@@ -895,13 +891,10 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
             </div>
 
             <div className="pt-2 border-t border-slate-100">
-              <button
-                onClick={onNavigateToAttendance}
-                className="w-full py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs shadow-xs transition-colors flex items-center justify-center space-x-1.5"
-              >
+              <Link to={viewToPath['student-attendance']} className="w-full py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs shadow-xs transition-colors flex items-center justify-center space-x-1.5">
                 <span>View Full Attendance Log</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
             </div>
           </div>
 
@@ -947,13 +940,10 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
             </div>
 
             <div className="pt-2 border-t border-slate-100">
-              <button
-                onClick={onNavigateToHomework}
-                className="w-full py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs shadow-xs transition-colors flex items-center justify-center space-x-1.5"
-              >
+              <Link to={viewToPath['student-homework']} className="w-full py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs shadow-xs transition-colors flex items-center justify-center space-x-1.5">
                 <span>Open Homework Portal</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
             </div>
           </div>
 
@@ -997,13 +987,10 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
             </div>
 
             <div className="pt-2 border-t border-slate-100">
-              <button
-                onClick={onNavigateToMarks}
-                className="w-full py-2.5 px-3 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold text-xs shadow-xs transition-colors flex items-center justify-center space-x-1.5"
-              >
+              <Link to={viewToPath['student-marks']} className="w-full py-2.5 px-3 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold text-xs shadow-xs transition-colors flex items-center justify-center space-x-1.5">
                 <span>View Academic Report</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </div>

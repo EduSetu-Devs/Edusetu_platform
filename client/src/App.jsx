@@ -2,9 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import SkipLink from './components/SkipLink';
+import RouteAnnouncer from './components/RouteAnnouncer';
 import ViewRenderer from './router/ViewRenderer';
 import { useAppRouter } from './hooks/useAppRouter';
 import { useBackendHealth } from './hooks/useBackendHealth';
+import { useRouteA11y } from './hooks/useRouteA11y';
 
 function AppContent() {
   const { isAuthenticated, user, isLoading: isAuthLoading } = useAuth();
@@ -18,6 +21,7 @@ function AppContent() {
   } = useAppRouter();
   const { backendHealth, isChecking } = useBackendHealth();
   const [compareList, setCompareList] = useState([]);
+  useRouteA11y();
 
   const handleLoginSuccess = (loggedInUser) => {
     navigateToRoleHome(loggedInUser?.role || user?.role);
@@ -42,6 +46,8 @@ function AppContent() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col text-slate-800 selection:bg-coral selection:text-white relative">
+      <SkipLink />
+      <RouteAnnouncer />
 
       <Navbar
         backendConnected={backendHealth?.connected}
@@ -50,7 +56,11 @@ function AppContent() {
         onNavigate={navigate}
       />
 
-      <main className="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16 w-full relative z-10">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16 w-full relative z-10 focus:outline-none"
+      >
         <ViewRenderer
           user={user}
           isAuthenticated={isAuthenticated}

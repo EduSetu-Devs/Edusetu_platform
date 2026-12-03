@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import AuthSplitLayout from '../components/AuthSplitLayout';
 import { useAuth } from '../context/AuthContext';
 import GoogleAuthButton from '../components/ui/GoogleAuthButton';
 import {
@@ -74,6 +75,7 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
 
   const [otpCode, setOtpCode] = useState('');
   const [devOtp, setDevOtp] = useState('');
+  const [resendCooldown, setResendCooldown] = useState(0);
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isGoogleSubmitting, setIsGoogleSubmitting] = useState(false);
@@ -168,8 +170,16 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
       }
       setSuccessMessage(`Verification OTP generated for ${formData.email}!`);
       setStep('otp');
+      setResendCooldown(60);
     }
   };
+
+  // Countdown for OTP resend cooldown.
+  useEffect(() => {
+    if (resendCooldown <= 0) return undefined;
+    const id = setInterval(() => setResendCooldown((c) => (c <= 1 ? 0 : c - 1)), 1000);
+    return () => clearInterval(id);
+  }, [resendCooldown]);
 
   const handleVerifyOtp = async (e) => {
     e.preventDefault();
@@ -209,14 +219,15 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
         setOtpCode(generatedOtp);
       }
       setSuccessMessage(`A new verification OTP has been generated for ${formData.email}.`);
+      setResendCooldown(60);
     }
   };
 
   const currentRoleMeta = roleOptions.find((r) => r.id === selectedRole) || roleOptions[0];
 
   return (
-    <div className="max-w-3xl mx-auto my-6 px-4 animate-fadeIn">
-      
+    <AuthSplitLayout title="Create your EduSetu account" subtitle="Pick your role, verify your email, and join your school workspace in minutes.">
+
       {/* STEP 1: ROLE SELECTION SCREEN */}
       {step === 'role-select' && (
         <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm space-y-8">
@@ -675,10 +686,11 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
             <button
               type="button"
               onClick={handleResendOtp}
-              disabled={isSubmitting}
-              className="font-bold text-indigo-600 hover:text-indigo-700 underline disabled:opacity-50"
+              disabled={isSubmitting || resendCooldown > 0}
+              aria-live="polite"
+              className="font-bold text-indigo-600 hover:text-indigo-700 underline disabled:opacity-50 disabled:no-underline"
             >
-              Resend OTP
+              {resendCooldown > 0 ? `Resend OTP in ${resendCooldown}s` : 'Resend OTP'}
             </button>
           </div>
 
@@ -686,7 +698,7 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
       )}
 
 
-    </div>
+    </AuthSplitLayout>
   );
 };
 

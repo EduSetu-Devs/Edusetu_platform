@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router';
-import { useAuth } from '../context/AuthContext';
 import { viewToPath } from '../router/routes';
+import ProgressRing from '../components/ProgressRing';
+import { useAuth } from '../context/AuthContext';
 import {
   getStudentProfile,
   updateStudentProfile,
@@ -872,12 +873,14 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
               <div className="p-3 bg-emerald-50/60 rounded-2xl border border-emerald-100 flex items-center justify-between">
                 <div>
                   <p className="text-[10px] font-bold uppercase text-emerald-700">Current Score</p>
-                  <p className="text-base font-black text-emerald-900 mt-0.5">
-                    {attendanceSummary && attendanceSummary.totalClasses > 0
-                      ? `${attendanceSummary.attendancePercentage}%`
-                      : '92%'}
-                  </p>
                 </div>
+                <ProgressRing
+                  value={attendanceSummary && attendanceSummary.totalClasses > 0 ? Number(attendanceSummary.attendancePercentage) || 0 : 92}
+                  size={56}
+                  stroke={6}
+                  color="#059669"
+                  ariaLabel="Current attendance percentage"
+                />
                 <div className="text-right text-[11px] text-emerald-700">
                   <span className="font-semibold">
                     {attendanceSummary && attendanceSummary.totalClasses > 0

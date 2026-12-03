@@ -3,10 +3,6 @@ import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import ViewRenderer from '../router/ViewRenderer';
 
-vi.mock('../components/Hero3DScene', () => ({
-  default: () => <div data-testid="hero-3d-mock" />
-}));
-
 vi.mock('../context/AuthContext', () => ({
   useAuth: () => ({
     user: null,

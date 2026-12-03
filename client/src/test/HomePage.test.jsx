@@ -3,10 +3,6 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import HomePage from '../pages/HomePage';
 
-vi.mock('../components/Hero3DScene', () => ({
-  default: () => <div data-testid="hero-3d-mock" />
-}));
-
 describe('HomePage', () => {
   it('renders unauthenticated hero CTAs and triggers navigation', () => {
     const onNavigate = vi.fn();

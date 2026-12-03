@@ -1,4 +1,4 @@
-const { DataTypes } = require('sequelize');
+﻿const { DataTypes } = require('sequelize');
 const { sequelize } = require('../config/db');
 
 /**
@@ -107,3 +107,5 @@ const HomeworkSubmission = sequelize.define(
 );
 
 module.exports = HomeworkSubmission;
+
+

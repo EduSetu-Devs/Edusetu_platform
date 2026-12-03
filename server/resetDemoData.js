@@ -1,4 +1,4 @@
-const path = require('path');
+﻿const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 const { sequelize } = require('./src/config/db');
 
@@ -12,7 +12,7 @@ const EXPECTED_DB_NAME = 'edusetu';
 
 async function resetDemoData() {
   console.log('================================================================');
-  console.log('🧹 EduSetu Demo Data Reset & Fresh State Utility');
+  console.log('ðŸ§¹ EduSetu Demo Data Reset & Fresh State Utility');
   console.log('================================================================\n');
 
   // 1. Production & Local Safety Verification
@@ -21,7 +21,7 @@ async function resetDemoData() {
   const nodeEnv = process.env.NODE_ENV || 'development';
 
   if (!ALLOWED_LOCAL_HOSTS.includes(dbHost) || dbName.toLowerCase() !== EXPECTED_DB_NAME) {
-    console.error('⛔ SAFETY ABORT: Database does not match expected local development target.');
+    console.error('â›” SAFETY ABORT: Database does not match expected local development target.');
     console.error(`   Current Host: ${dbHost}`);
     console.error(`   Current Database: ${dbName}`);
     console.error('   Reset script is strictly restricted to local development environments.\n');
@@ -33,7 +33,7 @@ async function resetDemoData() {
   const isConfirmed = args.includes('--confirm') || process.env.CONFIRM_RESET === 'true';
 
   if (!isConfirmed) {
-    console.warn('⚠️  SAFETY WARNING: This command will erase all test/demo data in the database.');
+    console.warn('âš ï¸  SAFETY WARNING: This command will erase all test/demo data in the database.');
     console.warn('   Database tables, schemas, migrations, and relationships will be preserved.');
     console.warn('   To proceed with data reset, run:\n');
     console.log('   node server/resetDemoData.js --confirm\n');
@@ -43,7 +43,7 @@ async function resetDemoData() {
   try {
     // 3. Connect to Database
     await sequelize.authenticate();
-    console.log(`✅ Connected to local database: [${dbName}] at ${dbHost}\n`);
+    console.log(`âœ… Connected to local database: [${dbName}] at ${dbHost}\n`);
 
     // Tables in reverse dependency order
     const tableList = [
@@ -66,7 +66,7 @@ async function resetDemoData() {
       'users'
     ];
 
-    console.log('⏳ Clearing application demo records...\n');
+    console.log('â³ Clearing application demo records...\n');
 
     // Disable foreign key checks for clean truncation/deletion
     await sequelize.query('SET FOREIGN_KEY_CHECKS = 0;');
@@ -97,22 +97,22 @@ async function resetDemoData() {
     await sequelize.query('SET FOREIGN_KEY_CHECKS = 1;');
 
     console.log('----------------------------------------------------------------');
-    console.log('📊 DATA RESET SUMMARY');
+    console.log('ðŸ“Š DATA RESET SUMMARY');
     console.log('----------------------------------------------------------------');
     let totalCleared = 0;
     results.forEach((r) => {
-      console.log(`   • ${r.table.padEnd(25)} : ${String(r.deletedCount).padStart(5)} rows deleted [${r.status}]`);
+      console.log(`   â€¢ ${r.table.padEnd(25)} : ${String(r.deletedCount).padStart(5)} rows deleted [${r.status}]`);
       totalCleared += r.deletedCount;
     });
     console.log('----------------------------------------------------------------');
-    console.log(`✨ Total Records Cleared: ${totalCleared}`);
-    console.log('🛡️  All database tables, columns, indexes, and foreign keys PRESERVED.');
+    console.log(`âœ¨ Total Records Cleared: ${totalCleared}`);
+    console.log('ðŸ›¡ï¸  All database tables, columns, indexes, and foreign keys PRESERVED.');
     console.log('================================================================\n');
 
     await sequelize.close();
     process.exit(0);
   } catch (error) {
-    console.error('❌ Failed to reset demo data:', error.message);
+    console.error('âŒ Failed to reset demo data:', error.message);
     try {
       await sequelize.query('SET FOREIGN_KEY_CHECKS = 1;');
       await sequelize.close();
@@ -122,3 +122,5 @@ async function resetDemoData() {
 }
 
 resetDemoData();
+
+

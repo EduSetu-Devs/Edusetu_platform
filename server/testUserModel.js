@@ -1,4 +1,4 @@
-const { sequelize } = require('./src/config/db');
+﻿const { sequelize } = require('./src/config/db');
 const User = require('./src/models/User');
 
 console.log('--- Running EduSetu Sequelize User Model Unit Verification ---');
@@ -9,10 +9,10 @@ let totalTests = 0;
 function assert(condition, message) {
   totalTests++;
   if (condition) {
-    console.log(`✅ PASS: ${message}`);
+    console.log(`âœ… PASS: ${message}`);
     passedTests++;
   } else {
-    console.error(`❌ FAIL: ${message}`);
+    console.error(`âŒ FAIL: ${message}`);
     process.exitCode = 1;
   }
 }
@@ -107,3 +107,4 @@ async function runTests() {
 }
 
 runTests();
+

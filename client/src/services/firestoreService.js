@@ -1,13 +1,8 @@
-import { db } from '../config/firebase';
+﻿import { db } from '../config/firebase';
 import {
-  collection,
   doc,
   setDoc,
   getDoc,
-  getDocs,
-  query,
-  where,
-  orderBy,
   serverTimestamp
 } from 'firebase/firestore';
 
@@ -43,3 +38,5 @@ export const getUserProfileFirestore = async (uid) => {
   }
   return null;
 };
+
+

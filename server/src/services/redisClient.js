@@ -1,4 +1,4 @@
-const Redis = require('ioredis');
+﻿const Redis = require('ioredis');
 const logger = require('../utils/logger');
 
 let client = null;

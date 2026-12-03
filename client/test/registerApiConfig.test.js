@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+﻿import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
@@ -17,3 +17,5 @@ test('registration API base URL points to the configured backend', () => {
   assert.equal(apiUrl.port || (apiUrl.protocol === 'https:' ? '443' : '80'), backendPort);
   assert.equal(apiUrl.pathname.replace(/\/$/, ''), '/api');
 });
+
+

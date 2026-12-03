@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Fail-fast production configuration check.
  * Run before building a release image or deploying:
  *   npm run check:prod
@@ -23,3 +23,5 @@ try {
   console.error('[Config] CORS validation failed:', error.message);
   process.exit(1);
 }
+
+

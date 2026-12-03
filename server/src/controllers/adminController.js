@@ -1,4 +1,4 @@
-const { Op } = require('sequelize');
+﻿const { Op } = require('sequelize');
 const {
   User,
   StudentProfile,
@@ -18,6 +18,7 @@ const {
 } = require('../models');
 const { successResponse, errorResponse } = require('../utils/responseHandler');
 const { getStudentAge } = require('../utils/tutorAssignmentEligibility');
+const logger = require('../utils/logger');
 
 /**
  * Helper to record audit logs safely
@@ -32,7 +33,7 @@ const recordAudit = async (adminUserId, action, entityType, entityId, details = 
       details: typeof details === 'object' ? JSON.stringify(details) : String(details)
     });
   } catch (err) {
-    console.error('[AuditLog Error]:', err.message);
+    logger.error({ err: err.message }, '[AuditLog Error]:');
   }
 };
 
@@ -237,7 +238,7 @@ const getAdminDashboard = async (req, res) => {
       recentAudits
     });
   } catch (error) {
-    console.error('[Admin Dashboard Error]:', error.message);
+    logger.error({ err: error.message }, '[Admin Dashboard Error]:');
     return errorResponse(res, 500, 'Failed to retrieve admin dashboard metrics');
   }
 };
@@ -300,7 +301,7 @@ const getUsers = async (req, res) => {
       users: rows
     });
   } catch (error) {
-    console.error('[Get Admin Users Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Admin Users Error]:');
     return errorResponse(res, 500, 'Failed to retrieve user directory');
   }
 };
@@ -348,7 +349,7 @@ const updateUserStatus = async (req, res) => {
       isActive: user.isActive
     });
   } catch (error) {
-    console.error('[Update User Status Error]:', error.message);
+    logger.error({ err: error.message }, '[Update User Status Error]:');
     return errorResponse(res, 500, 'Failed to update user status');
   }
 };
@@ -431,7 +432,7 @@ const getTeachers = async (req, res) => {
       teachers: formattedTeachers
     });
   } catch (error) {
-    console.error('[Get Admin Teachers Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Admin Teachers Error]:');
     return errorResponse(res, 500, 'Failed to retrieve teachers');
   }
 };
@@ -483,7 +484,7 @@ const updateTeacherAssignment = async (req, res) => {
       designation: teacher.designation
     });
   } catch (error) {
-    console.error('[Update Teacher Assignment Error]:', error.message);
+    logger.error({ err: error.message }, '[Update Teacher Assignment Error]:');
     return errorResponse(res, 500, 'Failed to update teacher assignment');
   }
 };
@@ -655,7 +656,7 @@ const getStudents = async (req, res) => {
       students: formattedStudents
     });
   } catch (error) {
-    console.error('[Get Admin Students Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Admin Students Error]:');
     return errorResponse(res, 500, 'Failed to retrieve students');
   }
 };
@@ -697,7 +698,7 @@ const updateStudentAssignment = async (req, res) => {
       rollNumber: student.rollNumber
     });
   } catch (error) {
-    console.error('[Update Student Assignment Error]:', error.message);
+    logger.error({ err: error.message }, '[Update Student Assignment Error]:');
     return errorResponse(res, 500, 'Failed to update student assignment');
   }
 };
@@ -782,7 +783,7 @@ const getParents = async (req, res) => {
       parents: formattedParents
     });
   } catch (error) {
-    console.error('[Get Admin Parents Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Admin Parents Error]:');
     return errorResponse(res, 500, 'Failed to retrieve parents');
   }
 };
@@ -844,7 +845,7 @@ const linkParentChild = async (req, res) => {
       relationship: newLink.relationship
     });
   } catch (error) {
-    console.error('[Link Parent Child Error]:', error.message);
+    logger.error({ err: error.message }, '[Link Parent Child Error]:');
     return errorResponse(res, 500, 'Failed to link parent and student');
   }
 };
@@ -887,7 +888,7 @@ const unlinkParentChild = async (req, res) => {
 
     return successResponse(res, 200, 'Parent and student unlinked successfully');
   } catch (error) {
-    console.error('[Unlink Parent Child Error]:', error.message);
+    logger.error({ err: error.message }, '[Unlink Parent Child Error]:');
     return errorResponse(res, 500, 'Failed to unlink parent and student');
   }
 };
@@ -909,7 +910,7 @@ const getClasses = async (req, res) => {
 
     return successResponse(res, 200, 'Classes retrieved successfully', classes);
   } catch (error) {
-    console.error('[Get Classes Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Classes Error]:');
     return errorResponse(res, 500, 'Failed to retrieve classes');
   }
 };
@@ -942,7 +943,7 @@ const createClass = async (req, res) => {
 
     return successResponse(res, 201, 'Class created successfully', newClass);
   } catch (error) {
-    console.error('[Create Class Error]:', error.message);
+    logger.error({ err: error.message }, '[Create Class Error]:');
     return errorResponse(res, 500, 'Failed to create class');
   }
 };
@@ -981,7 +982,7 @@ const updateClass = async (req, res) => {
 
     return successResponse(res, 200, 'Class updated successfully', classRecord);
   } catch (error) {
-    console.error('[Update Class Error]:', error.message);
+    logger.error({ err: error.message }, '[Update Class Error]:');
     return errorResponse(res, 500, 'Failed to update class');
   }
 };
@@ -1005,7 +1006,7 @@ const deleteClass = async (req, res) => {
 
     return successResponse(res, 200, 'Class deleted successfully');
   } catch (error) {
-    console.error('[Delete Class Error]:', error.message);
+    logger.error({ err: error.message }, '[Delete Class Error]:');
     return errorResponse(res, 500, 'Failed to delete class');
   }
 };
@@ -1032,7 +1033,7 @@ const getSections = async (req, res) => {
 
     return successResponse(res, 200, 'Sections retrieved successfully', sections);
   } catch (error) {
-    console.error('[Get Sections Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Sections Error]:');
     return errorResponse(res, 500, 'Failed to retrieve sections');
   }
 };
@@ -1082,7 +1083,7 @@ const createSection = async (req, res) => {
 
     return successResponse(res, 201, 'Section created successfully', newSection);
   } catch (error) {
-    console.error('[Create Section Error]:', error.message);
+    logger.error({ err: error.message }, '[Create Section Error]:');
     return errorResponse(res, 500, 'Failed to create section');
   }
 };
@@ -1126,7 +1127,7 @@ const updateSection = async (req, res) => {
 
     return successResponse(res, 200, 'Section updated successfully', sectionRecord);
   } catch (error) {
-    console.error('[Update Section Error]:', error.message);
+    logger.error({ err: error.message }, '[Update Section Error]:');
     return errorResponse(res, 500, 'Failed to update section');
   }
 };
@@ -1150,7 +1151,7 @@ const deleteSection = async (req, res) => {
 
     return successResponse(res, 200, 'Section deleted successfully');
   } catch (error) {
-    console.error('[Delete Section Error]:', error.message);
+    logger.error({ err: error.message }, '[Delete Section Error]:');
     return errorResponse(res, 500, 'Failed to delete section');
   }
 };
@@ -1171,7 +1172,7 @@ const getSubjects = async (req, res) => {
 
     return successResponse(res, 200, 'Subjects retrieved successfully', subjects);
   } catch (error) {
-    console.error('[Get Subjects Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Subjects Error]:');
     return errorResponse(res, 500, 'Failed to retrieve subjects');
   }
 };
@@ -1211,7 +1212,7 @@ const createSubject = async (req, res) => {
 
     return successResponse(res, 201, 'Subject created successfully', newSubject);
   } catch (error) {
-    console.error('[Create Subject Error]:', error.message);
+    logger.error({ err: error.message }, '[Create Subject Error]:');
     return errorResponse(res, 500, 'Failed to create subject');
   }
 };
@@ -1254,7 +1255,7 @@ const updateSubject = async (req, res) => {
 
     return successResponse(res, 200, 'Subject updated successfully', subjectRecord);
   } catch (error) {
-    console.error('[Update Subject Error]:', error.message);
+    logger.error({ err: error.message }, '[Update Subject Error]:');
     return errorResponse(res, 500, 'Failed to update subject');
   }
 };
@@ -1281,7 +1282,7 @@ const deleteSubject = async (req, res) => {
 
     return successResponse(res, 200, 'Subject deleted successfully');
   } catch (error) {
-    console.error('[Delete Subject Error]:', error.message);
+    logger.error({ err: error.message }, '[Delete Subject Error]:');
     return errorResponse(res, 500, 'Failed to delete subject');
   }
 };
@@ -1312,3 +1313,5 @@ module.exports = {
   updateSubject,
   deleteSubject
 };
+
+

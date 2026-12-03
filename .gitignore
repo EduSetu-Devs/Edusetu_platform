@@ -44,3 +44,10 @@ server/uploads/
 *.key
 *.p12
 *.pfx
+
+# One-off codemod scratch output (kept on disk, not in history)
+client/_backup_src/
+client/repair.log
+
+# Pre-migration database snapshots
+server/backups/

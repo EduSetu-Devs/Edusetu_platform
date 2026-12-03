@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const router = express.Router();
 const authMiddleware = require('../middleware/authMiddleware');
 const { authorizeRoles } = require('../middleware/roleMiddleware');
@@ -44,3 +44,5 @@ router.get('/:id', optionalAuth, getCourseDetails);
 router.post('/:id/enroll', authMiddleware, authorizeRoles('student', 'parent'), enrollCourse);
 
 module.exports = router;
+
+

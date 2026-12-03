@@ -1,4 +1,4 @@
-const path = require('path');
+﻿const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 process.env.NODE_ENV = 'test';
 if (process.env.PHASE4_KEEP_SERVER === '1') process.env.CLIENT_URL = 'http://127.0.0.1:5175';
@@ -119,7 +119,7 @@ async function run() {
   assert((await request('/student/ai/quiz', { token: teacher.token, method: 'POST', body: { subject: 'Math', topic: 'Algebra' } })).status === 403, 'Student AI endpoint enforces student role');
   assert((await request('/student/ai/quiz', { token: studentA.token, method: 'POST', body: { subject: '', topic: '' } })).status === 400, 'Quiz validates required input');
   const studentARecommendations = await request(`/student/ai/recommendations?studentId=${studentB.user.studentProfile.id}`, { token: studentA.token });
-  assert(studentARecommendations.status === 200 && !JSON.stringify(studentARecommendations.data).includes('UnauthorizedPhysics'), 'Student cannot use a supplied ID to retrieve another student’s academic data');
+  assert(studentARecommendations.status === 200 && !JSON.stringify(studentARecommendations.data).includes('UnauthorizedPhysics'), 'Student cannot use a supplied ID to retrieve another studentâ€™s academic data');
 
   const plan = await request('/student/ai/study-plan', { token: studentA.token, method: 'POST', body: { subject: 'Mathematics', topic: 'Algebra', availableDays: 3 } });
   assert(plan.status === 200 && Array.isArray(plan.data?.data?.plan) && plan.data.data.plan.length === 3, 'Study plan endpoint returns usable tasks');
@@ -191,3 +191,4 @@ run().catch((error) => {
     console.log('TEST API remains available for manual verification. Login password: Phase4Test123');
   }
 });
+

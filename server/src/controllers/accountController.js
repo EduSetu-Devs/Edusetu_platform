@@ -1,4 +1,4 @@
-const {
+﻿const {
   User,
   StudentProfile,
   TeacherProfile,
@@ -21,6 +21,7 @@ const { Op } = require('sequelize');
 const bcrypt = require('bcryptjs');
 const { successResponse, errorResponse } = require('../utils/responseHandler');
 const { clearAuthCookies } = require('../utils/authCookie');
+const logger = require('../utils/logger');
 
 const safeJson = (value) => (value && typeof value.toJSON === 'function' ? value.toJSON() : value);
 
@@ -107,7 +108,7 @@ const exportAccountData = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     return res.status(200).send(JSON.stringify(payload, null, 2));
   } catch (error) {
-    console.error('[Account Export] Failed:', error.message);
+    logger.error({ err: error.message }, '[Account Export] Failed:');
     return errorResponse(res, 500, 'Could not generate your data export. Please contact support.');
   }
 };
@@ -145,10 +146,13 @@ const deleteAccount = async (req, res) => {
     await user.destroy();
     clearAuthCookies(res);
 
-    console.info('[Account Deletion] Account permanently deleted:', { userId: req.user.id, role: req.user.role, email: originalEmail });
+    logger.info(
+    { userId: req.user.id, role: req.user.role, email: originalEmail },
+    '[Account Deletion] Account permanently deleted'
+  );
     return successResponse(res, 200, 'Your account and associated records have been deleted');
   } catch (error) {
-    console.error('[Account Deletion] Failed:', error.message);
+    logger.error({ err: error.message }, '[Account Deletion] Failed:');
     return errorResponse(res, 500, 'Could not delete your account. Please contact support.');
   }
 };
@@ -157,3 +161,5 @@ module.exports = {
   exportAccountData,
   deleteAccount
 };
+
+

@@ -1,7 +1,8 @@
-const test = require('node:test');
+﻿const test = require('node:test');
 const assert = require('node:assert/strict');
 const { AIChatHistory } = require('./src/models');
 const { askDoubt, studentPractice } = require('./src/controllers/aiController');
+const logger = require('./src/utils/logger');
 
 const makeResponse = () => ({
   statusCode: 200,
@@ -154,15 +155,16 @@ test('study assistant logs provider status and safe error codes without response
     status: 401,
     json: async () => ({ error: { code: 'invalid_api_key', type: 'authentication_error', message: 'rejected test-secret' } })
   }));
-  const log = t.mock.method(console, 'error', () => {});
+  const log = t.mock.method(logger, 'error', () => {});
   const res = makeResponse();
   await askDoubt({ body: { question: 'What is photosynthesis?' }, user: { id: 10 } }, res);
 
   assert.equal(res.statusCode, 503);
-  assert.deepEqual(log.mock.calls[0].arguments[1], {
+  assert.deepEqual(log.mock.calls[0].arguments[0], {
     status: 401,
     providerCode: 'invalid_api_key',
     providerType: 'authentication_error'
   });
   assert.doesNotMatch(JSON.stringify(log.mock.calls), /test-secret|rejected/);
 });
+

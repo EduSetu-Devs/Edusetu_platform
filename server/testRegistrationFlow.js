@@ -1,9 +1,9 @@
-const path = require('path');
+﻿const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 const http = require('http');
 
 console.log('================================================================');
-console.log('🛡️ Running EduSetu Enhanced Registration Flow Test Suite');
+console.log('ðŸ›¡ï¸ Running EduSetu Enhanced Registration Flow Test Suite');
 console.log('================================================================\n');
 
 let totalTests = 0;
@@ -12,10 +12,10 @@ let passedTests = 0;
 function assert(condition, name, details = '') {
   totalTests++;
   if (condition) {
-    console.log(`✅ PASS [${totalTests}]: ${name}`);
+    console.log(`âœ… PASS [${totalTests}]: ${name}`);
     passedTests++;
   } else {
-    console.error(`❌ FAIL [${totalTests}]: ${name} ${details}`);
+    console.error(`âŒ FAIL [${totalTests}]: ${name} ${details}`);
     process.exitCode = 1;
   }
 }
@@ -128,7 +128,7 @@ async function runRegistrationFlowTests() {
     assert(resLogin.data.data.user.role === 'student', '19. Logged-in user role is student');
 
     console.log(`\n================================================================`);
-    console.log(`🎉 Registration Flow Summary: ${passedTests}/${totalTests} Tests Passed!`);
+    console.log(`ðŸŽ‰ Registration Flow Summary: ${passedTests}/${totalTests} Tests Passed!`);
     console.log(`================================================================\n`);
 
   } catch (error) {
@@ -138,3 +138,4 @@ async function runRegistrationFlowTests() {
 }
 
 runRegistrationFlowTests();
+

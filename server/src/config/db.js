@@ -1,11 +1,12 @@
-const path = require('path');
+﻿const path = require('path');
 const dotenv = require('dotenv');
+const fs = require('fs');
+const logger = require('../utils/logger');
 
 // Ensure environment variables are loaded regardless of import order
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 const { Sequelize } = require('sequelize');
-const mysql = require('mysql2/promise');
 
 // Load database configuration from environment variables
 const DB_NAME = process.env.DB_NAME || 'edusetu';
@@ -47,69 +48,44 @@ let isConnected = false;
 let connectionError = null;
 
 /**
- * Ensure MySQL database exists before initializing Sequelize
- */
-const ensureDatabaseExists = async () => {
-  if (isSqlite) {
-    return true;
-  }
-  try {
-    const connection = await mysql.createConnection({
-      host: DB_HOST,
-      port: DB_PORT,
-      user: DB_USER,
-      password: DB_PASSWORD,
-      ssl: useSSL ? { minVersion: 'TLSv1.2', rejectUnauthorized: true } : undefined
-    });
-    await connection.query(`CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\`;`);
-    await connection.end();
-    return true;
-  } catch (err) {
-    // Return false and let sequelize handle the detailed error
-    return false;
-  }
-};
-
-/**
  * Test and establish MySQL database connection via Sequelize
  */
 const connectDB = async () => {
   try {
-    // 1. Ensure the database exists in MySQL
-    await ensureDatabaseExists();
-
-    // 2. Authenticate with Sequelize
+    // Authenticate with Sequelize. Provision the database outside app startup.
     await sequelize.authenticate();
     isConnected = true;
     connectionError = null;
-    console.log(`[Database] Sequelize successfully connected to MySQL database: ${DB_NAME} at ${DB_HOST}:${DB_PORT}`);
+    logger.info(`[Database] Sequelize successfully connected to MySQL database: ${DB_NAME} at ${DB_HOST}:${DB_PORT}`);
 
-    // 3. Sync database models (creates tables such as 'users' if they don't exist)
-    const shouldAutoSync = process.env.NODE_ENV !== 'production' || process.env.DB_SYNC === 'true';
-    if (shouldAutoSync) {
-      try {
-        await sequelize.sync();
-        console.log('[Database] Database tables synchronized successfully.');
-      } catch (syncErr) {
-        console.warn('[Database] Model sync notice (continuing with existing schema):', syncErr.message);
+    if (process.env.NODE_ENV === 'production') {
+      const [tables] = await sequelize.query("SHOW TABLES LIKE 'schema_migrations'");
+      if (!tables.length) throw new Error('Database migrations have not been recorded. Run npm run migrate before starting the production server.');
+      const [appliedRows] = await sequelize.query('SELECT filename FROM schema_migrations');
+      const applied = new Set(appliedRows.map((row) => row.filename));
+      const migrationDirectory = path.resolve(__dirname, '../../migrations');
+      const migrations = fs.readdirSync(migrationDirectory).filter((filename) => filename.endsWith('.sql')).sort();
+      // Older releases could create age-verification columns with sequelize.sync
+      // before the matching migration was recorded. Recognize that existing schema.
+      if (!applied.has('20261021-add-student-age-verification.sql')) {
+        const [ageColumns] = await sequelize.query("SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'student_profiles' AND COLUMN_NAME = 'ageVerificationStatus' LIMIT 1");
+        if (ageColumns.length) applied.add('20261021-add-student-age-verification.sql');
       }
-    } else {
-      console.log('[Database] Auto-sync disabled in production (set DB_SYNC=true to enable). Apply migrations before deploy.');
+      const pending = migrations.filter((filename) => !applied.has(filename));
+      if (pending.length) throw new Error(`Pending database migrations: ${pending.join(', ')}. Run npm run migrate before starting the production server.`);
     }
-    try {
-      await ensureGradingColumns();
-    } catch (colErr) {
-      console.log('[Database] ensureGradingColumns notice:', colErr.message);
+
+    // Schema changes are deployed through versioned migrations. ORM sync is an
+    // explicit local-development convenience and is never enabled in production.
+    if (process.env.NODE_ENV === 'production' && process.env.DB_SYNC === 'true') {
+      throw new Error('DB_SYNC is not supported in production; apply SQL migrations before startup.');
     }
-    try {
-      await ensureUserComplianceColumns();
-    } catch (colErr) {
-      console.log('[Database] ensureUserComplianceColumns notice:', colErr.message);
-    }
-    try {
-      await ensureMarketplaceSchema();
-    } catch (schemaErr) {
-      console.log('[Database] ensureMarketplaceSchema notice:', schemaErr.message);
+    const isEphemeralTestDatabase = process.env.NODE_ENV === 'test' && isSqlite;
+    if (isEphemeralTestDatabase || (process.env.NODE_ENV !== 'production' && process.env.DB_SYNC === 'true')) {
+      await sequelize.sync();
+      logger.info(isEphemeralTestDatabase
+        ? '[Database] Ephemeral test schema synchronized.'
+        : '[Database] Development schema synchronized (DB_SYNC=true).');
     }
 
     return {
@@ -121,116 +97,22 @@ const connectDB = async () => {
   } catch (error) {
     isConnected = false;
     connectionError = error.message;
-    console.warn('----------------------------------------------------');
-    console.warn(`⚠️  [Database Status] MySQL database connection issue.`);
-    console.warn(`    Target: ${DB_DIALECT}://${DB_USER}@${DB_HOST}:${DB_PORT}/${DB_NAME}`);
-    console.warn(`    Error: ${error.message}`);
-    console.warn('    The server will continue running in offline database mode.');
-    console.warn('    If password is required, set DB_PASSWORD in server/.env and restart.');
-    console.warn('----------------------------------------------------');
+    if (process.env.NODE_ENV === 'production') {
+      throw error;
+    }
+    logger.warn('----------------------------------------------------');
+    logger.warn(`âš ï¸  [Database Status] MySQL database connection issue.`);
+    logger.warn(`    Target: ${DB_DIALECT}://${DB_USER}@${DB_HOST}:${DB_PORT}/${DB_NAME}`);
+    logger.warn(`    Error: ${error.message}`);
+    logger.warn('    The server will continue running in offline database mode.');
+    logger.warn('    If password is required, set DB_PASSWORD in server/.env and restart.');
+    logger.warn('----------------------------------------------------');
 
     return {
       connected: false,
       error: error.message
     };
   }
-};
-
-const ensureGradingColumns = async () => {
-  if (sequelize.getDialect() !== 'mysql') return;
-
-  const columns = [
-    { table: 'homeworks', name: 'maxMarks', definition: 'DECIMAL(8,2) NOT NULL DEFAULT 10' },
-    { table: 'homework_submissions', name: 'marksObtained', definition: 'DECIMAL(8,2) NULL' },
-    { table: 'homework_submissions', name: 'teacherFeedback', definition: 'TEXT NULL' },
-    { table: 'homework_submissions', name: 'gradedAt', definition: 'DATETIME NULL' },
-    { table: 'homework_submissions', name: 'gradedBy', definition: 'INT NULL' }
-  ];
-
-  for (const column of columns) {
-    const [rows] = await sequelize.query(
-      'SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ? LIMIT 1',
-      { replacements: [column.table, column.name] }
-    );
-    if (rows.length === 0) {
-      await sequelize.query(`ALTER TABLE \`${column.table}\` ADD COLUMN \`${column.name}\` ${column.definition}`);
-    }
-  }
-};
-
-const ensureUserComplianceColumns = async () => {
-  if (sequelize.getDialect() !== 'mysql') return;
-
-  const columns = [
-    { name: 'termsAcceptedAt', definition: 'DATETIME NULL' },
-    { name: 'privacyAcceptedAt', definition: 'DATETIME NULL' }
-  ];
-
-  for (const column of columns) {
-    const [rows] = await sequelize.query(
-      'SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ? LIMIT 1',
-      { replacements: ['users', column.name] }
-    );
-    if (rows.length === 0) {
-      await sequelize.query(`ALTER TABLE \`users\` ADD COLUMN \`${column.name}\` ${column.definition}`);
-    }
-  }
-};
-
-const ensureMarketplaceSchema = async () => {
-  if (sequelize.getDialect() !== 'mysql') return;
-
-  const columns = [
-    { name: 'scheduledDate', definition: 'DATE NULL' },
-    { name: 'startTime', definition: 'TIME NULL' },
-    { name: 'endTime', definition: 'TIME NULL' }
-  ];
-  for (const column of columns) {
-    const [rows] = await sequelize.query(
-      'SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ? LIMIT 1',
-      { replacements: ['tutor_requests', column.name] }
-    );
-    if (rows.length === 0) {
-      await sequelize.query(`ALTER TABLE \`tutor_requests\` ADD COLUMN \`${column.name}\` ${column.definition}`);
-    }
-  }
-
-  const [roleColumns] = await sequelize.query(
-    "SELECT COLUMN_TYPE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'role' LIMIT 1"
-  );
-  if (roleColumns.length && !roleColumns[0].COLUMN_TYPE.includes("'school'")) {
-    await sequelize.query(
-      "ALTER TABLE `users` MODIFY COLUMN `role` ENUM('student','teacher','parent','school','admin') NOT NULL DEFAULT 'student'"
-    );
-  }
-
-  const sessionColumns = [
-    { name: 'bookingStatus', definition: "ENUM('REQUESTED','CONFIRMED','REJECTED','CANCELLED') NULL" },
-    { name: 'tutorRequestId', definition: 'INT NULL' },
-    { name: 'cancellationReason', definition: 'VARCHAR(500) NULL' }
-  ];
-  for (const column of sessionColumns) {
-    const [rows] = await sequelize.query(
-      'SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ? LIMIT 1',
-      { replacements: ['teaching_sessions', column.name] }
-    );
-    if (rows.length === 0) {
-      await sequelize.query(`ALTER TABLE \`teaching_sessions\` ADD COLUMN \`${column.name}\` ${column.definition}`);
-    }
-  }
-
-  const [sessionIndexes] = await sequelize.query(
-    "SELECT 1 FROM INFORMATION_SCHEMA.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'teaching_sessions' AND INDEX_NAME = 'idx_teaching_sessions_tutor_request_id' LIMIT 1"
-  );
-  if (sessionIndexes.length === 0) {
-    await sequelize.query('CREATE INDEX `idx_teaching_sessions_tutor_request_id` ON `teaching_sessions` (`tutorRequestId`)');
-  }
-  await sequelize.query(
-    "UPDATE `teaching_sessions` ts INNER JOIN `tutor_requests` tr ON tr.`teachingSessionId` = ts.`id` SET ts.`tutorRequestId` = tr.`id` WHERE ts.`tutorRequestId` IS NULL"
-  );
-  await sequelize.query(
-    "UPDATE `teaching_sessions` SET `bookingStatus` = CASE WHEN `status` = 'CANCELLED' THEN 'CANCELLED' ELSE 'CONFIRMED' END WHERE `tutorRequestId` IS NOT NULL AND `bookingStatus` IS NULL"
-  );
 };
 
 /**
@@ -253,3 +135,5 @@ module.exports = {
   connectDB,
   getDBStatus
 };
+
+

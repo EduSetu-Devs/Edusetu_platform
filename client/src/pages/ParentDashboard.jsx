@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
   getParentProfile,
@@ -37,23 +37,23 @@ import {
 } from 'lucide-react';
 
 const gradeBadgeStyles = {
-  'A+': 'bg-emerald-100 text-emerald-800 border-emerald-300 font-black',
-  A: 'bg-emerald-50 text-emerald-700 border-emerald-200 font-bold',
-  'B+': 'bg-blue-100 text-blue-800 border-blue-200 font-bold',
-  B: 'bg-blue-50 text-blue-700 border-blue-200 font-semibold',
-  C: 'bg-amber-100 text-amber-800 border-amber-200 font-semibold',
+  'A+': 'bg-emerald-100 text-charcoal border-emerald-300 font-black',
+  A: 'bg-emerald-50 text-charcoal border-emerald-200 font-bold',
+  'B+': 'bg-blue-100 text-charcoal border-blue-200 font-bold',
+  B: 'bg-blue-50 text-charcoal border-blue-200 font-semibold',
+  C: 'bg-amber-100 text-charcoal border-amber-200 font-semibold',
   D: 'bg-orange-100 text-orange-800 border-orange-200 font-semibold',
-  F: 'bg-rose-100 text-rose-800 border-rose-200 font-bold',
+  F: 'bg-rose-100 text-charcoal border-rose-200 font-bold',
   'N/A': 'bg-slate-100 text-slate-500 border-slate-200 font-medium'
 };
 
 const statusBadgeStyles = {
-  present: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-  absent: 'bg-rose-100 text-rose-800 border-rose-200',
-  late: 'bg-amber-100 text-amber-800 border-amber-200',
-  leave: 'bg-blue-100 text-blue-800 border-blue-200',
-  submitted: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-  pending: 'bg-amber-100 text-amber-800 border-amber-200'
+  present: 'bg-emerald-100 text-charcoal border-emerald-200',
+  absent: 'bg-rose-100 text-charcoal border-rose-200',
+  late: 'bg-amber-100 text-charcoal border-amber-200',
+  leave: 'bg-blue-100 text-charcoal border-blue-200',
+  submitted: 'bg-emerald-100 text-charcoal border-emerald-200',
+  pending: 'bg-amber-100 text-charcoal border-amber-200'
 };
 
 const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessages }) => {
@@ -328,7 +328,7 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-4">
-        <Loader2 className="w-8 h-8 text-emerald-600 animate-spin" />
+        <Loader2 className="w-8 h-8 text-charcoal" />
         <p className="text-sm font-medium text-slate-500">Loading Parent Portal...</p>
       </div>
     );
@@ -341,24 +341,24 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
     <div className="max-w-6xl mx-auto my-6 px-4 space-y-8">
       
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-emerald-700 via-teal-600 to-indigo-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+      <div className="bg-coral rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-semibold text-white">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              <Sparkles className="w-3.5 h-3.5 text-charcoal" />
               <span>Parent Portal • Step 6B Academic Dashboard Active</span>
             </div>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight">
-              Welcome, {parentName}! 👨‍👩‍👧
+              Welcome, {parentName}! 
             </h1>
-            <p className="text-xs sm:text-sm text-emerald-100 max-w-xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-charcoal max-w-xl leading-relaxed">
               Real-time academic monitoring for your children: track daily attendance percentages, homework deadlines, and examination report cards.
             </p>
           </div>
 
           {/* Quick Profile Summary Badge */}
           <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex items-center space-x-4 shrink-0">
-            <div className="w-12 h-12 rounded-xl bg-white text-emerald-700 flex items-center justify-center font-bold text-xl shadow-md">
+            <div className="w-12 h-12 rounded-xl bg-white text-charcoal flex items-center justify-center font-bold text-xl shadow-md">
               {parentName.charAt(0).toUpperCase()}
             </div>
             <div>
@@ -368,10 +368,10 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
                   {profile?.relationship || 'Parent'}
                 </span>
               </div>
-              <p className="text-xs text-emerald-200 mt-0.5 font-mono">
+              <p className="text-xs text-charcoal mt-0.5 font-mono">
                 ID: {profile?.parentId || 'PAR-001'}
               </p>
-              <p className="text-xs text-emerald-200">
+              <p className="text-xs text-charcoal">
                 {profile?.occupation || 'Guardian'}
               </p>
             </div>
@@ -379,7 +379,7 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
           <button
             type="button"
             onClick={onNavigateToTutors}
-            className="relative z-10 mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-emerald-700 hover:bg-emerald-50"
+            className="relative z-10 mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-charcoal hover:bg-emerald-50"
           >
             Find a Tutor <ArrowRight className="h-4 w-4" />
           </button>
@@ -402,42 +402,38 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
             onClick={onNavigateToTutors}
             className="shrink-0 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-emerald-700"
           >
-            Browse tutors
+            Browse tutors 
           </button>
         </div>
         {tutorEligibilityError ? (
-          <p role="alert" className="mt-3 text-xs text-rose-700">{tutorEligibilityError}</p>
+          <p role="alert" className="mt-3 text-xs text-charcoal">{tutorEligibilityError}</p>
         ) : tutorEligibility ? (
           tutorEligibility.children?.length ? (
             <ul className="mt-4 grid gap-2 sm:grid-cols-2">
               {tutorEligibility.children.map(child => (
                 <li key={child.studentProfileId} className="flex items-start justify-between gap-3 rounded-xl bg-slate-50 px-3 py-2">
                   <span className="text-xs font-semibold text-slate-800">{child.name}</span>
-                  <span className={`text-right text-[11px] ${child.canRequest ? 'text-emerald-700' : 'text-amber-800'}`}>
+                  <span className={`text-righttext-[11px]${child.canRequest?'text-[#0F172A]':'text-[#0F172A]'}`}>
                     {child.canRequest ? 'Parent-managed requests allowed' : getTutorAssignmentMessage(child.reason)}
                   </span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-xs text-amber-800">No linked children are available. Link a student to your account before requesting a tutor.</p>
+            <p className="mt-3 text-xs text-charcoal">No linked children are available. Link a student to your account before requesting a tutor.</p>
           )
         ) : (
-          <p className="mt-3 text-xs text-slate-500">Checking linked-child tutor eligibility…</p>
+          <p className="mt-3 text-xs text-slate-500">Checking linked-child tutor eligibilityâ€¦</p>
         )}
       </section>
 
       {/* Feedback Banner */}
       {feedback && (
-        <div className={`p-4 rounded-2xl border text-xs sm:text-sm flex items-center space-x-3 transition-all animate-fadeIn ${
-          feedback.type === 'success'
-            ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-            : 'bg-rose-50 border-rose-200 text-rose-900'
-        }`}>
+        <div className={`p-4rounded-2xlbordertext-xssm:text-smflexitems-centerspace-x-3transition-all${feedback.type==='success'?'bg-emerald-50border-emerald-200text-[#0F172A]':'bg-rose-50border-rose-200text-[#0F172A]'}`}>
           {feedback.type === 'success' ? (
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-charcoal shrink-0" />
           ) : (
-            <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
+            <AlertCircle className="w-5 h-5 text-charcoal shrink-0" />
           )}
           <span className="font-semibold">{feedback.message}</span>
         </div>
@@ -448,7 +444,7 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div>
             <div className="flex items-center space-x-2">
-              <Briefcase className="w-5 h-5 text-emerald-600" />
+              <Briefcase className="w-5 h-5 text-charcoal" />
               <h2 className="text-lg font-bold text-slate-900">Parent Credentials & Profile</h2>
             </div>
             <p className="text-xs text-slate-500 mt-1">
@@ -461,11 +457,7 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
               setIsEditing(!isEditing);
               setFeedback(null);
             }}
-            className={`inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
-              isEditing
-                ? 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700'
-            }`}
+            className={`inline-flexitems-centerspace-x-1.5px-4py-2rounded-xltext-xsfont-semiboldtransition-all${isEditing?'bg-slate-100hover:bg-slate-200text-slate-700':'bg-emerald-50hover:bg-emerald-100text-[#0F172A]'}`}
           >
             {isEditing ? (
               <>
@@ -475,7 +467,7 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
             ) : (
               <>
                 <Edit3 className="w-4 h-4" />
-                <span>Edit Profile</span>
+                <span>Edit Profile </span>
               </>
             )}
           </button>
@@ -487,13 +479,13 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
             
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
               <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Parent ID</p>
-              <p className="text-sm font-bold font-mono text-emerald-700 mt-1">
+              <p className="text-sm font-bold font-mono text-charcoal mt-1">
                 {profile?.parentId || 'N/A'}
               </p>
             </div>
 
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Relationship</p>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Relationship            </p>
               <p className="text-sm font-bold text-slate-900 mt-1">
                 {profile?.relationship || 'Parent'}
               </p>
@@ -552,7 +544,7 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
               </div>
 
               <div className="space-y-1">
-                <label className="block font-semibold text-slate-700">Relationship</label>
+                <label className="block font-semibold text-slate-700">Relationship            </label>
                 <select
                   name="relationship"
                   value={editForm.relationship}
@@ -611,13 +603,13 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
               >
                 {isSaving ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <Loader2 className="w-4 h-4 " />
                     <span>Saving...</span>
                   </>
                 ) : (
                   <>
                     <Save className="w-4 h-4" />
-                    <span>Save Changes</span>
+                    <span>Save Changes </span>
                   </>
                 )}
               </button>
@@ -639,7 +631,7 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center space-x-2">
-              <Users className="w-5 h-5 text-emerald-600" />
+              <Users className="w-5 h-5 text-charcoal" />
               <h2 className="text-lg font-bold text-slate-900">Linked Children ({children.length})</h2>
             </div>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -650,7 +642,7 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
           <div className="flex flex-wrap gap-2">
             <button
               onClick={onNavigateToMessages}
-              className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-all shadow-sm"
+              className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-charcoal hover:bg-charcoal text-white transition-all shadow-sm"
             >
               <MessageSquare className="w-4 h-4" />
               <span>Chat with Teachers</span>
@@ -718,18 +710,18 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
             {/* Active Child Header Card */}
             <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-center space-x-4">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-bold text-xl shadow-md">
+                <div className="w-14 h-14 rounded-2xl bg-coral text-white flex items-center justify-center font-bold text-xl shadow-md">
                   {activeChild?.name?.charAt(0).toUpperCase()}
                 </div>
                 <div>
                   <div className="flex items-center space-x-2">
                     <h3 className="text-lg font-black text-slate-900">{activeChild?.name}</h3>
-                    <span className="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span className="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-emerald-50 text-charcoal border border-emerald-200">
                       {activeChild?.relationship || 'Child'}
                     </span>
                   </div>
                   <p className="text-xs text-slate-500 font-mono mt-0.5">
-                    Student ID: <strong className="text-emerald-700">{activeChild?.studentId}</strong> • Roll: #{activeChild?.rollNumber || '—'}
+                    Student ID: <strong className="text-charcoal">{activeChild?.studentId}</strong> • Roll: #{activeChild?.rollNumber || '—'}
                   </p>
                   <p className="text-xs text-slate-500">
                     Enrolled: <strong>{activeChild?.className || 'Class'} {activeChild?.section ? `(Section ${activeChild.section})` : ''}</strong>
@@ -750,7 +742,7 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
 
             {isAcademicLoading ? (
               <div className="p-12 text-center space-y-3 bg-white rounded-3xl border border-slate-200 shadow-sm">
-                <Loader2 className="w-8 h-8 text-emerald-600 animate-spin mx-auto" />
+                <Loader2 className="w-8 h-8 text-charcoal mx-auto" />
                 <p className="text-xs text-slate-500 font-medium">Loading child academic performance...</p>
               </div>
             ) : (
@@ -762,32 +754,32 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
                   <div className="bg-white border border-emerald-200/80 rounded-3xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200">
+                        <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-charcoal flex items-center justify-center border border-emerald-200">
                           <CalendarCheck className="w-5 h-5" />
                         </div>
-                        <span className="text-2xl font-black text-emerald-700">
+                        <span className="text-2xl font-black text-charcoal">
                           {academicOverview?.attendance?.percentage == null ? 'No data' : `${academicOverview.attendance.percentage}%`}
                         </span>
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-slate-900">Attendance Tracker</h4>
                         <div className="grid grid-cols-3 gap-1 text-[11px] text-slate-500 mt-2">
-                          <div>Present: <strong className="text-emerald-700 font-bold">{academicOverview?.attendance?.present ?? '—'}</strong></div>
-                          <div>Absent: <strong className="text-rose-700 font-bold">{academicOverview?.attendance?.absent ?? '—'}</strong></div>
-                          <div>Late: <strong className="text-amber-700 font-bold">{academicOverview?.attendance?.late ?? '—'}</strong></div>
+                          <div>Present: <strong className="text-charcoal font-bold">{academicOverview?.attendance?.present ?? '—'}</strong></div>
+                          <div>Absent: <strong className="text-charcoal font-bold">{academicOverview?.attendance?.absent ?? '—'}</strong></div>
+                          <div>Late: <strong className="text-charcoal font-bold">{academicOverview?.attendance?.late ?? '—'}</strong></div>
                         </div>
                       </div>
                     </div>
 
                     <button
                       onClick={handleOpenAttendanceHistory}
-                      className="w-full py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-xs rounded-xl transition-colors flex items-center justify-center space-x-1.5"
+                      className="w-full py-2 bg-emerald-50 hover:bg-emerald-100 text-charcoal font-semibold text-xs rounded-xl transition-colors flex items-center justify-center space-x-1.5"
                     >
                       <History className="w-3.5 h-3.5" />
                       <span>View History &rarr;</span>
                     </button>
                     {academicOverview?.attendance?.absent > 0 && (
-                      <p className="w-full mt-1.5 py-1.5 px-2 bg-rose-50 border border-rose-200 text-rose-700 font-bold text-[10px] rounded-xl text-center">
+                      <p className="w-full mt-1.5 py-1.5 px-2 bg-rose-50 border border-rose-200 text-charcoal font-bold text-[10px] rounded-xl text-center">
                         {academicOverview.attendance.absent} recorded absence{academicOverview.attendance.absent === 1 ? '' : 's'} this term
                       </p>
                     )}
@@ -798,26 +790,26 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
                   <div className="bg-white border border-blue-200/80 rounded-3xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <div className="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200">
+                        <div className="w-10 h-10 rounded-2xl bg-blue-50 text-charcoal flex items-center justify-center border border-blue-200">
                           <ClipboardList className="w-5 h-5" />
                         </div>
-                        <span className="text-2xl font-black text-blue-700">
+                        <span className="text-2xl font-black text-charcoal">
                           {academicOverview?.homework?.total == null ? 'No data' : `${academicOverview.homework.submitted ?? 0} / ${academicOverview.homework.total}`}
                         </span>
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-slate-900">Homework & Tasks</h4>
                         <div className="grid grid-cols-3 gap-1 text-[11px] text-slate-500 mt-2">
-                          <div>Done: <strong className="text-emerald-700 font-bold">{academicOverview?.homework?.submitted ?? '—'}</strong></div>
-                          <div>Pending: <strong className="text-amber-700 font-bold">{academicOverview?.homework?.pending ?? '—'}</strong></div>
-                          <div>Late: <strong className="text-rose-700 font-bold">{academicOverview?.homework?.late ?? '—'}</strong></div>
+                          <div>Done: <strong className="text-charcoal font-bold">{academicOverview?.homework?.submitted ?? '—'}</strong></div>
+                          <div>Pending: <strong className="text-charcoal font-bold">{academicOverview?.homework?.pending ?? '—'}</strong></div>
+                          <div>Late: <strong className="text-charcoal font-bold">{academicOverview?.homework?.late ?? '—'}</strong></div>
                         </div>
                       </div>
                     </div>
 
                     <button
                       onClick={handleOpenHomeworkHistory}
-                      className="w-full py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold text-xs rounded-xl transition-colors flex items-center justify-center space-x-1.5"
+                      className="w-full py-2 bg-blue-50 hover:bg-blue-100 text-charcoal font-semibold text-xs rounded-xl transition-colors flex items-center justify-center space-x-1.5"
                     >
                       <ClipboardList className="w-3.5 h-3.5" />
                       <span>View Homework &rarr;</span>
@@ -828,10 +820,10 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
                   <div className="bg-white border border-purple-200/80 rounded-3xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <div className="w-10 h-10 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-200">
+                        <div className="w-10 h-10 rounded-2xl bg-coral text-charcoal flex items-center justify-center border border-purple-200">
                           <FileSpreadsheet className="w-5 h-5" />
                         </div>
-                        <span className="text-2xl font-black text-purple-700">
+                        <span className="text-2xl font-black text-charcoal">
                           {academicOverview?.marks?.averagePercentage == null ? 'No data' : `${academicOverview.marks.averagePercentage}%`}
                         </span>
                       </div>
@@ -850,7 +842,7 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
 
                     <button
                       onClick={handleOpenMarksHistory}
-                      className="w-full py-2 bg-purple-50 hover:bg-purple-100 text-purple-700 font-semibold text-xs rounded-xl transition-colors flex items-center justify-center space-x-1.5"
+                      className="w-full py-2 bg-coral hover:bg-coral text-charcoal font-semibold text-xs rounded-xl transition-colors flex items-center justify-center space-x-1.5"
                     >
                       <FileSpreadsheet className="w-3.5 h-3.5" />
                       <span>Marks Log &rarr;</span>
@@ -861,10 +853,10 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
                   <div className="bg-white border border-amber-200/80 rounded-3xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200">
+                        <div className="w-10 h-10 rounded-2xl bg-amber-50 text-charcoal flex items-center justify-center border border-amber-200">
                           <Award className="w-5 h-5" />
                         </div>
-                        <span className="text-2xl font-black text-amber-700">
+                        <span className="text-2xl font-black text-charcoal">
                           {academicOverview?.result?.gpa ?? 'No data'}
                         </span>
                       </div>
@@ -881,7 +873,7 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
                       </div>
                     </div>
 
-                    <div className="p-2 bg-amber-50 rounded-xl text-center text-amber-800 text-[11px] font-bold">
+                    <div className="p-2 bg-amber-50 rounded-xl text-center text-charcoal text-[11px] font-bold">
                       Grade {academicOverview?.result?.grade || 'N/A'} • GPA {academicOverview?.result?.gpa ?? '—'} / 10
                     </div>
                   </div>
@@ -892,7 +884,7 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
                 <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                     <div className="flex items-center space-x-2">
-                      <BookOpen className="w-5 h-5 text-indigo-600" />
+                      <BookOpen className="w-5 h-5 text-charcoal" />
                       <h3 className="text-base font-bold text-slate-900">Subject-Wise Performance Breakdown</h3>
                     </div>
                     <span className="text-xs text-slate-400 font-medium">Standard Grading Scale (A+ to F)</span>
@@ -922,7 +914,7 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
                             {/* Progress bar */}
                             <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
                               <div
-                                className="bg-gradient-to-r from-emerald-500 to-indigo-600 h-full rounded-full transition-all"
+                                className="bg-coral h-full rounded-full transition-all"
                                 style={{ width: `${Math.min(sub.percentage, 100)}%` }}
                               ></div>
                             </div>
@@ -945,36 +937,12 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
 
       {/* ATTENDANCE HISTORY MODAL */}
       {activeModal === 'attendance_history' && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs ">
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center space-x-2">
-                <CalendarCheck className="w-5 h-5 text-emerald-600" />
-                <h3 className="text-base font-black text-slate-900">{activeChild?.name}'s Attendance Log</h3>
-              </div>
-              <button
-                onClick={() => setActiveModal(null)}
-                className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-600"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {isHistoryLoading ? (
-              <div className="py-8 text-center space-y-2">
-                <Loader2 className="w-6 h-6 text-emerald-600 animate-spin mx-auto" />
-                <p className="text-xs text-slate-500">Loading attendance history...</p>
-              </div>
-            ) : historyData?.history && historyData.history.length > 0 ? (
-              <div className="divide-y divide-slate-100 max-h-64 overflow-y-auto border border-slate-100 rounded-2xl">
-                {historyData.history.map((att, idx) => (
-                  <div key={idx} className="p-3 bg-white flex items-center justify-between text-xs hover:bg-slate-50">
-                    <div>
-                      <p className="font-bold text-slate-800">{att.subject}</p>
-                      <p className="text-[11px] text-slate-400 font-mono">{att.date}</p>
-                    </div>
-                    <span className={`text-[10px] px-2.5 py-0.5 rounded-full font-bold uppercase border ${
-                      statusBadgeStyles[att.status] || 'bg-slate-100'
+                <CalendarCheck className="w-5 h-5 text-charcoal" />
+                <h3 className="text-base font-black text-slate-900">{activeChild?.name}'sAttendanceLog</h3></div><button onClick={()=>setActiveModal(null)} className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-600"><XclassNam e="w-5h-5"/></button></div>{isHistoryLoading?(<div className="py-8 text-center space-y-2"><Loader2classNam e="w-6h-6text-charcoalmx-auto"/><p className="text-xs text-slate-500">Loading attendance history...</p></div>):historyData?.history&&historyData.history.length>0?(<div className="divide-y divide-slate-100 max-h-64 overflow-y-auto border border-slate-100 rounded-2xl">{historyData.history.map((att,idx)=>(<div key={idx} className="p-3 bg-white flex items-center justify-between text-xs hover:bg-slate-50"><div><p className="font-bold text-slate-800">{att.subject}</p><p className="text-[11px] text-slate-400 font-mono">{att.date}</p></div><span className={`text-[10px]px-2.5py-0.5rounded-fullfont-bolduppercaseborder${statusBadgeStyles[att.status]||'bg-slate-100'
                     }`}>
                       {att.status}
                     </span>
@@ -996,13 +964,7 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
       )}
 
       {/* HOMEWORK HISTORY MODAL */}
-      {activeModal === 'homework_history' && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <div className="flex items-center space-x-2">
-                <ClipboardList className="w-5 h-5 text-blue-600" />
-                <h3 className="text-base font-black text-slate-900">{activeChild?.name}'s Homework Tasks</h3>
+      {activeModal === 'homework_history'&&(<div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"><div className="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 space-y-5"><div className="flex items-center justify-between pb-3 border-b border-slate-100"><div className="flex items-center space-x-2"><ClipboardListclassNam e="w-5h-5text-[#0F172A]"/><h3 className="text-base font-black text-slate-900">{activeChild?.name}'s Homework Tasks</h3>
               </div>
               <button
                 onClick={() => setActiveModal(null)}
@@ -1014,7 +976,7 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
 
             {isHistoryLoading ? (
               <div className="py-8 text-center space-y-2">
-                <Loader2 className="w-6 h-6 text-blue-600 animate-spin mx-auto" />
+                <Loader2 className="w-6 h-6 text-charcoal mx-auto" />
                 <p className="text-xs text-slate-500">Loading homework assignments...</p>
               </div>
             ) : historyData?.history && historyData.history.length > 0 ? (
@@ -1049,38 +1011,12 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
 
       {/* MARKS HISTORY MODAL */}
       {activeModal === 'marks_history' && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs ">
           <div className="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center space-x-2">
-                <FileSpreadsheet className="w-5 h-5 text-purple-600" />
-                <h3 className="text-base font-black text-slate-900">{activeChild?.name}'s Evaluation Log</h3>
-              </div>
-              <button
-                onClick={() => setActiveModal(null)}
-                className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-600"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {isHistoryLoading ? (
-              <div className="py-8 text-center space-y-2">
-                <Loader2 className="w-6 h-6 text-purple-600 animate-spin mx-auto" />
-                <p className="text-xs text-slate-500">Loading marks log...</p>
-              </div>
-            ) : historyData?.marks && historyData.marks.length > 0 ? (
-              <div className="divide-y divide-slate-100 max-h-72 overflow-y-auto border border-slate-100 rounded-2xl">
-                {historyData.marks.map((m, idx) => (
-                  <div key={idx} className="p-3.5 bg-white flex items-center justify-between text-xs hover:bg-slate-50">
-                    <div className="space-y-0.5">
-                      <p className="font-bold text-slate-900">{m.examName} ({m.subject})</p>
-                      <p className="text-[11px] text-slate-500 font-mono">
-                        Score: {m.obtainedMarks} / {m.maxMarks} ({m.percentage}%)
-                      </p>
-                    </div>
-                    <span className={`text-[10px] px-2.5 py-0.5 rounded-full font-bold uppercase border ${
-                      gradeBadgeStyles[m.grade] || 'bg-slate-100'
+                <FileSpreadsheet className="w-5 h-5 text-charcoal" />
+                <h3 className="text-base font-black text-slate-900">{activeChild?.name}'sEvaluationLog</h3></div><button onClick={()=>setActiveModal(null)} className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-600"><XclassNam e="w-5h-5"/></button></div>{isHistoryLoading?(<div className="py-8 text-center space-y-2"><Loader2classNam e="w-6h-6text-charcoalmx-auto"/><p className="text-xs text-slate-500">Loadingmarkslog...</p></div>):historyData?.marks&&historyData.marks.length>0?(<div className="divide-y divide-slate-100 max-h-72 overflow-y-auto border border-slate-100 rounded-2xl">{historyData.marks.map((m,idx)=>(<div key={idx} className="p-3.5 bg-white flex items-center justify-between text-xs hover:bg-slate-50"><div className="space-y-0.5"><p className="font-bold text-slate-900">{m.examName}({m.subject})</p><p className="text-[11px] text-slate-500 font-mono">Score:{m.obtainedMarks}/{m.maxMarks}({m.percentage}%)</p></div><span className={`text-[10px]px-2.5py-0.5rounded-fullfont-bolduppercaseborder${gradeBadgeStyles[m.grade]||'bg-slate-100'
                     }`}>
                       {m.grade}
                     </span>
@@ -1102,13 +1038,7 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
       )}
 
       {/* STUDENT PROFILE MODAL */}
-      {activeModal === 'child_profile' && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <div className="flex items-center space-x-2">
-                <GraduationCap className="w-5 h-5 text-emerald-600" />
-                <h3 className="text-base font-black text-slate-900">{activeChild?.name}'s Profile</h3>
+      {activeModal === 'child_profile'&&(<div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"><div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-5"><div className="flex items-center justify-between pb-3 border-b border-slate-100"><div className="flex items-center space-x-2"><GraduationCapclassNam e="w-5h-5text-[#0F172A]"/><h3 className="text-base font-black text-slate-900">{activeChild?.name}'s Profile</h3>
               </div>
               <button
                 onClick={() => setActiveModal(null)}
@@ -1132,12 +1062,12 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
                 <p className="font-mono font-bold text-slate-800 mt-0.5">#{activeChild?.rollNumber || '—'}</p>
               </div>
               <div className="p-3 bg-slate-50 rounded-xl">
-                <p className="text-[10px] font-bold uppercase text-slate-400">Relationship</p>
-                <p className="font-bold text-emerald-700 mt-0.5">{activeChild?.relationship || 'Child'}</p>
+                <p className="text-[10px] font-bold uppercase text-slate-400">Relationship            </p>
+                <p className="font-bold text-charcoal mt-0.5">{activeChild?.relationship || 'Child'}</p>
               </div>
               <div className="p-3 bg-slate-50 rounded-xl">
                 <p className="text-[10px] font-bold uppercase text-slate-400">Student ID</p>
-                <p className="font-mono font-bold text-emerald-700 mt-0.5">{activeChild?.studentId}</p>
+                <p className="font-mono font-bold text-charcoal mt-0.5">{activeChild?.studentId}</p>
               </div>
               <div className="p-3 bg-slate-50 rounded-xl">
                 <p className="text-[10px] font-bold uppercase text-slate-400">Blood Group</p>
@@ -1157,11 +1087,11 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
 
       {/* LINK CHILD MODAL */}
       {showLinkModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs ">
           <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-6">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center space-x-2">
-                <PlusCircle className="w-5 h-5 text-emerald-600" />
+                <PlusCircle className="w-5 h-5 text-charcoal" />
                 <h3 className="text-base font-black text-slate-900">Link Child to Account</h3>
               </div>
               <button
@@ -1210,7 +1140,7 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
                 >
                   {isLinking ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <Loader2 className="w-4 h-4 " />
                       <span>Linking Child...</span>
                     </>
                   ) : (
@@ -1236,44 +1166,17 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
       <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-200">
+            <div className="w-10 h-10 rounded-2xl bg-charcoal text-white flex items-center justify-center border border-indigo-200">
               <MessageSquare className="w-5 h-5" />
             </div>
             <div>
               <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
                 <span>Recent Messages from Faculty</span>
-                <span className="text-[10px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full font-bold border border-emerald-200">
+                <span className="text-[10px] bg-emerald-50 text-charcoal px-2 py-0.5 rounded-full font-bold border border-emerald-200">
                   Live 2-Way Sync
                 </span>
               </h2>
-              <p className="text-xs text-slate-500">Real-time messages between you and your child's teachers</p>
-            </div>
-          </div>
-          <button
-            onClick={onNavigateToMessages}
-            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm"
-          >
-            <MessageSquare className="w-3.5 h-3.5" />
-            <span>Open Chat Hub</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
-          {recentMessages.slice(0, 2).map((conv) => (
-            <div
-              key={conv.id}
-              onClick={onNavigateToMessages}
-              className="p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/20 transition-all cursor-pointer space-y-2.5 group"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 text-white font-bold flex items-center justify-center text-xs shadow-xs">
-                    {conv.teacher?.name?.charAt(0) || 'T'}
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
-                      {conv.teacher?.name || 'Teacher'}
+              <p className="text-xs text-slate-500">Real-time messages between you and your child'steachers</p></div></div><button onClick={onNavigateToMessages} className="px-4 py-2 bg-charcoal hover:bg-charcoal text-white text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm"><MessageSquareclassNam e="w-3.5h-3.5"/><span>OpenChatHub</span><ArrowRightclassNam e="w-3.5h-3.5"/></button></div><div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">{recentMessages.slice(0,2).map((conv)=>(<div key={conv.id} onClick={onNavigateToMessages} className="p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-indigo-400 hover:bg-charcoal/20 transition-all cursor-pointer space-y-2.5 group"><div className="flex items-start justify-between gap-2"><div className="flex items-center gap-2.5"><div className="w-9 h-9 rounded-xl bg-coral text-white font-bold flex items-center justify-center text-xs shadow-xs">{conv.teacher?.name?.charAt(0)||'T'}</div><div><h4 className="text-xs font-bold text-slate-900 group-hover:text-charcoal transition-colors">{conv.teacher?.name||'Teacher'}
                     </h4>
                     <p className="text-[10px] text-slate-400 font-medium">
                       {conv.teacher?.designation || (conv.student?.name ? 'Regarding ' + conv.student.name : 'Faculty Instructor')}
@@ -1281,7 +1184,7 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
                   </div>
                 </div>
                 {conv.unreadCount > 0 ? (
-                  <span className="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-bold animate-pulse">
+                  <span className="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-bold ">
                     {conv.unreadCount} new
                   </span>
                 ) : (
@@ -1293,7 +1196,7 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
               </p>
               <div className="flex items-center justify-between text-[10px] text-slate-400 pt-0.5">
                 <span>{conv.lastMessageAt ? new Date(conv.lastMessageAt).toLocaleDateString() + ' · ' + new Date(conv.lastMessageAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Today'}</span>
-                <span className="font-bold text-indigo-600 group-hover:underline flex items-center gap-1">
+                <span className="font-bold text-charcoal group-hover:underline flex items-center gap-1">
                   Reply in Chat &rarr;
                 </span>
               </div>
@@ -1307,3 +1210,6 @@ const ParentDashboard = ({ onNavigateToAI, onNavigateToTutors, onNavigateToMessa
 };
 
 export default ParentDashboard;
+
+
+

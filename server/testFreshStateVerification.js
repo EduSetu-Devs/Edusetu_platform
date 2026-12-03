@@ -1,10 +1,10 @@
-const path = require('path');
+﻿const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 const http = require('http');
 const { sequelize } = require('./src/config/db');
 
 console.log('================================================================');
-console.log('🌱 EduSetu Post-Reset Fresh State Verification');
+console.log('ðŸŒ± EduSetu Post-Reset Fresh State Verification');
 console.log('================================================================\n');
 
 let totalTests = 0;
@@ -13,10 +13,10 @@ let passedTests = 0;
 function assert(condition, name, details = '') {
   totalTests++;
   if (condition) {
-    console.log(`✅ PASS [${totalTests}]: ${name}`);
+    console.log(`âœ… PASS [${totalTests}]: ${name}`);
     passedTests++;
   } else {
-    console.error(`❌ FAIL [${totalTests}]: ${name} ${details}`);
+    console.error(`âŒ FAIL [${totalTests}]: ${name} ${details}`);
     process.exitCode = 1;
   }
 }
@@ -179,7 +179,7 @@ async function verifyFreshState() {
     assert(resParChildren.status === 200, '21. Parent children endpoint functions normally');
 
     console.log(`\n================================================================`);
-    console.log(`🎉 Fresh State Verification Summary: ${passedTests}/${totalTests} Tests Passed!`);
+    console.log(`ðŸŽ‰ Fresh State Verification Summary: ${passedTests}/${totalTests} Tests Passed!`);
     console.log(`================================================================\n`);
 
     await sequelize.close();
@@ -191,3 +191,5 @@ async function verifyFreshState() {
 }
 
 verifyFreshState();
+
+

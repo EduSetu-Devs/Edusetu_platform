@@ -1,10 +1,21 @@
+﻿const crypto = require('crypto');
 const { getMetrics } = require('../middleware/metricsMiddleware');
+
+const safeEqual = (a, b) => {
+  const bufA = Buffer.from(String(a));
+  const bufB = Buffer.from(String(b));
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+};
 
 const getMetricsEndpoint = (req, res) => {
   const token = process.env.METRICS_TOKEN;
+  if (!token && process.env.NODE_ENV === 'production') {
+    return res.status(401).json({ success: false, message: 'Metrics authentication not configured' });
+  }
   if (token) {
     const auth = req.headers.authorization || '';
-    if (auth !== `Bearer ${token}`) {
+    if (!safeEqual(auth, `Bearer ${token}`)) {
       return res.status(401).json({ success: false, message: 'Unauthorized' });
     }
   }
@@ -44,3 +55,4 @@ const getMetricsEndpoint = (req, res) => {
 };
 
 module.exports = { getMetricsEndpoint };
+

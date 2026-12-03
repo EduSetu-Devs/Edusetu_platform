@@ -1,8 +1,9 @@
-const fs = require('fs');
+﻿const fs = require('fs');
 const path = require('path');
 const { SubmissionAttachment, HomeworkSubmission, Homework, StudentProfile } = require('../models');
 const { SUBMISSION_UPLOAD_DIR } = require('../middleware/submissionUpload');
 const { errorResponse } = require('../utils/responseHandler');
+const logger = require('../utils/logger');
 
 const getAuthorizedAttachment = async (attachmentId, user) => {
   const attachment = await SubmissionAttachment.findByPk(attachmentId, {
@@ -52,9 +53,11 @@ const downloadSubmissionAttachment = async (req, res) => {
     );
     return res.sendFile(filePath);
   } catch (error) {
-    console.error('[Download Submission Attachment Error]:', error.message);
+    logger.error({ err: error.message }, '[Download Submission Attachment Error]:');
     return errorResponse(res, 500, 'Failed to retrieve attachment');
   }
 };
 
 module.exports = { downloadSubmissionAttachment };
+
+

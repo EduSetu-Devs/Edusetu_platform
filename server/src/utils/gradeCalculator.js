@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Centralized Grading Scale and Percentage Utilities
  * 
  * Grading Scale:
@@ -54,3 +54,5 @@ module.exports = {
   calculatePercentage,
   calculateGrade
 };
+
+

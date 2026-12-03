@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import {
   getParentConversations,
   getParentMessageContacts,
@@ -241,115 +241,31 @@ const ParentMessages = ({ onNavigateBack }) => {
   });
 
   return (
-    <div className="max-w-6xl mx-auto my-6 px-4 space-y-6 animate-fadeIn">
+    <div className="max-w-6xl mx-auto my-6 px-4 space-y-6 ">
       {/* Back Button */}
       {onNavigateBack && (
         <div>
           <button
             onClick={onNavigateBack}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3.5 py-2 rounded-xl transition-colors shadow-xs"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-charcoal bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3.5 py-2 rounded-xl transition-colors shadow-xs"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>← Back to Parent Dashboard</span>
+            <span>â† Back to Parent Dashboard</span>
           </button>
         </div>
       )}
 
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-emerald-700 via-teal-600 to-indigo-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+      <div className="bg-coral rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-semibold text-white">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              <span>Parent ↔ Teacher Direct Messaging • Step 7A</span>
+              <Sparkles className="w-3.5 h-3.5 text-white" />
+              <span>Parent ↔ Teacher Direct Messaging</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight">Faculty Messages 💬</h1>
-            <p className="text-xs sm:text-sm text-emerald-100 max-w-xl">
-              Communicate directly with your children's teachers regarding assignments, classroom attendance, and performance queries.
-            </p>
-          </div>
-
-          <div className="flex items-center space-x-3">
-            <div className="px-4 py-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl flex items-center space-x-2">
-              <MessageSquare className="w-4 h-4 text-amber-300" />
-              <span className="text-xs font-bold">{unreadCount} Unread {unreadCount === 1 ? 'Message' : 'Messages'}</span>
-            </div>
-            <button
-              onClick={loadConversations}
-              className="p-2.5 bg-white/10 hover:bg-white/20 rounded-2xl text-white transition-colors"
-              title="Refresh conversations"
-            >
-              <RefreshCw className="w-4 h-4" />
-            </button>
-            {onNavigateBack && (
-              <button
-                onClick={onNavigateBack}
-                className="px-3.5 py-2 bg-white/15 hover:bg-white/25 rounded-2xl text-white text-xs font-bold transition-colors flex items-center space-x-1"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Dashboard</span>
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Error Alert */}
-      {errorBanner && (
-        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center justify-between animate-fadeIn">
-          <div className="flex items-center space-x-2">
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
-            <span>{errorBanner}</span>
-          </div>
-          <button onClick={() => setErrorBanner(null)} className="p-1 hover:bg-rose-100 rounded-lg">
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-      )}
-
-      {/* Chat Workspace (Split View) */}
-      <div className="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[600px] max-h-[750px]">
-        
-        {/* Left Sidebar: Conversations List (5 Cols) */}
-        <div className="md:col-span-5 lg:col-span-4 border-r border-slate-200 flex flex-col bg-slate-50/50">
-          
-          {/* Search & New Chat Bar */}
-          <div className="p-4 border-b border-slate-200 space-y-3 bg-white">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold text-slate-800">Teacher Chats ({conversations.length})</h2>
-              <button
-                onClick={handleOpenNewModal}
-                className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-xs transition-colors"
-              >
-                <PlusCircle className="w-3.5 h-3.5" />
-                <span>New Chat</span>
-              </button>
-            </div>
-
-            <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder="Search teacher or student..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              />
-            </div>
-          </div>
-
-          {/* Conversations Scrollable List */}
-          <div className="flex-1 overflow-y-auto divide-y divide-slate-100">
-            {isLoadingConvs ? (
-              <div className="p-8 text-center space-y-2">
-                <Loader2 className="w-6 h-6 text-emerald-600 animate-spin mx-auto" />
-                <p className="text-xs text-slate-400">Loading chats...</p>
-              </div>
-            ) : filteredConversations.length === 0 ? (
-              <div className="p-8 text-center space-y-2 text-slate-400">
-                <MessageSquare className="w-8 h-8 mx-auto text-slate-300" />
-                <p className="text-xs font-semibold">No conversations yet</p>
-                <p className="text-[11px]">Click "New Chat" to start messaging your child's teacher.</p>
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight">Faculty Messages</h1>
+            <p className="text-xs sm:text-sm text-slate-200 max-w-xl">
+              Communicate directly with your children'steachersregardingassignments,classroomattendance,andperformancequeries.</p></div><div className="flex items-center space-x-3"><div className="px-4 py-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl flex items-center space-x-2"><MessageSquareclassNam e="w-4h-4text-[#0F172A]"/><span className="text-xs font-bold">{unreadCount}Unread{unreadCount===1?'Message' : 'Messages'}</span></div><button onClick={loadConversations} className="p-2.5 bg-white/10 hover:bg-white/20 rounded-2xl text-white transition-colors"title="Refreshconversations"><RefreshCwclassNam e="w-4h-4"/></button>{onNavigateBack&&(<button onClick={onNavigateBack} className="px-3.5 py-2 bg-white/15 hover:bg-white/25 rounded-2xl text-white text-xs font-bold transition-colors flex items-center space-x-1"><ArrowLeftclassNam e="w-3.5h-3.5"/><span>Dashboard</span></button>)}</div></div></div>{/*ErrorAlert*/}{errorBanner&&(<div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-charcoal text-xs font-semibold flex items-center justify-between"><div className="flex items-center space-x-2"><AlertCircleclassNam e="w-4h-4text-charcoalshrink-0"/><span>{errorBanner}</span></div><button onClick={()=>setErrorBanner(null)} className="p-1 hover:bg-rose-100 rounded-lg"><XclassNam e="w-4h-4"/></button></div>)}{/*ChatWorkspace(SplitView)*/}<div className="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[600px] max-h-[750px]">{/*LeftSidebar:ConversationsList(5Cols)*/}<div className="md:col-span-5 lg:col-span-4 border-r border-slate-200 flex flex-col bg-slate-50/50">{/*Search&NewChatBar*/}<div className="p-4 border-b border-slate-200 space-y-3 bg-white"><div className="flex items-center justify-between"><h2 className="text-sm font-bold text-slate-800">TeacherChats({conversations.length})</h2><button onClick={handleOpenNewModal} className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-charcoal font-semibold text-xs transition-colors"><PlusCircleclassNam e="w-3.5h-3.5"/><span>NewChat</span></button></div><div className="relative"><SearchclassNam e="w-4h-4text-slate-400absoluteleft-3top-1/2-translate-y-1/2"/><input type="text"placeholder="Searchteacherorstudent..."value={searchQuery} onChange={(e)=>setSearchQuery(e.target.value)} className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"/></div></div>{/*ConversationsScrollableList*/}<div className="flex-1 overflow-y-auto divide-y divide-slate-100">{isLoadingConvs?(<div className="p-8 text-center space-y-2"><Loader2classNam e="w-6h-6text-charcoalmx-auto"/><p className="text-xs text-slate-400">Loading chats...</p></div>):filteredConversations.length===0?(<div className="p-8 text-center space-y-2 text-slate-400"><MessageSquareclassNam e="w-8h-8mx-autotext-slate-300"/><p className="text-xs font-semibold">Noconversationsyet</p><p className="text-[11px]">Click"NewChat"tostartmessagingyourchild's teacher.</p>
               </div>
             ) : (
               filteredConversations.map((conv) => {
@@ -364,7 +280,7 @@ const ParentMessages = ({ onNavigateBack }) => {
                         : 'hover:bg-white bg-slate-50/40'
                     }`}
                   >
-                    <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
+                    <div className="w-10 h-10 rounded-2xl bg-coral text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
                       {conv.teacher?.name?.charAt(0).toUpperCase() || 'T'}
                     </div>
 
@@ -381,7 +297,7 @@ const ParentMessages = ({ onNavigateBack }) => {
                       </div>
 
                       {/* Student Context Tag */}
-                      <p className="text-[11px] font-medium text-emerald-700 flex items-center space-x-1 mt-0.5">
+                      <p className="text-[11px] font-medium text-charcoal flex items-center space-x-1 mt-0.5">
                         <GraduationCap className="w-3 h-3 shrink-0" />
                         <span className="truncate">Regarding: {conv.student?.name} ({conv.student?.className || 'Class'})</span>
                       </p>
@@ -404,7 +320,7 @@ const ParentMessages = ({ onNavigateBack }) => {
               {/* Active Conversation Header */}
               <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/50">
                 <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-800 flex items-center justify-center font-bold text-sm border border-indigo-200">
+                  <div className="w-10 h-10 rounded-2xl bg-charcoal text-white flex items-center justify-center font-bold text-sm border border-indigo-200">
                     {activeConversation.teacher?.name?.charAt(0).toUpperCase() || 'T'}
                   </div>
                   <div>
@@ -412,14 +328,14 @@ const ParentMessages = ({ onNavigateBack }) => {
                       <h3 className="text-sm font-black text-slate-900">
                         {activeConversation.teacher?.name || 'Faculty Member'}
                       </h3>
-                      <span className="text-[10px] px-2 py-0.2 rounded-full font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                      <span className="text-[10px] px-2 py-0.2 rounded-full font-bold bg-charcoal text-white border border-indigo-200">
                         {activeConversation.teacher?.designation || 'Instructor'}
                       </span>
                     </div>
 
                     {/* Student Context Badge */}
                     <p className="text-xs text-slate-500 mt-0.5">
-                      Student: <strong className="text-emerald-700">{activeConversation.student?.name}</strong> • Roll: #{activeConversation.student?.rollNumber || '—'} • {activeConversation.student?.className} ({activeConversation.student?.section})
+                      Student: <strong className="text-charcoal">{activeConversation.student?.name}</strong> • Roll: #{activeConversation.student?.rollNumber || '—'} • {activeConversation.student?.className} ({activeConversation.student?.section})
                     </p>
                   </div>
                 </div>
@@ -433,7 +349,7 @@ const ParentMessages = ({ onNavigateBack }) => {
               <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-slate-50/20">
                 {isLoadingMessages ? (
                   <div className="py-12 text-center space-y-2">
-                    <Loader2 className="w-6 h-6 text-emerald-600 animate-spin mx-auto" />
+                    <Loader2 className="w-6 h-6 text-charcoal mx-auto" />
                     <p className="text-xs text-slate-400">Loading conversation thread...</p>
                   </div>
                 ) : messages.length === 0 ? (
@@ -467,7 +383,7 @@ const ParentMessages = ({ onNavigateBack }) => {
                       {m.isMine && (
                         <div className="flex items-center space-x-1 text-[10px] text-slate-400 mt-0.5 px-1">
                           {m.isRead ? (
-                            <span className="text-emerald-600 flex items-center space-x-0.5">
+                            <span className="text-charcoal flex items-center space-x-0.5">
                               <CheckCheck className="w-3 h-3" />
                               <span>Read</span>
                             </span>
@@ -502,7 +418,7 @@ const ParentMessages = ({ onNavigateBack }) => {
                   className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition-all flex items-center space-x-1.5 disabled:opacity-50"
                 >
                   {isSending ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <Loader2 className="w-4 h-4 " />
                   ) : (
                     <>
                       <Send className="w-3.5 h-3.5" />
@@ -527,11 +443,11 @@ const ParentMessages = ({ onNavigateBack }) => {
 
       {/* NEW CONVERSATION MODAL */}
       {showNewModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs ">
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center space-x-2">
-                <PlusCircle className="w-5 h-5 text-emerald-600" />
+                <PlusCircle className="w-5 h-5 text-charcoal" />
                 <h3 className="text-base font-black text-slate-900">Start Teacher Conversation</h3>
               </div>
               <button
@@ -548,7 +464,7 @@ const ParentMessages = ({ onNavigateBack }) => {
 
             {isModalLoading ? (
               <div className="py-8 text-center space-y-2">
-                <Loader2 className="w-6 h-6 text-emerald-600 animate-spin mx-auto" />
+                <Loader2 className="w-6 h-6 text-charcoal mx-auto" />
                 <p className="text-xs text-slate-400">Loading linked children...</p>
               </div>
             ) : messageContacts.length === 0 ? (
@@ -570,8 +486,8 @@ const ParentMessages = ({ onNavigateBack }) => {
                         For {contact.student.name} · {contact.student.className || 'Class'} {contact.student.section}
                       </p>
                     </div>
-                    <span className="px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-bold text-[10px]">
-                      {isCreatingConv ? 'Opening…' : 'Message Teacher →'}
+                    <span className="px-3 py-1 rounded-xl bg-emerald-100 text-charcoal font-bold text-[10px]">
+                      {isCreatingConv ? 'Openingâ€¦' : 'Message Teacher â†’'}
                     </span>
                   </button>
                 ))}
@@ -593,3 +509,6 @@ const ParentMessages = ({ onNavigateBack }) => {
 };
 
 export default ParentMessages;
+
+
+

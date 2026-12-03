@@ -1,4 +1,4 @@
-const path = require('path');
+﻿const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 const http = require('http');
 const {
@@ -16,7 +16,7 @@ const {
 } = require('./src/models');
 
 console.log('================================================================');
-console.log('🛡️ Running EduSetu Step 8 Admin Module Test Suite');
+console.log('ðŸ›¡ï¸ Running EduSetu Step 8 Admin Module Test Suite');
 console.log('================================================================\n');
 
 let totalTests = 0;
@@ -25,10 +25,10 @@ let passedTests = 0;
 function assert(condition, name, details = '') {
   totalTests++;
   if (condition) {
-    console.log(`✅ PASS [${totalTests}]: ${name}`);
+    console.log(`âœ… PASS [${totalTests}]: ${name}`);
     passedTests++;
   } else {
-    console.error(`❌ FAIL [${totalTests}]: ${name} ${details}`);
+    console.error(`âŒ FAIL [${totalTests}]: ${name} ${details}`);
     process.exitCode = 1;
   }
 }
@@ -410,7 +410,7 @@ async function runAdminTests() {
     assert(resUsers.data.data.users[0].password === undefined, '58. Passwords and hashes NOT exposed in users list');
 
     console.log(`\n================================================================`);
-    console.log(`🎉 Step 8 Admin Module Summary: ${passedTests}/${totalTests} Tests Passed!`);
+    console.log(`ðŸŽ‰ Step 8 Admin Module Summary: ${passedTests}/${totalTests} Tests Passed!`);
     console.log(`================================================================\n`);
 
   } catch (error) {
@@ -420,3 +420,4 @@ async function runAdminTests() {
 }
 
 runAdminTests();
+

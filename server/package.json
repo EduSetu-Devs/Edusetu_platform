@@ -7,9 +7,13 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "test": "node --test testChatMessaging.js testAIStudyAssistant.js testTutorRecommendations.js testSafetyGuardrails.js testIntegration.js",
+    "test": "node --test testChatMessaging.js testAIStudyAssistant.js testTutorRecommendations.js testRegistrationOtpService.js testRegistrationProfileService.js testServiceBoundaries.js testSafetyGuardrails.js testIntegration.js",
+    "test:integration": "node scripts/run-integration-tests.js",
+    "test:all": "npm test && npm run test:integration",
     "test:safety": "node --test testSafetyGuardrails.js",
     "check:prod": "node scripts/check-production-config.js",
+    "db:bootstrap": "node scripts/bootstrap-schema.js",
+    "migrate:status": "node scripts/run-migrations.js --status",
     "migrate": "node scripts/run-migrations.js",
     "rotate-demo-credentials": "node scripts/rotate-demo-credentials.js",
     "test:deepeval": "python evals/test_safety_deepeval.py"
@@ -30,6 +34,7 @@
   ],
   "license": "ISC",
   "dependencies": {
+    "@socket.io/redis-adapter": "^8.3.0",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
@@ -39,7 +44,6 @@
     "helmet": "^8.3.0",
     "ioredis": "^6.0.0",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^8.9.5",
     "morgan": "^1.10.0",
     "multer": "^2.3.0",
     "mysql2": "^3.24.2",
@@ -47,6 +51,7 @@
     "pino": "^10.4.0",
     "pino-http": "^11.0.0",
     "rate-limit-redis": "^6.0.2",
+    "redis": "^6.4.0",
     "sequelize": "^6.37.8",
     "socket.io": "^4.8.3",
     "socket.io-client": "^4.8.3"

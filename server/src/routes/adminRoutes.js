@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const router = express.Router();
 const authMiddleware = require('../middleware/authMiddleware');
 const { requireAdmin } = require('../middleware/roleMiddleware');
@@ -82,3 +82,4 @@ router.put('/subjects/:id', updateSubject);
 router.delete('/subjects/:id', deleteSubject);
 
 module.exports = router;
+

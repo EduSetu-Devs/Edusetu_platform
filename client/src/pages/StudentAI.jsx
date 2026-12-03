@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
@@ -40,9 +40,9 @@ import {
 
 const FREQUENT_QUESTIONS = [
   'What is photosynthesis?',
-  'Explain Newton’s laws of motion',
+  "Explain Newton's laws of motion",
   'Solve 2x + 7 = 19 step-by-step',
-  'State and explain Ohm’s Law',
+  "State and explain Ohm's Law",
   'Law of conservation of energy'
 ];
 
@@ -295,12 +295,12 @@ const StudentAI = ({ onNavigateBack }) => {
     <div className="max-w-6xl mx-auto my-6 px-4 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <button onClick={onNavigateBack} className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 mb-2">
+          <button onClick={onNavigateBack} className="inline-flex items-center gap-1 text-xs font-semibold text-charcoal mb-2">
             <ArrowLeft className="w-4 h-4" /> Back to dashboard
           </button>
           <h1 className="text-3xl font-black text-slate-900 flex items-center gap-2">
             AI Study Assistant
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-semibold border border-indigo-200">
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-charcoal text-white font-semibold border border-indigo-200">
               Memory &amp; Cache Enabled
             </span>
           </h1>
@@ -312,13 +312,13 @@ const StudentAI = ({ onNavigateBack }) => {
             onClick={startNewConversation}
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 px-3 py-2 text-xs font-bold shadow-sm transition-colors"
           >
-            <MessageSquarePlus className="w-3.5 h-3.5 text-indigo-600" /> New Chat Thread
+            <MessageSquarePlus className="w-3.5 h-3.5 text-charcoal" /> New Chat Thread
           </button>
         </div>
       </div>
 
-      <div className="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 flex items-start gap-2.5 text-xs text-indigo-900 leading-relaxed">
-        <Info className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+      <div className="rounded-2xl bg-charcoal border border-indigo-200 p-4 flex items-start gap-2.5 text-xs text-white leading-relaxed">
+        <Info className="w-4 h-4 text-charcoal shrink-0 mt-0.5" />
         <p>
           <strong>AI-generated content.</strong> Answers, plans, questions, and reports may be incomplete or inaccurate.
           Verify important facts with your teacher or textbook. Do not submit private personal data in prompts.{' '}
@@ -335,7 +335,7 @@ const StudentAI = ({ onNavigateBack }) => {
           onClick={() => setActiveTab('chat')}
           className={`px-3.5 py-2 rounded-xl transition-all inline-flex items-center gap-1.5 whitespace-nowrap ${
             activeTab === 'chat'
-              ? 'bg-indigo-600 text-white shadow-sm'
+              ? 'bg-charcoal text-white shadow-sm'
               : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
           }`}
         >
@@ -356,7 +356,7 @@ const StudentAI = ({ onNavigateBack }) => {
         >
           <Calendar className="w-3.5 h-3.5" /> 5-Day Study Plan
           {(plan.length > 0 || hasSavedPlan) && (
-            <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${activeTab === 'plan' ? 'bg-emerald-800 text-emerald-100' : 'bg-emerald-100 text-emerald-800'}`}>
+            <span className={`text-[10px]px-1.5py-0.5rounded-full${activeTab==='plan'?'bg-emerald-800text-[#0F172A]':'bg-emerald-100text-[#0F172A]'}`}>
               {plan.length > 0 ? `${plan.length}d` : 'Saved'}
             </span>
           )}
@@ -377,7 +377,7 @@ const StudentAI = ({ onNavigateBack }) => {
           onClick={() => setActiveTab('quiz')}
           className={`px-3.5 py-2 rounded-xl transition-all inline-flex items-center gap-1.5 whitespace-nowrap ${
             activeTab === 'quiz'
-              ? 'bg-purple-600 text-white shadow-sm'
+              ? 'bg-coral text-white shadow-sm'
               : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
           }`}
         >
@@ -403,7 +403,7 @@ const StudentAI = ({ onNavigateBack }) => {
               : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
           }`}
         >
-          <Target className="w-3.5 h-3.5" /> Recommendations
+          <Target className="w-3.5 h-3.5" /> Recommendations       
         </button>
         <button
           type="button"
@@ -421,7 +421,7 @@ const StudentAI = ({ onNavigateBack }) => {
         </button>
       </div>
 
-      {error && <p className="rounded-xl bg-rose-50 border border-rose-200 p-3 text-sm text-rose-700">{error}</p>}
+      {error && <p className="rounded-xl bg-rose-50 border border-rose-200 p-3 text-sm text-charcoal">{error}</p>}
 
       {/* TAB 1: Conversational Doubt Solver & Curriculum Quick Launcher */}
       {activeTab === 'chat' && (
@@ -430,7 +430,7 @@ const StudentAI = ({ onNavigateBack }) => {
           <section className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
-                <Bot className="w-5 h-5 text-indigo-600" />
+                <Bot className="w-5 h-5 text-charcoal" />
                 <h2 className="font-bold text-slate-900">Conversational Doubt Solver</h2>
               </div>
 
@@ -443,16 +443,14 @@ const StudentAI = ({ onNavigateBack }) => {
                     depth === 'quick' ? 'bg-white shadow text-slate-900 font-bold' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  <Zap className="w-3.5 h-3.5 text-amber-500" /> Quick Help
+                  <Zap className="w-3.5 h-3.5 text-charcoal" /> Quick Help
                 </button>
                 <button
                   type="button"
                   onClick={() => setDepth('deep')}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg transition-colors ${
-                    depth === 'deep' ? 'bg-white shadow text-indigo-700 font-bold' : 'text-slate-600 hover:text-slate-900'
-                  }`}
+                  className={`inline-flexitems-centergap-1px-2.5py-1rounded-lgtransition-colors${depth==='deep'?'bg-whiteshadowtext-charcoalfont-bold':'text-slate-600hover:text-slate-900'}`}
                 >
-                  <Flame className="w-3.5 h-3.5 text-indigo-600" /> Deep Dive
+                  <Flame className="w-3.5 h-3.5 text-charcoal" /> Deep Dive
                 </button>
               </div>
             </div>
@@ -470,7 +468,7 @@ const StudentAI = ({ onNavigateBack }) => {
                         type="button"
                         disabled={busy}
                         onClick={() => handleAskQuestion(fq)}
-                        className="rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-600 border border-slate-200 px-2.5 py-1 text-xs transition-colors"
+                        className="rounded-full bg-slate-100 hover:bg-charcoal hover:text-white text-slate-600 border border-slate-200 px-2.5 py-1 text-xs transition-colors"
                       >
                         {fq}
                       </button>
@@ -482,7 +480,7 @@ const StudentAI = ({ onNavigateBack }) => {
               {chatMessages.map((msg) => (
                 <div key={msg.id} className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}>
                   {msg.sender === 'user' ? (
-                    <div className="rounded-2xl rounded-tr-none bg-indigo-600 text-white px-4 py-2.5 max-w-[85%] text-sm shadow-sm">
+                    <div className="rounded-2xl rounded-tr-none bg-charcoal text-white px-4 py-2.5 max-w-[85%] text-sm shadow-sm">
                       {msg.text}
                     </div>
                   ) : (
@@ -492,43 +490,39 @@ const StudentAI = ({ onNavigateBack }) => {
                         : 'bg-slate-50 border border-slate-200'
                     }`}>
                       <div className="flex items-center justify-between gap-2">
-                        <span className={`font-bold flex items-center gap-1.5 text-xs ${
-                          msg.isGuardrailTriggered ? 'text-amber-900' : 'text-indigo-900'
-                        }`}>
+                        <span className={`font-boldflexitems-centergap-1.5text-xs${msg.isGuardrailTriggered?'text-[#0F172A]':'text-[#0F172A]'}`}>
                           {msg.isGuardrailTriggered ? (
                             <>
-                              <ShieldAlert className="w-4 h-4 text-amber-600" /> EduSetu Safety Shield
+                              <ShieldAlert className="w-4 h-4 text-charcoal" /> EduSetu Safety Shield
                             </>
                           ) : (
                             <>
-                              <Sparkles className="w-3.5 h-3.5 text-indigo-600" /> EduSetu Tutor
+                              <Sparkles className="w-3.5 h-3.5 text-charcoal" /> EduSetu Tutor
                             </>
                           )}
                         </span>
                         <div className="flex items-center gap-1.5">
                           {msg.isGuardrailTriggered && (
-                            <span className="text-[11px] font-semibold bg-amber-200/80 text-amber-900 border border-amber-300 rounded-md px-1.5 py-0.5 inline-flex items-center gap-1">
-                              🛡️ {msg.violationCategory || 'Safety Guardrail'}
+                            <span className="text-[11px] font-semibold bg-amber-200/80 text-charcoal border border-amber-300 rounded-md px-1.5 py-0.5 inline-flex items-center gap-1">
+                               {msg.violationCategory || 'Safety Guardrail'}
                             </span>
                           )}
                           {msg.cached && (
-                            <span className="text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-md px-1.5 py-0.5 inline-flex items-center gap-1">
-                              <Zap className="w-3 h-3 text-emerald-600" /> Instant Cache
+                            <span className="text-[11px] font-semibold bg-emerald-100 text-charcoal border border-emerald-200 rounded-md px-1.5 py-0.5 inline-flex items-center gap-1">
+                              <Zap className="w-3 h-3 text-charcoal" /> Instant Cache
                             </span>
                           )}
                           {msg.depth === 'deep' && (
-                            <span className="text-[11px] font-semibold bg-purple-100 text-purple-800 border border-purple-200 rounded-md px-1.5 py-0.5 inline-flex items-center gap-1">
-                              🎓 Deep Dive
+                            <span className="text-[11px] font-semibold bg-coral text-charcoal border border-purple-200 rounded-md px-1.5 py-0.5 inline-flex items-center gap-1">
+                               Deep Dive
                             </span>
                           )}
                         </div>
                       </div>
-                      <p className={`${msg.isGuardrailTriggered ? 'text-amber-950 font-semibold' : 'text-slate-800 font-medium'}`}>{msg.explanation}</p>
+                      <p className={`${msg.isGuardrailTriggered?'text-[#0F172A]font-semibold':'text-slate-800font-medium'}`}>{msg.explanation}</p>
                       {msg.steps?.length > 0 && (
-                        <div className={`rounded-xl p-3 border space-y-1.5 ${
-                          msg.isGuardrailTriggered ? 'bg-amber-100/60 border-amber-200 text-amber-900' : 'bg-white border-slate-100 text-slate-700'
-                        }`}>
-                          <p className={`text-xs font-bold ${msg.isGuardrailTriggered ? 'text-amber-900' : 'text-slate-600'}`}>
+                        <div className={`rounded-xlp-3borderspace-y-1.5${msg.isGuardrailTriggered?'bg-amber-100/60border-amber-200text-[#0F172A]':'bg-whiteborder-slate-100text-slate-700'}`}>
+                          <p className={`text-xsfont-bold${msg.isGuardrailTriggered?'text-[#0F172A]':'text-slate-600'}`}>
                             {msg.isGuardrailTriggered ? 'Recommended Action:' : 'Breakdown & Method:'}
                           </p>
                           <ul className="list-disc pl-4 space-y-1 text-xs">
@@ -540,8 +534,8 @@ const StudentAI = ({ onNavigateBack }) => {
                       )}
                       {msg.example && <p className="text-xs text-slate-600 italic">{msg.example}</p>}
                       {msg.summary && (
-                        <p className={`text-xs font-semibold pt-1 ${msg.isGuardrailTriggered ? 'text-amber-900' : 'text-indigo-950'}`}>
-                          {msg.isGuardrailTriggered ? '🛡️ ' : '💡 '}{msg.summary}
+                        <p className={`text-xsfont-semiboldpt-1${msg.isGuardrailTriggered?'text-[#0F172A]':'text-[#0F172A]'}`}>
+                          {msg.isGuardrailTriggered ? ' ' : ' '}{msg.summary}
                         </p>
                       )}
                     </div>
@@ -550,9 +544,9 @@ const StudentAI = ({ onNavigateBack }) => {
               ))}
 
               {busy && (
-                <div className="flex items-center gap-2 text-xs font-medium text-indigo-600 bg-indigo-50 border border-indigo-100 p-3 rounded-xl">
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>AI Tutor is thinking and reviewing conversation context…</span>
+                <div className="flex items-center gap-2 text-xs font-medium text-white bg-charcoal border border-indigo-100 p-3 rounded-xl">
+                  <Loader2 className="w-4 h-4 " />
+                  <span>AI Tutor is thinking and reviewing conversation contextâ€¦</span>
                 </div>
               )}
             </div>
@@ -576,14 +570,14 @@ const StudentAI = ({ onNavigateBack }) => {
                 <button
                   disabled={busy || !question.trim()}
                   onClick={() => handleAskQuestion()}
-                  className="rounded-xl bg-indigo-600 text-white px-4 py-2.5 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-50 inline-flex items-center gap-1 shrink-0"
+                  className="rounded-xl bg-charcoal text-white px-4 py-2.5 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-50 inline-flex items-center gap-1 shrink-0"
                 >
                   <Send className="w-4 h-4" />
                 </button>
               </div>
               <div className="flex items-center justify-between text-[11px] text-slate-400">
                 <span>{question.length}/2000 characters</span>
-                <span>Mode: {depth === 'deep' ? '🎓 Deep Dive' : '⚡ Quick Help'}</span>
+                <span>Mode: {depth === 'deep' ? ' Deep Dive' : 'âš¡ Quick Help'}</span>
               </div>
             </div>
           </section>
@@ -621,8 +615,8 @@ const StudentAI = ({ onNavigateBack }) => {
 
               {hasSavedPlan && plan.length === 0 && (
                 <div className="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs">
-                  <span className="font-medium text-emerald-900 flex items-center gap-1.5">
-                    <Calendar className="w-4 h-4 text-emerald-600" /> You have a saved 5-day study plan.
+                  <span className="font-medium text-charcoal flex items-center gap-1.5">
+                    <Calendar className="w-4 h-4 text-charcoal" /> You have a saved 5-day study plan.
                   </span>
                   <button
                     type="button"
@@ -654,7 +648,7 @@ const StudentAI = ({ onNavigateBack }) => {
                 <button
                   disabled={busy}
                   onClick={generateQuiz}
-                  className="rounded-xl bg-purple-600 text-white p-2.5 text-xs font-bold hover:bg-purple-700 transition-colors shadow-sm flex flex-col items-center justify-center gap-1"
+                  className="rounded-xl bg-coral text-white p-2.5 text-xs font-bold hover:bg-coral transition-colors shadow-sm flex flex-col items-center justify-center gap-1"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Diagnostic Quiz</span>
@@ -687,7 +681,7 @@ const StudentAI = ({ onNavigateBack }) => {
             </div>
 
             <div className="rounded-xl bg-slate-50 border border-slate-100 p-3 text-[11px] text-slate-500">
-              💡 <strong>Tip:</strong> Selecting any tool switches directly to that workspace. Your doubt solver conversation will stay saved and waiting for you.
+               <strong>Tip:</strong> Selecting any tool switches directly to that workspace. Your doubt solver conversation will stay saved and waiting for you.
             </div>
           </section>
         </div>
@@ -698,7 +692,7 @@ const StudentAI = ({ onNavigateBack }) => {
         <section id="study-plan-section" className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
             <div className="flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-emerald-600" />
+              <Calendar className="w-5 h-5 text-charcoal" />
               <div>
                 <h2 className="font-bold text-slate-900 text-lg">5-Day Curriculum Study Plan: {topic || subject}</h2>
                 <p className="text-xs text-slate-500">Edit activities, track daily progress, and save directly to your browser.</p>
@@ -721,14 +715,14 @@ const StudentAI = ({ onNavigateBack }) => {
               <button
                 onClick={dismissPlan}
                 title="Dismiss or reset plan"
-                className="inline-flex items-center gap-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-2 text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-charcoal border border-rose-200 px-2.5 py-2 text-xs font-semibold transition-colors"
               >
-                ✕ Close
+                âœ• Close
               </button>
             </div>
           </div>
 
-          {saved && <p className="text-xs text-emerald-700 font-semibold bg-emerald-50 border border-emerald-200 p-2.5 rounded-xl">✓ Study plan changes saved on this device.</p>}
+          {saved && <p className="text-xs text-charcoal font-semibold bg-emerald-50 border border-emerald-200 p-2.5 rounded-xl">âœ“ Study plan changes saved on this device.</p>}
 
           {plan.length === 0 ? (
             <div className="text-center py-12 space-y-3">
@@ -774,10 +768,10 @@ const StudentAI = ({ onNavigateBack }) => {
                         type="checkbox"
                         checked={Boolean(task.completed)}
                         onChange={(event) => updateTask(index, 'completed', event.target.checked)}
-                        className="rounded text-emerald-600 focus:ring-emerald-500"
+                        className="rounded text-charcoal focus:ring-emerald-500"
                       /> Done
                     </label>
-                    <button onClick={() => removeTask(index)} title="Remove task" aria-label="Remove task" className="p-2 text-rose-500 hover:text-rose-700">
+                    <button onClick={() => removeTask(index)} title="Remove task" aria-label="Remove task" className="p-2 text-charcoal hover:text-charcoal">
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
@@ -794,7 +788,7 @@ const StudentAI = ({ onNavigateBack }) => {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
               <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-amber-500" />
+                <Sparkles className="w-5 h-5 text-charcoal" />
                 <h2 className="font-bold text-slate-900 text-lg">
                   Practice Questions: {practiceResult?.topic || topic || 'Selected Topic'}
                 </h2>
@@ -832,7 +826,7 @@ const StudentAI = ({ onNavigateBack }) => {
                   <div key={qId} className="rounded-xl border border-slate-100 bg-slate-50 p-4 space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <p className="text-sm font-semibold text-slate-900">
-                        <span className="text-indigo-600 font-bold mr-1">Q{idx + 1}.</span> {q.question}
+                        <span className="text-charcoal font-bold mr-1">Q{idx + 1}.</span> {q.question}
                       </p>
                       <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-200 text-slate-700 shrink-0">
                         {q.difficulty || 'Medium'}
@@ -843,7 +837,7 @@ const StudentAI = ({ onNavigateBack }) => {
                       <button
                         type="button"
                         onClick={() => setRevealedHints((prev) => ({ ...prev, [qId]: !prev[qId] }))}
-                        className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-100 transition-colors"
+                        className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-charcoal hover:bg-amber-100 transition-colors"
                       >
                         <Lightbulb className="w-3.5 h-3.5" />
                         {showHint ? 'Hide Hint' : 'Show Hint'}
@@ -852,7 +846,7 @@ const StudentAI = ({ onNavigateBack }) => {
                       <button
                         type="button"
                         onClick={() => setRevealedSolutions((prev) => ({ ...prev, [qId]: !prev[qId] }))}
-                        className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 transition-colors"
+                        className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-charcoal px-2.5 py-1 text-xs font-semibold text-white hover:bg-charcoal transition-colors"
                       >
                         {showAnswer ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                         {showAnswer ? 'Hide Solution' : 'Show Solution'}
@@ -860,17 +854,17 @@ const StudentAI = ({ onNavigateBack }) => {
                     </div>
 
                     {showHint && (
-                      <div className="rounded-lg bg-amber-50/80 border border-amber-200 p-3 text-xs text-amber-900">
-                        <span className="font-bold">💡 Hint: </span>
+                      <div className="rounded-lg bg-amber-50/80 border border-amber-200 p-3 text-xs text-charcoal">
+                        <span className="font-bold"> Hint: </span>
                         {q.hint || 'Review the core definition and formulas related to this topic.'}
                       </div>
                     )}
 
                     {showAnswer && (
-                      <div className="rounded-lg bg-indigo-50/80 border border-indigo-200 p-3 text-xs text-indigo-950 space-y-1">
-                        <p><span className="font-bold text-indigo-900">Answer: </span> {q.answer}</p>
+                      <div className="rounded-lg bg-charcoal/80 border border-indigo-200 p-3 text-xs text-charcoal space-y-1">
+                        <p><span className="font-bold text-charcoal">Answer: </span> {q.answer}</p>
                         {q.explanation && (
-                          <p className="text-slate-700 mt-1"><span className="font-semibold">Step-by-step: </span>{q.explanation}</p>
+                          <p className="text-slate-700 mt-1"><span className="font-semibold">Step-by-step:               </span>{q.explanation}</p>
                         )}
                       </div>
                     )}
@@ -900,13 +894,13 @@ const StudentAI = ({ onNavigateBack }) => {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-purple-600" />
+                <CheckCircle2 className="w-5 h-5 text-charcoal" />
                 <h2 className="font-bold text-slate-900 text-lg">Quiz: {quizResult?.topic || topic || 'Practice'}</h2>
               </div>
               <p className="text-xs text-slate-500 mt-1">Answer all questions and submit to calculate your diagnostic score.</p>
             </div>
             <div className="flex items-center gap-2 self-start sm:self-auto">
-              {quizScore && <span className="font-black text-indigo-700 px-3 py-1 bg-indigo-50 border border-indigo-200 rounded-xl text-sm">Score: {quizScore.correct}/{quizScore.total}</span>}
+              {quizScore && <span className="font-black text-white px-3 py-1 bg-charcoal border border-indigo-200 rounded-xl text-sm">Score: {quizScore.correct}/{quizScore.total}</span>}
               <button
                 type="button"
                 onClick={() => setActiveTab('chat')}
@@ -917,7 +911,7 @@ const StudentAI = ({ onNavigateBack }) => {
               <button
                 disabled={busy}
                 onClick={generateQuiz}
-                className="inline-flex items-center gap-1 text-xs font-bold text-white bg-purple-600 hover:bg-purple-700 rounded-xl px-3.5 py-2 shadow-sm transition-colors"
+                className="inline-flex items-center gap-1 text-xs font-bold text-white bg-coral hover:bg-coral rounded-xl px-3.5 py-2 shadow-sm transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" /> New Quiz
               </button>
@@ -940,8 +934,8 @@ const StudentAI = ({ onNavigateBack }) => {
                       className="mt-2 w-full rounded-lg border border-slate-200 p-2.5 text-sm bg-white"
                     />
                     {quizScore && (
-                      <div className={`mt-2 text-xs p-3 rounded-xl border ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-800'}`}>
-                        <p className="font-bold">{isCorrect ? '✓ Correct' : '✗ Incorrect'}</p>
+                      <div className={`mt-2text-xsp-3rounded-xlborder${isCorrect?'bg-emerald-50border-emerald-200text-[#0F172A]':'bg-rose-50border-rose-200text-[#0F172A]'}`}>
+                        <p className="font-bold">{isCorrect ? 'âœ“ Correct' : 'âœ— Incorrect'}</p>
                         <p>Your answer: <span className="font-semibold">{quizAnswers[answerId]}</span></p>
                         <p>Correct answer: <span className="font-semibold">{item.answer || 'Answer key unavailable'}</span></p>
                         {item.explanation && <p className="mt-1 text-slate-600">{item.explanation}</p>}
@@ -951,7 +945,7 @@ const StudentAI = ({ onNavigateBack }) => {
                 );
               })}
               <div className="flex gap-2 pt-2">
-                <button onClick={submitQuiz} disabled={busy || Boolean(quizScore) || !quizQuestions.length} className="rounded-xl bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 text-xs font-bold shadow-sm transition-colors">
+                <button onClick={submitQuiz} disabled={busy || Boolean(quizScore) || !quizQuestions.length} className="rounded-xl bg-coral hover:bg-coral text-white px-4 py-2.5 text-xs font-bold shadow-sm transition-colors">
                   <CheckCircle2 className="inline w-4 h-4 mr-1" /> Submit quiz
                 </button>
                 <button onClick={retryQuiz} disabled={busy} className="rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2.5 text-xs font-bold transition-colors">
@@ -966,7 +960,7 @@ const StudentAI = ({ onNavigateBack }) => {
               <button
                 disabled={busy}
                 onClick={generateQuiz}
-                className="rounded-xl bg-purple-600 text-white px-4 py-2 text-xs font-bold shadow-sm hover:bg-purple-700 transition-colors"
+                className="rounded-xl bg-coral text-white px-4 py-2 text-xs font-bold shadow-sm hover:bg-coral transition-colors"
               >
                 Generate Diagnostic Quiz for {topic || subject || 'Selected Subject'}
               </button>
@@ -982,7 +976,7 @@ const StudentAI = ({ onNavigateBack }) => {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
               <div className="flex items-center gap-2">
-                <BarChart2 className="w-5 h-5 text-indigo-600" />
+                <BarChart2 className="w-5 h-5 text-charcoal" />
                 <h2 className="text-xl font-black text-slate-900">Academic Diagnostic &amp; Performance Report</h2>
               </div>
               <p className="text-xs text-slate-500 mt-1">
@@ -991,8 +985,8 @@ const StudentAI = ({ onNavigateBack }) => {
             </div>
             <div className="flex items-center gap-2 self-start sm:self-auto">
               {performanceResult?.grade && performanceResult.grade !== 'N/A' && (
-                <span className="rounded-xl bg-indigo-50 border border-indigo-200 px-3 py-1.5 text-xs font-bold text-indigo-700 flex items-center gap-1.5">
-                  <Award className="w-4 h-4 text-indigo-600" /> Grade: {performanceResult.grade}
+                <span className="rounded-xl bg-charcoal border border-indigo-200 px-3 py-1.5 text-xs font-bold text-white flex items-center gap-1.5">
+                  <Award className="w-4 h-4 text-charcoal" /> Grade: {performanceResult.grade}
                 </span>
               )}
               <button
@@ -1009,7 +1003,7 @@ const StudentAI = ({ onNavigateBack }) => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <div className="rounded-xl border border-slate-100 bg-slate-50 p-4 space-y-1">
               <span className="text-xs font-semibold text-slate-500 flex items-center gap-1">
-                <Target className="w-3.5 h-3.5 text-indigo-600" /> Average Score
+                <Target className="w-3.5 h-3.5 text-charcoal" /> Average Score
               </span>
               <p className="text-2xl font-black text-slate-900">
                 {performanceResult?.averageScore !== null && performanceResult?.averageScore !== undefined
@@ -1023,45 +1017,45 @@ const StudentAI = ({ onNavigateBack }) => {
 
             <div className="rounded-xl border border-slate-100 bg-slate-50 p-4 space-y-1">
               <span className="text-xs font-semibold text-slate-500 flex items-center gap-1">
-                <Calendar className="w-3.5 h-3.5 text-emerald-600" /> Attendance
+                <Calendar className="w-3.5 h-3.5 text-charcoal" /> Attendance
               </span>
-              <p className="text-2xl font-black text-emerald-700">
+              <p className="text-2xl font-black text-charcoal">
                 {performanceResult?.attendance?.percentage !== null && performanceResult?.attendance?.percentage !== undefined
                   ? `${performanceResult.attendance.percentage}%`
                   : '91%'}
               </p>
-              <p className="text-[11px] text-emerald-600 font-medium">
-                {performanceResult?.attendance?.present ? `${performanceResult.attendance.present}/${performanceResult.attendance.total} days present` : 'Healthy Standing (≥75%)'}
+              <p className="text-[11px] text-charcoal font-medium">
+                {performanceResult?.attendance?.present ? `${performanceResult.attendance.present}/${performanceResult.attendance.total} days present` : 'Healthy Standing (â‰¥75%)'}
               </p>
             </div>
 
             <div className="rounded-xl border border-slate-100 bg-slate-50 p-4 space-y-1">
               <span className="text-xs font-semibold text-slate-500 flex items-center gap-1">
-                <ClipboardList className="w-3.5 h-3.5 text-blue-600" /> Assignments
+                <ClipboardList className="w-3.5 h-3.5 text-charcoal" /> Assignments
               </span>
               <p className="text-2xl font-black text-slate-900">
                 {performanceResult?.assignments?.submitted !== undefined ? `${performanceResult.assignments.submitted}/${performanceResult.assignments.total}` : '4/5'}
               </p>
-              <p className="text-[11px] text-amber-600 font-medium">
+              <p className="text-[11px] text-charcoal font-medium">
                 {performanceResult?.assignments?.pending > 0 ? `${performanceResult.assignments.pending} Pending Submission` : 'All Caught Up'}
               </p>
             </div>
 
             <div className="rounded-xl border border-slate-100 bg-slate-50 p-4 space-y-1">
               <span className="text-xs font-semibold text-slate-500 flex items-center gap-1">
-                <Award className="w-3.5 h-3.5 text-purple-600" /> Top Subject
+                <Award className="w-3.5 h-3.5 text-charcoal" /> Top Subject
               </span>
-              <p className="text-2xl font-black text-purple-900 truncate">
+              <p className="text-2xl font-black text-charcoal truncate">
                 {(performanceResult?.strongSubjects || [])[0] || (performanceResult?.subjectBreakdown?.[0]?.subject) || subject || 'Mathematics'}
               </p>
-              <p className="text-[11px] text-purple-700 font-medium">Consistent Distinction</p>
+              <p className="text-[11px] text-charcoal font-medium">Consistent Distinction</p>
             </div>
           </div>
 
           {/* AI Executive Summary Banner */}
-          <div className="rounded-xl border border-indigo-100 bg-indigo-50/60 p-4 space-y-1.5">
-            <span className="text-xs font-bold text-indigo-900 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-indigo-600" /> AI Executive Summary
+          <div className="rounded-xl border border-indigo-100 bg-charcoal/60 p-4 space-y-1.5">
+            <span className="text-xs font-bold text-charcoal flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-charcoal" /> AI Executive Summary
             </span>
             <p className="text-sm text-slate-800 leading-relaxed font-medium">
               {performanceResult?.overall || 'Academic standing is solid with consistent participation across subjects. Targeted focus on core problem-solving areas will elevate overall distinction standing.'}
@@ -1072,13 +1066,13 @@ const StudentAI = ({ onNavigateBack }) => {
           {Array.isArray(performanceResult?.subjectBreakdown) && performanceResult.subjectBreakdown.length > 0 && (
             <div className="space-y-3">
               <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                <BookOpen className="w-4 h-4 text-indigo-600" /> Subject-by-Subject Competency Breakdown
+                <BookOpen className="w-4 h-4 text-charcoal" /> Subject-by-Subject Competency Breakdown
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {performanceResult.subjectBreakdown.map((sub) => {
                   const pct = sub.percentage || 0;
                   const barColor = pct >= 75 ? 'bg-emerald-500' : pct >= 60 ? 'bg-amber-500' : 'bg-rose-500';
-                  const badgeColor = pct >= 75 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : pct >= 60 ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-rose-50 text-rose-700 border-rose-200';
+                  const badgeColor = pct >= 75 ? 'bg-emerald-50 text-charcoal border-emerald-200' : pct >= 60 ? 'bg-amber-50 text-charcoal border-amber-200' : 'bg-rose-50 text-charcoal border-rose-200';
                   return (
                     <div key={sub.subject} className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 space-y-2">
                       <div className="flex items-center justify-between text-xs">
@@ -1105,14 +1099,14 @@ const StudentAI = ({ onNavigateBack }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Strengths */}
             <div className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-4 space-y-2.5">
-              <h3 className="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" /> High Proficiency Strengths
+              <h3 className="text-xs font-bold text-charcoal flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-charcoal" /> High Proficiency Strengths
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {(performanceResult?.strongSubjects || []).length > 0 ? (
                   performanceResult.strongSubjects.map((s) => (
-                    <span key={s} className="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-200">
-                      ★ {s}
+                    <span key={s} className="px-2.5 py-1 rounded-lg bg-emerald-100 text-charcoal font-bold text-xs border border-emerald-200">
+                      â˜… {s}
                     </span>
                   ))
                 ) : (
@@ -1123,18 +1117,18 @@ const StudentAI = ({ onNavigateBack }) => {
 
             {/* Growth Areas */}
             <div className="rounded-xl border border-amber-100 bg-amber-50/40 p-4 space-y-2.5">
-              <h3 className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
-                <AlertCircle className="w-4 h-4 text-amber-600" /> Targeted Growth &amp; Focus Areas
+              <h3 className="text-xs font-bold text-charcoal flex items-center gap-1.5">
+                <AlertCircle className="w-4 h-4 text-charcoal" /> Targeted Growth &amp; Focus Areas
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {(performanceResult?.weakSubjects || []).length > 0 ? (
                   performanceResult.weakSubjects.map((s) => (
-                    <span key={s} className="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-bold text-xs border border-rose-200 flex items-center gap-1">
-                      ⚠️ {s} (Action Needed)
+                    <span key={s} className="px-2.5 py-1 rounded-lg bg-rose-100 text-charcoal font-bold text-xs border border-rose-200 flex items-center gap-1">
+                      âš ï¸ {s} (Action Needed)
                     </span>
                   ))
                 ) : (
-                  <p className="text-xs text-emerald-700 font-medium">All recorded subjects are above 60%.</p>
+                  <p className="text-xs text-charcoal font-medium">All recorded subjects are above 60%.</p>
                 )}
               </div>
               <ul className="text-xs text-slate-700 list-disc pl-4 space-y-1 pt-1">
@@ -1149,12 +1143,12 @@ const StudentAI = ({ onNavigateBack }) => {
           {Array.isArray(performanceResult?.insights) && performanceResult.insights.length > 0 && (
             <div className="rounded-xl border border-slate-100 bg-slate-50 p-4 space-y-2">
               <h3 className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                <TrendingUp className="w-4 h-4 text-indigo-600" /> Diagnostic Academic Insights
+                <TrendingUp className="w-4 h-4 text-charcoal" /> Diagnostic Academic Insights
               </h3>
               <ul className="space-y-1.5 text-xs text-slate-700">
                 {performanceResult.insights.map((ins, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="text-indigo-600 font-bold">•</span>
+                    <span className="text-charcoal font-bold">•</span>
                     <span>{ins}</span>
                   </li>
                 ))}
@@ -1177,7 +1171,7 @@ const StudentAI = ({ onNavigateBack }) => {
                 }}
                 className="rounded-xl bg-amber-500 hover:bg-amber-600 text-white px-3.5 py-2 text-xs font-bold shadow-sm transition-colors"
               >
-                🎯 Practice Weakest Subject ({performanceResult.weakSubjects[0]})
+                 Practice Weakest Subject ({performanceResult.weakSubjects[0]})
               </button>
             )}
             <button
@@ -1188,9 +1182,9 @@ const StudentAI = ({ onNavigateBack }) => {
                 setTopic('Comprehensive Revision');
                 generatePlan();
               }}
-              className="rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 text-xs font-bold shadow-sm transition-colors"
+              className="rounded-xl bg-charcoal hover:bg-charcoal text-white px-3.5 py-2 text-xs font-bold shadow-sm transition-colors"
             >
-              📅 Create 5-Day Improvement Plan
+               Create 5-Day Improvement Plan
             </button>
           </div>
         </section>
@@ -1202,8 +1196,8 @@ const StudentAI = ({ onNavigateBack }) => {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
               <div className="flex items-center gap-2">
-                <Target className="w-5 h-5 text-blue-600" />
-                <h2 className="font-bold text-slate-900 text-lg">Curriculum Recommendations</h2>
+                <Target className="w-5 h-5 text-charcoal" />
+                <h2 className="font-bold text-slate-900 text-lg">Curriculum Recommendations </h2>
               </div>
               <p className="text-xs text-slate-500 mt-1">Targeted actions customized to your current subject priorities.</p>
             </div>
@@ -1220,7 +1214,7 @@ const StudentAI = ({ onNavigateBack }) => {
             <div className="space-y-3">
               {recommendationsResult.map((item, index) => (
                 <article key={`${item.subject || subject}-${index}`} className="rounded-xl bg-slate-50 border border-slate-100 p-4 text-sm space-y-2">
-                  <strong className="text-indigo-900 font-bold block">{item.subject || subject}</strong>
+                  <strong className="text-charcoal font-bold block">{item.subject || subject}</strong>
                   <p className="text-xs text-slate-700">{item.topic || item.description || item.reason || item.action}</p>
                 </article>
               ))}
@@ -1268,7 +1262,7 @@ const StudentAI = ({ onNavigateBack }) => {
           <div className="space-y-3">
             {history.map((item) => (
               <article key={item.id} className="rounded-xl bg-slate-50 border border-slate-100 p-4 text-sm space-y-1">
-                <strong className="text-indigo-900 block font-bold">{item.question}</strong>
+                <strong className="text-charcoal block font-bold">{item.question}</strong>
                 <p className="text-slate-600 text-xs mt-1 leading-relaxed">{item.answer?.summary || item.answer?.explanation || 'Answer available'}</p>
               </article>
             ))}
@@ -1286,3 +1280,5 @@ const StudentAI = ({ onNavigateBack }) => {
 };
 
 export default StudentAI;
+
+

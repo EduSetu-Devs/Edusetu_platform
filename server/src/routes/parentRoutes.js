@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const router = express.Router();
 const authMiddleware = require('../middleware/authMiddleware');
 const { authorizeRoles } = require('../middleware/roleMiddleware');
@@ -28,10 +28,10 @@ const {
   getUnreadCount
 } = require('../controllers/parentMessageController');
 const { getParentSessions } = require('../controllers/teachingLearningController');
-const rateLimit = require('express-rate-limit');
+const { createAiLimiter } = require('../middleware/rateLimiters');
 const { parentInsights } = require('../controllers/aiController');
 const aiQuota = require('../middleware/aiQuota');
-const aiLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 30, standardHeaders: true, legacyHeaders: false, message: { success: false, message: 'AI service is temporarily busy. Please try again.' } });
+const aiLimiter = createAiLimiter(30);
 
 // All parent routes require valid JWT authentication and 'parent' role
 router.use(authMiddleware);
@@ -57,7 +57,7 @@ router.get('/children/:studentId/result', getResult);
 router.get('/children/:studentId/sessions', getParentSessions);
 router.get('/children/:studentId/ai-insights', aiLimiter, aiQuota, parentInsights);
 
-// Teacher ↔ Parent Messaging Endpoints (Step 7A)
+// Teacher â†” Parent Messaging Endpoints (Step 7A)
 router.get('/conversations', getConversations);
 router.get('/message-contacts', getMessageContacts);
 router.post('/conversations', createConversation);
@@ -67,3 +67,4 @@ router.patch('/messages/:messageId/read', markMessageRead);
 router.get('/messages/unread-count', getUnreadCount);
 
 module.exports = router;
+

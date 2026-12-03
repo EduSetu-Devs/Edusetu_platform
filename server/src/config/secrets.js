@@ -1,4 +1,5 @@
-const fs = require('fs');
+const logger = require('../utils/logger');
+﻿const fs = require('fs');
 
 const SECRET_KEYS = [
   'JWT_SECRET',
@@ -21,9 +22,10 @@ const loadSecretsFromFiles = () => {
       if (value) process.env[key] = value;
     } catch (err) {
       // eslint-disable-next-line no-console
-      console.warn(`[Secrets] Could not read ${key}_FILE (${filePath}): ${err.message}`);
+      logger.warn(`[Secrets] Could not read ${key}_FILE (${filePath}): ${err.message}`);
     }
   }
 };
 
 module.exports = { loadSecretsFromFiles, SECRET_KEYS };
+

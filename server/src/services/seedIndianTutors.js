@@ -1,6 +1,7 @@
-const { User, TutorProfile, TutorSubject, TutorAvailability, TutorReview } = require('../models');
+﻿const { User, TutorProfile, TutorSubject, TutorAvailability, TutorReview } = require('../models');
 const { INDIAN_TUTORS_DATA } = require('./indianTutorsData');
 const crypto = require('crypto');
+const logger = require('../utils/logger');
 
 /**
  * Idempotently seeds comprehensive Indian tutor profiles into TiDB / MySQL.
@@ -9,7 +10,7 @@ const crypto = require('crypto');
 const seedIndianTutorsIfNeeded = async (force = false) => {
   try {
     if (process.env.NODE_ENV === 'production' && process.env.SEED_INDIAN_TUTORS !== 'true') {
-      console.log('[Tutor Seeder] Demo tutor seeding is disabled in production. Set SEED_INDIAN_TUTORS=true only for an intentional sandbox dataset.');
+      logger.info('[Tutor Seeder] Demo tutor seeding is disabled in production. Set SEED_INDIAN_TUTORS=true only for an intentional sandbox dataset.');
       return { seeded: false, skipped: true };
     }
 
@@ -22,11 +23,11 @@ const seedIndianTutorsIfNeeded = async (force = false) => {
 
     // If we already have 35+ tutors and force is not set, no need to re-seed
     if (existingCount >= 35 && !force) {
-      console.log(`[Tutor Seeder] Database already populated with ${existingCount} active tutors. Skipping.`);
+      logger.info(`[Tutor Seeder] Database already populated with ${existingCount} active tutors. Skipping.`);
       return { seeded: false, count: existingCount };
     }
 
-    console.log(`[Tutor Seeder] Seeding rich Indian tutor profiles (current count: ${existingCount})...`);
+    logger.info(`[Tutor Seeder] Seeding rich Indian tutor profiles (current count: ${existingCount})...`);
 
     // Ensure we have a default demo reviewer student and parent for reviews if needed
     let demoStudent = await User.findOne({ where: { email: 'student.demo@edusetu.in' } });
@@ -181,12 +182,14 @@ const seedIndianTutorsIfNeeded = async (force = false) => {
     }
 
     const totalNow = await TutorProfile.count({ where: { isProfileActive: true } });
-    console.log(`[Tutor Seeder] Successfully seeded ${addedCount} new tutors. Total active tutors: ${totalNow}`);
+    logger.info(`[Tutor Seeder] Successfully seeded ${addedCount} new tutors. Total active tutors: ${totalNow}`);
     return { seeded: true, total: totalNow, added: addedCount };
   } catch (err) {
-    console.warn('[Tutor Seeder] Notice while seeding tutors:', err.message);
+    logger.warn({ err: err.message }, '[Tutor Seeder] Notice while seeding tutors:');
     return { seeded: false, error: err.message };
   }
 };
 
 module.exports = { seedIndianTutorsIfNeeded };
+
+

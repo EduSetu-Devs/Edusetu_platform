@@ -1,4 +1,4 @@
-const { DataTypes } = require('sequelize');
+﻿const { DataTypes } = require('sequelize');
 const { sequelize } = require('../config/db');
 
 const EmailVerificationOTP = sequelize.define('EmailVerificationOTP', {
@@ -49,3 +49,5 @@ const EmailVerificationOTP = sequelize.define('EmailVerificationOTP', {
 });
 
 module.exports = EmailVerificationOTP;
+
+

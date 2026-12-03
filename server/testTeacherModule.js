@@ -1,10 +1,10 @@
-const path = require('path');
+﻿const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 const http = require('http');
 const { User, TeacherProfile, sequelize } = require('./src/models');
 
 console.log('====================================================');
-console.log('👩‍🏫 Running EduSetu Step 5A Teacher Module Test Suite');
+console.log('ðŸ‘©â€ðŸ« Running EduSetu Step 5A Teacher Module Test Suite');
 console.log('====================================================\n');
 
 let totalTests = 0;
@@ -13,10 +13,10 @@ let passedTests = 0;
 function assert(condition, name, details = '') {
   totalTests++;
   if (condition) {
-    console.log(`✅ PASS [${totalTests}]: ${name}`);
+    console.log(`âœ… PASS [${totalTests}]: ${name}`);
     passedTests++;
   } else {
-    console.error(`❌ FAIL [${totalTests}]: ${name} ${details}`);
+    console.error(`âŒ FAIL [${totalTests}]: ${name} ${details}`);
     process.exitCode = 1;
   }
 }
@@ -236,7 +236,7 @@ async function runTeacherTests() {
     assert(resProfB.data.data.name === 'Dr. Sarah Connor', '29. Teacher B profile maintains independent identity');
 
     console.log(`\n====================================================`);
-    console.log(`🎉 Teacher Module Test Summary: ${passedTests}/${totalTests} Tests Passed!`);
+    console.log(`ðŸŽ‰ Teacher Module Test Summary: ${passedTests}/${totalTests} Tests Passed!`);
     console.log(`====================================================\n`);
 
   } catch (error) {
@@ -246,3 +246,5 @@ async function runTeacherTests() {
 }
 
 runTeacherTests();
+
+

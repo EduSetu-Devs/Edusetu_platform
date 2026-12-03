@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
   getTeacherProfile,
@@ -188,7 +188,7 @@ const TeacherDashboard = ({
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-4">
-        <Loader2 className="w-8 h-8 text-indigo-600 animate-spin" />
+        <Loader2 className="w-8 h-8 text-charcoal" />
         <p className="text-sm font-medium text-slate-500">Loading Faculty Portal...</p>
       </div>
     );
@@ -200,17 +200,17 @@ const TeacherDashboard = ({
     <div className="max-w-6xl mx-auto my-6 px-4 space-y-8">
       
       {/* Top Welcome Banner */}
-      <div className="bg-gradient-to-r from-indigo-700 via-indigo-600 to-purple-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+      <div className="bg-coral rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-semibold text-white">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              <Sparkles className="w-3.5 h-3.5 text-charcoal" />
               <span>Teacher Portal • Step 5E Active</span>
             </div>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight">
-              Welcome back, {teacherName}! 👩‍🏫
+              Welcome back,  {teacherName}! 
             </h1>
-            <p className="text-xs sm:text-sm text-indigo-100 max-w-xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-charcoal max-w-xl leading-relaxed">
               Manage your classroom roster, student evaluations, daily attendance registers, assignments, and gradebook.
             </p>
           </div>
@@ -218,7 +218,7 @@ const TeacherDashboard = ({
           {/* Quick Profile Summary Badge & Logout */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 shrink-0">
             <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex items-center space-x-4">
-              <div className="w-12 h-12 rounded-xl bg-white text-indigo-700 flex items-center justify-center font-bold text-xl shadow-md">
+              <div className="w-12 h-12 rounded-xl bg-white text-charcoal flex items-center justify-center font-bold text-xl shadow-md">
                 {teacherName.charAt(0).toUpperCase()}
               </div>
               <div>
@@ -228,10 +228,10 @@ const TeacherDashboard = ({
                     Faculty
                   </span>
                 </div>
-                <p className="text-xs text-indigo-200 mt-0.5 font-mono">
+                <p className="text-xs text-charcoal mt-0.5 font-mono">
                   ID: {profile?.teacherId || 'TCH-001'}
                 </p>
-                <p className="text-xs text-indigo-200">
+                <p className="text-xs text-charcoal">
                   {profile?.department || 'Department Not Set'} • {profile?.designation || 'Instructor'}
                 </p>
               </div>
@@ -243,29 +243,25 @@ const TeacherDashboard = ({
                 if (onLogout) onLogout();
               }}
               title="Sign Out of Faculty Portal"
-              className="px-3.5 py-2.5 bg-rose-500/20 hover:bg-rose-500/30 text-rose-100 border border-rose-300/30 rounded-2xl text-xs font-bold transition-all flex items-center justify-center space-x-1.5 self-stretch sm:self-auto"
+              className="px-3.5 py-2.5 bg-rose-500/20 hover:bg-rose-500/30 text-charcoal border border-rose-300/30 rounded-2xl text-xs font-bold transition-all flex items-center justify-center space-x-1.5 self-stretch sm:self-auto"
             >
-              <LogOut className="w-4 h-4 text-rose-300" />
+              <LogOut className="w-4 h-4 text-charcoal" />
               <span>Log Out</span>
             </button>
           </div>
         </div>
 
         {/* Decorative Background Circles */}
-        <div className="absolute right-0 bottom-0 translate-x-12 translate-y-12 w-64 h-64 bg-indigo-500/20 rounded-full blur-2xl pointer-events-none"></div>
+        <div className="absolute right-0 bottom-0 translate-x-12 translate-y-12 w-64 h-64 bg-charcoal/20 rounded-full blur-2xl pointer-events-none"></div>
       </div>
 
       {/* Feedback Banner */}
       {feedback && (
-        <div className={`p-4 rounded-2xl border text-xs sm:text-sm flex items-center space-x-3 transition-all animate-fadeIn ${
-          feedback.type === 'success'
-            ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-            : 'bg-rose-50 border-rose-200 text-rose-900'
-        }`}>
+        <div className={`p-4rounded-2xlbordertext-xssm:text-smflexitems-centerspace-x-3transition-all${feedback.type==='success'?'bg-emerald-50border-emerald-200text-[#0F172A]':'bg-rose-50border-rose-200text-[#0F172A]'}`}>
           {feedback.type === 'success' ? (
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-charcoal shrink-0" />
           ) : (
-            <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
+            <AlertCircle className="w-5 h-5 text-charcoal shrink-0" />
           )}
           <span className="font-semibold">{feedback.message}</span>
         </div>
@@ -276,7 +272,7 @@ const TeacherDashboard = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div>
             <div className="flex items-center space-x-2">
-              <Briefcase className="w-5 h-5 text-indigo-600" />
+              <Briefcase className="w-5 h-5 text-charcoal" />
               <h2 className="text-lg font-bold text-slate-900">Faculty Credentials & Identity</h2>
             </div>
             <p className="text-xs text-slate-500 mt-1">
@@ -289,11 +285,7 @@ const TeacherDashboard = ({
               setIsEditing(!isEditing);
               setFeedback(null);
             }}
-            className={`inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
-              isEditing
-                ? 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-600'
-            }`}
+            className={`inline-flexitems-centerspace-x-1.5px-4py-2rounded-xltext-xsfont-semiboldtransition-all${isEditing?'bg-slate-100hover:bg-slate-200text-slate-700':'bg-charcoal hover:bg-charcoal text-[#0F172A]'}`}
           >
             {isEditing ? (
               <>
@@ -303,7 +295,7 @@ const TeacherDashboard = ({
             ) : (
               <>
                 <Edit3 className="w-4 h-4" />
-                <span>Edit Profile</span>
+                <span>Edit Profile </span>
               </>
             )}
           </button>
@@ -315,7 +307,7 @@ const TeacherDashboard = ({
             
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
               <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Teacher ID</p>
-              <p className="text-sm font-bold font-mono text-indigo-600 mt-1">
+              <p className="text-sm font-bold font-mono text-charcoal mt-1">
                 {profile?.teacherId || 'N/A'}
               </p>
             </div>
@@ -356,7 +348,7 @@ const TeacherDashboard = ({
             </div>
 
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Qualification</p>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Qualification              </p>
               <p className="text-xs font-semibold text-slate-800 mt-1">
                 {profile?.qualification || <span className="text-slate-400 italic">Not set</span>}
               </p>
@@ -377,7 +369,7 @@ const TeacherDashboard = ({
                   profile.subjects.map((sub, idx) => (
                     <span
                       key={idx}
-                      className="px-2.5 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-xl font-bold text-xs"
+                      className="px-2.5 py-1 bg-charcoal text-white border border-indigo-200 rounded-xl font-bold text-xs"
                     >
                       {sub}
                     </span>
@@ -467,7 +459,7 @@ const TeacherDashboard = ({
               </div>
 
               <div className="space-y-1">
-                <label className="block font-semibold text-slate-700">Qualification</label>
+                <label className="block font-semibold text-slate-700">Qualification               </label>
                 <input
                   type="text"
                   name="qualification"
@@ -508,17 +500,17 @@ const TeacherDashboard = ({
               <button
                 type="submit"
                 disabled={isSaving}
-                className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow-sm transition-all flex items-center space-x-1.5 disabled:opacity-50"
+                className="px-5 py-2.5 bg-charcoal hover:bg-charcoal text-white font-semibold text-xs rounded-xl shadow-sm transition-all flex items-center space-x-1.5 disabled:opacity-50"
               >
                 {isSaving ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <Loader2 className="w-4 h-4 " />
                     <span>Saving...</span>
                   </>
                 ) : (
                   <>
                     <Save className="w-4 h-4" />
-                    <span>Save Changes</span>
+                    <span>Save Changes </span>
                   </>
                 )}
               </button>
@@ -547,8 +539,8 @@ const TeacherDashboard = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
 
           <div onClick={onNavigateToClasses} className="p-6 rounded-3xl bg-white border border-amber-200/80 shadow-sm hover:shadow-md hover:border-amber-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group">
-            <div className="space-y-3"><div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200 group-hover:scale-105 transition-transform"><CalendarCheck className="w-6 h-6" /></div><div><div className="flex items-center justify-between"><h3 className="text-base font-bold text-slate-900 group-hover:text-amber-600">My Classes</h3><ArrowRight className="w-4 h-4 text-slate-400" /></div><p className="text-xs text-slate-500 mt-1 leading-relaxed">Schedule online or offline classes and manage their lifecycle.</p></div></div>
-            <div className="pt-3 border-t border-slate-100"><span className="text-[10px] font-bold text-amber-700">Open classroom manager &rarr;</span></div>
+            <div className="space-y-3"><div className="w-12 h-12 rounded-2xl bg-amber-50 text-charcoal flex items-center justify-center border border-amber-200 group-hover:scale-105 transition-transform"><CalendarCheck className="w-6 h-6" /></div><div><div className="flex items-center justify-between"><h3 className="text-base font-bold text-slate-900 group-hover:text-charcoal">My Classes</h3><ArrowRight className="w-4 h-4 text-slate-400" /></div><p className="text-xs text-slate-500 mt-1 leading-relaxed">Schedule online or offline classes and manage their lifecycle.</p></div></div>
+            <div className="pt-3 border-t border-slate-100"><span className="text-[10px] font-bold text-charcoal">Open classroom manager &rarr;</span></div>
           </div>
           
           {/* Card 1: My Students (ACTIVE) */}
@@ -557,15 +549,15 @@ const TeacherDashboard = ({
             className="p-6 rounded-3xl bg-white border border-indigo-200/80 shadow-sm hover:shadow-md hover:border-indigo-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
           >
             <div className="space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-200 group-hover:scale-105 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-charcoal text-white flex items-center justify-center border border-indigo-200 group-hover:scale-105 transition-transform">
                 <Users className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-charcoal transition-colors">
                     My Students
                   </h3>
-                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-charcoal group-hover:translate-x-0.5 transition-all" />
                 </div>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">
                   View complete student roster, roll numbers, academic performance, and submission history.
@@ -573,10 +565,10 @@ const TeacherDashboard = ({
               </div>
             </div>
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-charcoal border border-emerald-200">
                 {studentCount} Enrolled Students
               </span>
-              <span className="text-[10px] font-bold text-indigo-600">Open Roster &rarr;</span>
+              <span className="text-[10px] font-bold text-charcoal">Open Roster &rarr;</span>
             </div>
           </div>
 
@@ -586,15 +578,15 @@ const TeacherDashboard = ({
             className="p-6 rounded-3xl bg-white border border-emerald-200/80 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
           >
             <div className="space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200 group-hover:scale-105 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-charcoal flex items-center justify-center border border-emerald-200 group-hover:scale-105 transition-transform">
                 <CalendarCheck className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-charcoal transition-colors">
                     Attendance Sheet
                   </h3>
-                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all" />
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-charcoal group-hover:translate-x-0.5 transition-all" />
                 </div>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">
                   Mark daily classroom attendance, toggle status, and record subject registers with bulk saving.
@@ -602,10 +594,10 @@ const TeacherDashboard = ({
               </div>
             </div>
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-charcoal border border-emerald-200">
                 Daily Register Ready
               </span>
-              <span className="text-[10px] font-bold text-emerald-600">Mark Sheet &rarr;</span>
+              <span className="text-[10px] font-bold text-charcoal">Mark Sheet &rarr;</span>
             </div>
           </div>
 
@@ -615,15 +607,15 @@ const TeacherDashboard = ({
             className="p-6 rounded-3xl bg-white border border-blue-200/80 shadow-sm hover:shadow-md hover:border-blue-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
           >
             <div className="space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200 group-hover:scale-105 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-blue-50 text-charcoal flex items-center justify-center border border-blue-200 group-hover:scale-105 transition-transform">
                 <ClipboardList className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-charcoal transition-colors">
                     Assign Homework
                   </h3>
-                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all" />
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-charcoal group-hover:translate-x-0.5 transition-all" />
                 </div>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">
                   Publish assignments, set submission deadlines, review student submissions, and write feedback.
@@ -631,10 +623,10 @@ const TeacherDashboard = ({
               </div>
             </div>
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-charcoal border border-blue-200">
                 {activeHomeworkCount} Active Tasks
               </span>
-              <span className="text-[10px] font-bold text-blue-600">Manage Tasks &rarr;</span>
+              <span className="text-[10px] font-bold text-charcoal">Manage Tasks &rarr;</span>
             </div>
           </div>
 
@@ -644,15 +636,15 @@ const TeacherDashboard = ({
             className="p-6 rounded-3xl bg-white border border-purple-200/80 shadow-sm hover:shadow-md hover:border-purple-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
           >
             <div className="space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-200 group-hover:scale-105 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-coral text-charcoal flex items-center justify-center border border-purple-200 group-hover:scale-105 transition-transform">
                 <FileSpreadsheet className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-purple-600 transition-colors">
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-charcoal transition-colors">
                     Gradebook Entry
                   </h3>
-                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-purple-600 group-hover:translate-x-0.5 transition-all" />
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-charcoal group-hover:translate-x-0.5 transition-all" />
                 </div>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">
                   Enter examination marks, calculate weighted GPA scores, generate report cards, and publish term grades.
@@ -660,10 +652,10 @@ const TeacherDashboard = ({
               </div>
             </div>
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-coral text-charcoal border border-purple-200">
                 Gradebook Active
               </span>
-              <span className="text-[10px] font-bold text-purple-600">Enter Scores &rarr;</span>
+              <span className="text-[10px] font-bold text-charcoal">Enter Scores &rarr;</span>
             </div>
           </div>
 
@@ -672,19 +664,19 @@ const TeacherDashboard = ({
             className="p-6 rounded-3xl bg-white border border-rose-200/80 shadow-sm hover:shadow-md hover:border-rose-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
           >
             <div className="space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center border border-rose-200 group-hover:scale-105 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-rose-50 text-charcoal flex items-center justify-center border border-rose-200 group-hover:scale-105 transition-transform">
                 <Sparkles className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-rose-600 transition-colors">AI Insights</h3>
-                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-rose-600 group-hover:translate-x-0.5 transition-all" />
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-charcoal transition-colors">AI Insights</h3>
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-charcoal group-hover:translate-x-0.5 transition-all" />
                 </div>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">Review recorded academic data for authorized students and completed classes.</p>
               </div>
             </div>
             <div className="pt-3 border-t border-slate-100">
-              <span className="text-[10px] font-bold text-rose-600">Advisory only · Open insights &rarr;</span>
+              <span className="text-[10px] font-bold text-charcoal">Advisory only · Open insights &rarr;</span>
             </div>
           </div>
 
@@ -693,19 +685,19 @@ const TeacherDashboard = ({
             className="p-6 rounded-3xl bg-white border border-teal-200/80 shadow-sm hover:shadow-md hover:border-teal-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
           >
             <div className="space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center border border-teal-200 group-hover:scale-105 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-teal-50 text-charcoal flex items-center justify-center border border-teal-200 group-hover:scale-105 transition-transform">
                 <MessageSquare className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-teal-600 transition-colors">Parent Messages</h3>
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-charcoal transition-colors">Parent Messages</h3>
                   <ArrowRight className="w-4 h-4 text-slate-400" />
                 </div>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">Chat with parents of students assigned to your class or accepted tutoring sessions.</p>
               </div>
             </div>
             <div className="pt-3 border-t border-slate-100">
-              <span className="text-[10px] font-bold text-teal-600">Open secure messages &rarr;</span>
+              <span className="text-[10px] font-bold text-charcoal">Open secure messages &rarr;</span>
             </div>
           </div>
 
@@ -717,13 +709,13 @@ const TeacherDashboard = ({
       <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center border border-teal-200">
+            <div className="w-10 h-10 rounded-2xl bg-teal-50 text-charcoal flex items-center justify-center border border-teal-200">
               <MessageSquare className="w-5 h-5" />
             </div>
             <div>
               <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
                 <span>Recent Parent Inquiries & Messages</span>
-                <span className="text-[10px] bg-teal-50 text-teal-700 px-2 py-0.5 rounded-full font-bold border border-teal-200">
+                <span className="text-[10px] bg-teal-50 text-charcoal px-2 py-0.5 rounded-full font-bold border border-teal-200">
                   Live 2-Way Sync
                 </span>
               </h2>
@@ -749,11 +741,11 @@ const TeacherDashboard = ({
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-teal-600 to-emerald-500 text-white font-bold flex items-center justify-center text-xs shadow-xs">
+                  <div className="w-9 h-9 rounded-xl bg-coral text-white font-bold flex items-center justify-center text-xs shadow-xs">
                     {conv.parent?.name?.charAt(0) || 'P'}
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900 group-hover:text-teal-600 transition-colors">
+                    <h4 className="text-xs font-bold text-slate-900 group-hover:text-charcoal transition-colors">
                       {conv.parent?.name || 'Parent'}
                     </h4>
                     <p className="text-[10px] text-slate-400 font-medium">
@@ -762,7 +754,7 @@ const TeacherDashboard = ({
                   </div>
                 </div>
                 {conv.unreadCount > 0 ? (
-                  <span className="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-bold animate-pulse">
+                  <span className="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-bold ">
                     {conv.unreadCount} new
                   </span>
                 ) : (
@@ -774,7 +766,7 @@ const TeacherDashboard = ({
               </p>
               <div className="flex items-center justify-between text-[10px] text-slate-400 pt-0.5">
                 <span>{conv.lastMessageAt ? new Date(conv.lastMessageAt).toLocaleDateString() + ' · ' + new Date(conv.lastMessageAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Today'}</span>
-                <span className="font-bold text-teal-600 group-hover:underline flex items-center gap-1">
+                <span className="font-bold text-charcoal group - hover:underline flex items-center gap-1">
                   Reply to Parent &rarr;
                 </span>
               </div>
@@ -788,7 +780,7 @@ const TeacherDashboard = ({
       <section className="space-y-4 pt-4 border-t border-slate-200">
         <div>
           <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <GraduationCap className="w-5 h-5 text-indigo-600" />
+            <GraduationCap className="w-5 h-5 text-charcoal" />
             1-on-1 Tutoring & Marketplace Portal
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -800,47 +792,47 @@ const TeacherDashboard = ({
           {/* Card 1: Tutor Profile */}
           <div
             onClick={onNavigateToTutorProfile}
-            className="p-6 rounded-3xl bg-gradient-to-br from-indigo-50/50 to-white border border-indigo-200/80 shadow-sm hover:shadow-md hover:border-indigo-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
+            className="p-6 rounded-3xl bg-coral border border-indigo-200/80 shadow-sm hover:shadow-md hover:border-indigo-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
           >
             <div className="space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center border border-indigo-300 group-hover:scale-105 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-charcoal text-white flex items-center justify-center border border-indigo-300 group-hover:scale-105 transition-transform">
                 <GraduationCap className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-charcoal transition-colors">
                     Public Tutor Profile
                   </h3>
-                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-charcoal group-hover:translate-x-0.5 transition-all" />
                 </div>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                  Configure hourly rates (₹/hr), teaching mode (online/offline), subjects offered, and weekly availability slots.
+                  Configure hourly rates (â‚¹/hr), teaching mode (online/offline), subjects offered, and weekly availability slots.
                 </p>
               </div>
             </div>
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-charcoal text-white border border-indigo-200">
                 Marketplace Active
               </span>
-              <span className="text-[10px] font-bold text-indigo-600">Edit Profile &rarr;</span>
+              <span className="text-[10px] font-bold text-charcoal">Edit Profile &rarr;</span>
             </div>
           </div>
 
           {/* Card 2: Incoming Requests */}
           <div
             onClick={onNavigateToRequests}
-            className="p-6 rounded-3xl bg-gradient-to-br from-teal-50/50 to-white border border-teal-200/80 shadow-sm hover:shadow-md hover:border-teal-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
+            className="p-6 rounded-3xl bg-coral border border-teal-200/80 shadow-sm hover:shadow-md hover:border-teal-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
           >
             <div className="space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center border border-teal-300 group-hover:scale-105 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-teal-100 text-charcoal flex items-center justify-center border border-teal-300 group-hover:scale-105 transition-transform">
                 <Inbox className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-teal-600 transition-colors">
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-charcoal transition-colors">
                     Booking Requests
                   </h3>
-                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-teal-600 group-hover:translate-x-0.5 transition-all" />
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-charcoal group-hover:translate-x-0.5 transition-all" />
                 </div>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">
                   Respond to new tutor inquiries and proposals sent by students and parents across education hubs.
@@ -848,28 +840,28 @@ const TeacherDashboard = ({
               </div>
             </div>
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-charcoal border border-teal-200">
                 Inquiries Inbox
               </span>
-              <span className="text-[10px] font-bold text-teal-600">Review Requests &rarr;</span>
+              <span className="text-[10px] font-bold text-charcoal">Review Requests &rarr;</span>
             </div>
           </div>
 
           {/* Card 3: Active Bookings */}
           <div
             onClick={onNavigateToBookings}
-            className="p-6 rounded-3xl bg-gradient-to-br from-amber-50/50 to-white border border-amber-200/80 shadow-sm hover:shadow-md hover:border-amber-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
+            className="p-6 rounded-3xl bg-coral border border-amber-200/80 shadow-sm hover:shadow-md hover:border-amber-400 transition-all flex flex-col justify-between space-y-4 cursor-pointer group"
           >
             <div className="space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center border border-amber-300 group-hover:scale-105 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-amber-100 text-charcoal flex items-center justify-center border border-amber-300 group-hover:scale-105 transition-transform">
                 <CalendarCheck className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-amber-600 transition-colors">
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-charcoal transition-colors">
                     Tutoring Bookings
                   </h3>
-                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-amber-600 group-hover:translate-x-0.5 transition-all" />
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-charcoal group-hover:translate-x-0.5 transition-all" />
                 </div>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">
                   Manage active tutoring schedule, reschedule sessions, review student contracts, and launch classroom.
@@ -877,10 +869,10 @@ const TeacherDashboard = ({
               </div>
             </div>
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-charcoal border border-amber-200">
                 Live Sessions
               </span>
-              <span className="text-[10px] font-bold text-amber-600">Open Bookings &rarr;</span>
+              <span className="text-[10px] font-bold text-charcoal">Open Bookings &rarr;</span>
             </div>
           </div>
         </div>
@@ -894,3 +886,6 @@ const TeacherDashboard = ({
 };
 
 export default TeacherDashboard;
+
+
+

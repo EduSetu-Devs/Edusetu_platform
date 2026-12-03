@@ -42,8 +42,10 @@ This checklist separates work completed in the repository from actions that only
 - [ ] Restrict MySQL access to the application network; never expose port 3306 publicly.
 - [ ] Mount persistent storage for `uploads/` and back it up with the database.
 - [ ] Run `npm run check:prod` in the release environment before starting the server.
-- [ ] Apply `server/migrations/20261101-production-hardening.sql` and confirm the `ai_usage_daily` table and consent columns exist.
-- [ ] Configure automated daily database backups, test a restore, and record the recovery time.
+- [ ] Run `cd server && npm run migrate:status` and record the exact pending migration list before any schema change.
+- [ ] For TiDB Cloud, create and verify a TiDB Cloud-native backup/export before migration. Do not use MySQL `mysqldump --single-transaction` as the recovery backup: TiDB does not support the savepoint behavior it requires.
+- [ ] Apply `server/migrations/20261101-production-hardening.sql` and `server/migrations/20261201-consolidate-runtime-schema-repairs.sql`, then run `npm run migrate:status` again and confirm no migrations remain pending.
+- [ ] Configure automated daily database backups, test a restore into an isolated database, and record the recovery time and backup location.
 - [ ] Set container memory/CPU limits and a restart policy.
 
 ### Email and OTP

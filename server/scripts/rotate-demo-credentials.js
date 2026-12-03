@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Rotates and deactivates legacy demo accounts.
  *
  * Usage (development):
@@ -63,3 +63,5 @@ run().catch(async (error) => {
   }
   process.exit(1);
 });
+
+

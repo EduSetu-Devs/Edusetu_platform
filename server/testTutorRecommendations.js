@@ -1,8 +1,9 @@
-const test = require('node:test');
+﻿const test = require('node:test');
 const assert = require('node:assert/strict');
 const models = require('./src/models');
 const { getRecommendedTutors } = require('./src/controllers/tutorDiscoveryController');
 const { scoreTutorRecommendations } = require('./src/utils/tutorRecommendationScoring');
+const { searchTutors } = require('./src/services/tutorSearchService');
 
 const tutor = {
   id: 20,
@@ -171,3 +172,47 @@ test('parent recommendations are limited to their linked child', async t => {
   assert.equal(res.statusCode, 200);
   assert.equal(res.body.data.recommendations[0].id, 20);
 });
+
+test('tutor search service builds repository query and preserves the public catalog shape', async () => {
+  let receivedQuery;
+  const repository = {
+    TutorSubject: { name: 'TutorSubject' },
+    findActiveTutors: async (query) => {
+      receivedQuery = query;
+      return { count: 1, rows: [{ get: () => tutor }] };
+    }
+  };
+
+  const result = await searchTutors({
+    subject: 'Maths',
+    city: 'Kota',
+    availability: 'Monday',
+    minFee: '400',
+    maxFee: '600',
+    page: '2',
+    limit: '5'
+  }, repository);
+
+  const cityOperator = Object.getOwnPropertySymbols(receivedQuery.where.city)[0];
+  assert.equal(receivedQuery.where.city[cityOperator], '%Kota%');
+  assert.equal(receivedQuery.availability, 'monday');
+  assert.equal(receivedQuery.offset, 5);
+  assert.equal(receivedQuery.limit, 5);
+  assert.equal(receivedQuery.subjectInclude.required, true);
+  assert.equal(result.pagination.totalPages, 1);
+  assert.equal(result.tutors[0].name, 'Sunita');
+  assert.equal(result.tutors[0].subjects[0].subjectName, 'Mathematics');
+});
+
+test('tutor search service rejects an invalid availability before querying persistence', async () => {
+  const repository = {
+    TutorSubject: {},
+    findActiveTutors: async () => { throw new Error('repository must not be called'); }
+  };
+
+  await assert.rejects(
+    () => searchTutors({ availability: 'whenever' }, repository),
+    { message: 'availability must be a weekday name' }
+  );
+});
+

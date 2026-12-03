@@ -1,4 +1,4 @@
-const hasTeacherClassAssignment = (teacher, student) => {
+﻿const hasTeacherClassAssignment = (teacher, student) => {
   if (!teacher || !student) return false;
   const teacherClass = teacher.className?.trim();
   const teacherSection = teacher.section?.trim();
@@ -46,3 +46,5 @@ module.exports = {
   isParentLinkedToStudent,
   normalizeChatMessage
 };
+
+

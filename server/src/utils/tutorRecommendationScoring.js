@@ -1,4 +1,4 @@
-const normalize = value => String(value ?? '').trim().toLowerCase();
+﻿const normalize = value => String(value ?? '').trim().toLowerCase();
 const normalizeGrade = value => normalize(value).replace(/^(class|grade)\s*/, '').replace(/\s+/g, '');
 
 const expandSubjectKeywords = (query) => {
@@ -178,7 +178,7 @@ const scoreTutorRecommendations = (tutors, preferences = {}, studentClass = '') 
       const hourlyRate = Number(subjectRate ?? tutor.hourlyRate);
       if (prefBudget !== null && Number.isFinite(hourlyRate) && hourlyRate > 0 && hourlyRate <= prefBudget) {
         score += 20;
-        reasons.push(`Within your budget (₹${hourlyRate}/hr)`);
+        reasons.push(`Within your budget (â‚¹${hourlyRate}/hr)`);
       }
 
       // 5. Language Preference
@@ -204,7 +204,7 @@ const scoreTutorRecommendations = (tutors, preferences = {}, studentClass = '') 
       const rating = Number(tutor.rating);
       if (Number(tutor.reviewsCount) > 0 && Number.isFinite(rating) && rating >= 4) {
         score += 10;
-        reasons.push(`Rated ${rating.toFixed(1)}★ by students`);
+        reasons.push(`Rated ${rating.toFixed(1)}â˜… by students`);
       }
 
       return {
@@ -238,3 +238,5 @@ const scoreTutorRecommendations = (tutors, preferences = {}, studentClass = '') 
 };
 
 module.exports = { scoreTutorRecommendations, expandSubjectKeywords };
+
+

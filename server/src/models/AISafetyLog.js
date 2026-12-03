@@ -1,4 +1,4 @@
-const { DataTypes } = require('sequelize');
+﻿const { DataTypes } = require('sequelize');
 const { sequelize } = require('../config/db');
 
 const AISafetyLog = sequelize.define('AISafetyLog', {
@@ -51,3 +51,5 @@ const AISafetyLog = sequelize.define('AISafetyLog', {
 });
 
 module.exports = AISafetyLog;
+
+

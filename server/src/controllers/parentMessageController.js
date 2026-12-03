@@ -1,4 +1,4 @@
-const { Op } = require('sequelize');
+﻿const { Op } = require('sequelize');
 const {
   User,
   TeacherProfile,
@@ -13,6 +13,7 @@ const {
 const { successResponse, errorResponse } = require('../utils/responseHandler');
 const { notifyForMessage } = require('../services/notificationService');
 const { emitNewMessage } = require('../socket');
+const logger = require('../utils/logger');
 const {
   isTeacherAssignedToStudent,
   isParentLinkedToStudent,
@@ -153,7 +154,7 @@ const getConversations = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Parent Conversations Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Parent Conversations Error]:');
     return errorResponse(res, 500, 'Failed to retrieve conversations');
   }
 };
@@ -200,7 +201,7 @@ const getMessageContacts = async (req, res) => {
 
     return successResponse(res, 200, 'Authorized messaging contacts retrieved', { contacts });
   } catch (error) {
-    console.error('[Get Parent Message Contacts Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Parent Message Contacts Error]:');
     return errorResponse(res, 500, 'Failed to retrieve messaging contacts');
   }
 };
@@ -306,7 +307,7 @@ const createConversation = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Create Parent Conversation Error]:', error.message);
+    logger.error({ err: error.message }, '[Create Parent Conversation Error]:');
     return errorResponse(res, 500, 'Failed to initialize conversation');
   }
 };
@@ -370,7 +371,7 @@ const getMessages = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Parent Messages Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Parent Messages Error]:');
     return errorResponse(res, 500, 'Failed to retrieve messages');
   }
 };
@@ -436,7 +437,7 @@ const sendMessage = async (req, res) => {
 
     // Notify teacher asynchronously
     notifyForMessage(newMessage, conversation, sender).catch((err) =>
-      console.error('[Notification Error on sendMessage parent]:', err.message)
+      logger.error({ err: err.message }, '[Notification Error on sendMessage parent]:')
     );
 
     return successResponse(res, 201, 'Message sent successfully', {
@@ -446,7 +447,7 @@ const sendMessage = async (req, res) => {
 
   } catch (error) {
     if (transaction && !transaction.finished) await transaction.rollback();
-    console.error('[Send Parent Message Error]:', error.message);
+    logger.error({ err: error.message }, '[Send Parent Message Error]:');
     return errorResponse(res, 500, 'Failed to send message');
   }
 };
@@ -485,7 +486,7 @@ const markMessageRead = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Mark Message Read Parent Error]:', error.message);
+    logger.error({ err: error.message }, '[Mark Message Read Parent Error]:');
     return errorResponse(res, 500, 'Failed to update message status');
   }
 };
@@ -524,7 +525,7 @@ const getUnreadCount = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Unread Count Parent Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Unread Count Parent Error]:');
     return errorResponse(res, 500, 'Failed to retrieve unread message count');
   }
 };
@@ -538,3 +539,4 @@ module.exports = {
   markMessageRead,
   getUnreadCount
 };
+

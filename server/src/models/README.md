@@ -1,12 +1,17 @@
 # Models Directory
 
-This directory will contain Mongoose schemas and data models for EduSetu:
+This directory contains the EduSetu Sequelize models for MySQL-compatible
+databases. Each model owns field validation, indexes, and database metadata;
+`index.js` declares associations between models.
 
 - `User.js` - Base user model (Admin, Teacher, Student, Parent)
-- `Class.js` - Class, section, and subject management
-- `Notice.js` - School and classroom announcements
+- `Class.js`, `Section.js`, and `Subject.js` - Academic structure
 - `Message.js` - Direct and group communications
 - `Attendance.js` - Daily student attendance tracking
-- `Assignment.js` - Homework and study tasks
+- `Homework.js` and `HomeworkSubmission.js` - Homework and grading
+- `TutorProfile.js`, `TutorSubject.js`, and `TutorAvailability.js` - Tutor marketplace
+- `TeachingSession.js` and related models - Live teaching sessions
+- AI models - Chat history, safety logs, cache entries, and usage quotas
 
-> *Note: Database models will be implemented in the next step according to project roadmap.*
+Schema changes must be introduced through SQL migrations in `server/migrations`.
+The model definitions and migrations should be updated together.

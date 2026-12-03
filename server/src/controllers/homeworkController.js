@@ -1,8 +1,9 @@
-const { Op } = require('sequelize');
+﻿const { Op } = require('sequelize');
 const { Homework, HomeworkSubmission, SubmissionAttachment, StudentProfile, User, sequelize } = require('../models');
 const { cleanupUploadedFiles } = require('../middleware/submissionUpload');
 const { successResponse, errorResponse } = require('../utils/responseHandler');
 const { notifyForHomeworkSubmission } = require('../services/notificationService');
+const logger = require('../utils/logger');
 
 /**
  * Validates a YYYY-MM-DD date string
@@ -168,7 +169,7 @@ const getStudentHomework = async (req, res) => {
     return successResponse(res, 200, 'Homework list retrieved successfully', enrichedHomeworks);
 
   } catch (error) {
-    console.error('[Get Student Homework Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Student Homework Error]:');
     return errorResponse(res, 500, 'Failed to retrieve homework list');
   }
 };
@@ -240,7 +241,7 @@ const getHomeworkById = async (req, res) => {
     return successResponse(res, 200, 'Homework details retrieved successfully', responseData);
 
   } catch (error) {
-    console.error('[Get Homework Details Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Homework Details Error]:');
     return errorResponse(res, 500, 'Failed to retrieve homework details');
   }
 };
@@ -283,7 +284,7 @@ const getStudentSubmission = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Student Submission Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Student Submission Error]:');
     return errorResponse(res, 500, 'Failed to retrieve submission details');
   }
 };
@@ -388,7 +389,7 @@ const submitHomework = async (req, res) => {
 
     // Notify teacher asynchronously about the new submission
     notifyForHomeworkSubmission(homework, submission, studentProfile).catch((err) =>
-      console.error('[Notification Error on submitHomework]:', err.message)
+      logger.error({ err: err.message }, '[Notification Error on submitHomework]:')
     );
 
     return successResponse(res, 201, 'Homework submitted successfully', {
@@ -404,7 +405,7 @@ const submitHomework = async (req, res) => {
   } catch (error) {
     if (transaction && !transaction.finished) await transaction.rollback();
     cleanupUploadedFiles(req.files);
-    console.error('[Submit Homework Error]:', error.message);
+    logger.error({ err: error.message }, '[Submit Homework Error]:');
     if (error.name === 'SequelizeUniqueConstraintError') {
       return errorResponse(res, 409, 'You have already submitted this homework assignment');
     }
@@ -418,3 +419,5 @@ module.exports = {
   getStudentSubmission,
   submitHomework
 };
+
+

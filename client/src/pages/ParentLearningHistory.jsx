@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import { getMyChildren, getChildSessions } from '../services/parentService';
 
@@ -46,7 +46,13 @@ const ParentLearningHistory = ({ onNavigateBack }) => {
   };
 
   useEffect(() => {
-    loadChildren();
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      if (!cancelled) loadChildren();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (
@@ -54,7 +60,7 @@ const ParentLearningHistory = ({ onNavigateBack }) => {
       <div>
         <button
           onClick={onNavigateBack}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-800 mb-2 transition-colors"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-charcoal hover:text-charcoal mb-2 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" /> Back to dashboard
         </button>
@@ -79,11 +85,11 @@ const ParentLearningHistory = ({ onNavigateBack }) => {
         </div>
       )}
 
-      {error && <p className="rounded-xl bg-rose-50 border border-rose-200 p-3 text-sm text-rose-700">{error}</p>}
+      {error && <p className="rounded-xl bg-rose-50 border border-rose-200 p-3 text-sm text-charcoal">{error}</p>}
 
       {loading ? (
         <div className="py-12 text-center">
-          <Loader2 className="w-8 h-8 animate-spin text-emerald-600 mx-auto" />
+          <Loader2 className="w-8 h-8 text-charcoal mx-auto" />
           <p className="text-xs text-slate-400 mt-2">Loading learning history...</p>
         </div>
       ) : sessions.length === 0 ? (
@@ -99,20 +105,20 @@ const ParentLearningHistory = ({ onNavigateBack }) => {
                   <h2 className="font-bold text-slate-900 text-base">{item.topic}</h2>
                   <p className="text-xs text-slate-600 mt-0.5">{item.subject || 'Class'} · {item.teacher}</p>
                 </div>
-                <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-black border border-emerald-200">
+                <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-charcoal text-xs font-black border border-emerald-200">
                   {item.status}
                 </span>
               </div>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-4 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl">
                 <span>Date: <strong className="text-slate-800">{item.scheduledDate || 'Recorded'}</strong></span>
-                <span>Attendance: <strong className="text-emerald-700 font-bold">{item.studentAttendanceStatus}</strong></span>
+                <span>Attendance: <strong className="text-charcoal font-bold">{item.studentAttendanceStatus}</strong></span>
                 <span>Attended: <strong className="text-slate-800">{item.studentAttendanceMinutes} min</strong></span>
-                <span>Feedback: <strong className="text-indigo-700">{item.feedback?.understandingLevel || 'Pending'}</strong></span>
+                <span>Feedback: <strong className="text-charcoal">{item.feedback?.understandingLevel || 'Pending'}</strong></span>
               </div>
               {item.feedback?.feedback && (
-                <div className="mt-3 text-xs bg-indigo-50/50 p-3 rounded-xl border border-indigo-100/50">
-                  <p className="font-bold text-indigo-900 text-[11px] mb-0.5">Teacher's Evaluation:</p>
-                  <p className="text-indigo-950">{item.feedback.feedback}</p>
+                <div className="mt-3 text-xs bg-charcoal/50 p-3 rounded-xl border border-indigo-100/50">
+                  <p className="font-bold text-charcoal text-[11px] mb-0.5">Teacher's Evaluation:</p>
+                  <p className="text-charcoal">{item.feedback.feedback}</p>
                 </div>
               )}
               {item.note?.content && (
@@ -130,3 +136,6 @@ const ParentLearningHistory = ({ onNavigateBack }) => {
 };
 
 export default ParentLearningHistory;
+
+
+

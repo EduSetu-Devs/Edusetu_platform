@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Standardized API Response Helpers
  * Keeps all API responses consistent and clean across the EduSetu backend.
  */
@@ -25,3 +25,5 @@ module.exports = {
   successResponse,
   errorResponse
 };
+
+

@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const router = express.Router();
 const authMiddleware = require('../middleware/authMiddleware');
 const {
@@ -19,3 +19,5 @@ router.patch('/:notificationId/read', markNotificationRead);
 router.delete('/:notificationId', deleteSingleNotification);
 
 module.exports = router;
+
+

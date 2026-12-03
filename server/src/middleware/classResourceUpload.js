@@ -1,4 +1,4 @@
-const fs = require('fs');
+﻿const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const multer = require('multer');
@@ -68,3 +68,5 @@ const uploadClassResource = (req, res, next) => upload.single('resource')(req, r
 });
 
 module.exports = { uploadClassResource, cleanupResource: cleanup, RESOURCE_UPLOAD_DIR };
+
+

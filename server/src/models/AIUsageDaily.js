@@ -1,4 +1,4 @@
-const { DataTypes } = require('sequelize');
+﻿const { DataTypes } = require('sequelize');
 const { sequelize } = require('../config/db');
 
 /**
@@ -40,3 +40,5 @@ const AIUsageDaily = sequelize.define('AIUsageDaily', {
 });
 
 module.exports = AIUsageDaily;
+
+

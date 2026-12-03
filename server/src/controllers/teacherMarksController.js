@@ -1,8 +1,9 @@
-const { Op } = require('sequelize');
+﻿const { Op } = require('sequelize');
 const { User, StudentProfile, TeacherProfile, Marks, sequelize } = require('../models');
 const { successResponse, errorResponse } = require('../utils/responseHandler');
 const { calculatePercentage, calculateGrade } = require('../utils/gradeCalculator');
 const { notifyForMarks } = require('../services/notificationService');
+const logger = require('../utils/logger');
 
 const ALLOWED_EXAM_TYPES = ['unit_test', 'mid_term', 'final_exam', 'assignment', 'practical', 'quiz'];
 
@@ -167,7 +168,7 @@ const getClassMarks = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Class Marks Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Class Marks Error]:');
     return errorResponse(res, 500, 'Failed to retrieve class marks');
   }
 };
@@ -256,7 +257,7 @@ const createMarks = async (req, res) => {
 
     // Notify student and parent asynchronously
     notifyForMarks({ ...record.toJSON(), percentage, grade }, student).catch((err) =>
-      console.error('[Notification Error on createMarks]:', err.message)
+      logger.error({ err: err.message }, '[Notification Error on createMarks]:')
     );
 
     return successResponse(res, 200, 'Marks saved successfully', {
@@ -274,7 +275,7 @@ const createMarks = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Create Single Mark Error]:', error.message);
+    logger.error({ err: error.message }, '[Create Single Mark Error]:');
     return errorResponse(res, 500, 'Failed to save marks');
   }
 };
@@ -392,7 +393,7 @@ const bulkCreateMarks = async (req, res) => {
 
   } catch (error) {
     await transaction.rollback();
-    console.error('[Bulk Create Marks Error]:', error.message);
+    logger.error({ err: error.message }, '[Bulk Create Marks Error]:');
     return errorResponse(res, 500, 'Failed to save bulk marks');
   }
 };
@@ -466,7 +467,7 @@ const updateMarks = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Update Marks Error]:', error.message);
+    logger.error({ err: error.message }, '[Update Marks Error]:');
     return errorResponse(res, 500, 'Failed to update marks record');
   }
 };
@@ -529,7 +530,7 @@ const getStudentMarks = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Student Marks Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Student Marks Error]:');
     return errorResponse(res, 500, 'Failed to retrieve student marks');
   }
 };
@@ -639,7 +640,7 @@ const getStudentResult = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Student Result Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Student Result Error]:');
     return errorResponse(res, 500, 'Failed to calculate student result');
   }
 };
@@ -749,7 +750,7 @@ const getClassResultSummary = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Class Result Summary Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Class Result Summary Error]:');
     return errorResponse(res, 500, 'Failed to retrieve class result summary');
   }
 };
@@ -763,3 +764,5 @@ module.exports = {
   getStudentResult,
   getClassResultSummary
 };
+
+

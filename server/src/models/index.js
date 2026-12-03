@@ -1,4 +1,4 @@
-const { sequelize } = require('../config/db');
+﻿const { sequelize } = require('../config/db');
 const User = require('./User');
 const StudentProfile = require('./StudentProfile');
 const TeacherProfile = require('./TeacherProfile');
@@ -730,3 +730,5 @@ module.exports = {
   Course,
   CourseEnrollment
 };
+
+

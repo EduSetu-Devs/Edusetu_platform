@@ -1,5 +1,6 @@
-const { AIUsageDaily } = require('../models');
+﻿const { AIUsageDaily } = require('../models');
 const { errorResponse } = require('../utils/responseHandler');
+const logger = require('../utils/logger');
 
 const readLimit = (name, fallback) => {
   const value = parseInt(process.env[name], 10);
@@ -44,11 +45,11 @@ const aiQuota = async (req, res, next) => {
     const globalTotal = await AIUsageDaily.sum('requestCount', { where: { usageDate } });
     if ((globalTotal || 0) > globalLimit) {
       await usage.decrement('requestCount');
-      console.error('[AI Quota] Global daily AI limit reached:', globalTotal);
+      logger.error({ err: globalTotal }, '[AI Quota] Global daily AI limit reached:');
       return errorResponse(res, 503, 'AI service is temporarily unavailable. Please try again later.');
     }
   } catch (error) {
-    console.error('[AI Quota] Failed to record usage:', error.message);
+    logger.error({ err: error.message }, '[AI Quota] Failed to record usage:');
     return errorResponse(res, 503, 'AI service is temporarily unavailable. Please try again later.');
   }
 
@@ -56,3 +57,5 @@ const aiQuota = async (req, res, next) => {
 };
 
 module.exports = aiQuota;
+
+

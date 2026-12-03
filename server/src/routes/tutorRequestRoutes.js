@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const router = express.Router();
 const authMiddleware = require('../middleware/authMiddleware');
 const { authorizeRoles } = require('../middleware/roleMiddleware');
@@ -26,3 +26,5 @@ router.put('/requests/:id/accept', authorizeRoles('teacher'), acceptRequest);
 router.put('/requests/:id/reject', authorizeRoles('teacher'), rejectRequest);
 
 module.exports = router;
+
+

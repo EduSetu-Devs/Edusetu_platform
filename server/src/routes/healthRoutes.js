@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const router = express.Router();
 const { getHealth, getDatabaseHealth, getLiveness, getReadiness } = require('../controllers/healthController');
 
@@ -15,3 +15,5 @@ router.get('/ready', getReadiness);
 router.get('/db', getDatabaseHealth);
 
 module.exports = router;
+
+

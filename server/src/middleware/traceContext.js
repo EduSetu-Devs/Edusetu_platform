@@ -1,4 +1,4 @@
-const crypto = require('crypto');
+﻿const crypto = require('crypto');
 
 // Minimal W3C Trace Context support (traceparent) without external dependencies.
 // Format: 00-<32 hex trace-id>-<16 hex span-id>-<2 hex flags>
@@ -30,3 +30,4 @@ const traceContextMiddleware = (req, res, next) => {
 };
 
 module.exports = { traceContextMiddleware, parseTraceparent };
+

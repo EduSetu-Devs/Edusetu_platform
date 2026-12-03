@@ -1,4 +1,4 @@
-const { Op } = require('sequelize');
+﻿const { Op } = require('sequelize');
 const {
   User,
   TeacherProfile,
@@ -13,6 +13,7 @@ const {
 const { successResponse, errorResponse } = require('../utils/responseHandler');
 const { notifyForMessage } = require('../services/notificationService');
 const { emitNewMessage } = require('../socket');
+const logger = require('../utils/logger');
 const {
   isTeacherAssignedToStudent,
   isParentLinkedToStudent,
@@ -150,7 +151,7 @@ const getConversations = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Teacher Conversations Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Teacher Conversations Error]:');
     return errorResponse(res, 500, 'Failed to retrieve conversations');
   }
 };
@@ -197,7 +198,7 @@ const getMessageContacts = async (req, res) => {
 
     return successResponse(res, 200, 'Authorized messaging contacts retrieved', { contacts });
   } catch (error) {
-    console.error('[Get Teacher Message Contacts Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Teacher Message Contacts Error]:');
     return errorResponse(res, 500, 'Failed to retrieve messaging contacts');
   }
 };
@@ -302,7 +303,7 @@ const createConversation = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Create Teacher Conversation Error]:', error.message);
+    logger.error({ err: error.message }, '[Create Teacher Conversation Error]:');
     return errorResponse(res, 500, 'Failed to initialize conversation');
   }
 };
@@ -366,7 +367,7 @@ const getMessages = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Teacher Messages Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Teacher Messages Error]:');
     return errorResponse(res, 500, 'Failed to retrieve messages');
   }
 };
@@ -432,7 +433,7 @@ const sendMessage = async (req, res) => {
 
     // Notify parent asynchronously
     notifyForMessage(newMessage, conversation, sender).catch((err) =>
-      console.error('[Notification Error on sendMessage teacher]:', err.message)
+      logger.error({ err: err.message }, '[Notification Error on sendMessage teacher]:')
     );
 
     return successResponse(res, 201, 'Message sent successfully', {
@@ -442,7 +443,7 @@ const sendMessage = async (req, res) => {
 
   } catch (error) {
     if (transaction && !transaction.finished) await transaction.rollback();
-    console.error('[Send Teacher Message Error]:', error.message);
+    logger.error({ err: error.message }, '[Send Teacher Message Error]:');
     return errorResponse(res, 500, 'Failed to send message');
   }
 };
@@ -481,7 +482,7 @@ const markMessageRead = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Mark Message Read Teacher Error]:', error.message);
+    logger.error({ err: error.message }, '[Mark Message Read Teacher Error]:');
     return errorResponse(res, 500, 'Failed to update message status');
   }
 };
@@ -520,7 +521,7 @@ const getUnreadCount = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Unread Count Teacher Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Unread Count Teacher Error]:');
     return errorResponse(res, 500, 'Failed to retrieve unread message count');
   }
 };
@@ -534,3 +535,5 @@ module.exports = {
   markMessageRead,
   getUnreadCount
 };
+
+

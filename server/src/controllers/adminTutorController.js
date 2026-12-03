@@ -1,4 +1,4 @@
-const { TutorProfile, TutorSubject, User, AuditLog, sequelize } = require('../models');
+﻿const { TutorProfile, TutorSubject, User, AuditLog, sequelize } = require('../models');
 const { createNotification } = require('../services/notificationService');
 
 /**
@@ -174,3 +174,5 @@ module.exports = {
   verifyTutor,
   rejectTutorVerification
 };
+
+

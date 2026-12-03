@@ -1,5 +1,6 @@
-const { AIQuestionCache } = require('../models');
+﻿const { AIQuestionCache } = require('../models');
 const { getClient: getRedisClient, isReady: isRedisReady } = require('./redisClient');
+const logger = require('../utils/logger');
 
 class AICacheService {
   constructor(maxSize = 500) {
@@ -20,7 +21,7 @@ class AICacheService {
     return question
       .toLowerCase()
       .trim()
-      .replace(/[?.,!;:~`'"“”‘’()[\]{}]+/g, '')
+      .replace(/[?.,!;:~`'"â€œâ€â€˜â€™()[\]{}]+/g, '')
       .replace(/\s+/g, ' ');
   }
 
@@ -69,7 +70,7 @@ class AICacheService {
           }
         }
       } catch (err) {
-        console.warn('[AICache] Redis lookup warning:', err.message);
+        logger.warn({ err: err.message }, '[AICache] Redis lookup warning:');
       }
     }
 
@@ -102,7 +103,7 @@ class AICacheService {
         };
       }
     } catch (err) {
-      console.warn('[AICache] DB lookup warning:', err.message);
+      logger.warn({ err: err.message }, '[AICache] DB lookup warning:');
     }
 
     this.stats.misses += 1;
@@ -133,7 +134,7 @@ class AICacheService {
       try {
         await getRedisClient().set(`aicache:${key}`, JSON.stringify(answer), 'EX', 3600);
       } catch (err) {
-        console.warn('[AICache] Redis persist warning:', err.message);
+        logger.warn({ err: err.message }, '[AICache] Redis persist warning:');
       }
     }
 
@@ -159,7 +160,7 @@ class AICacheService {
         });
       }
     } catch (err) {
-      console.warn('[AICache] DB persist warning:', err.message);
+      logger.warn({ err: err.message }, '[AICache] DB persist warning:');
     }
   }
 
@@ -180,3 +181,5 @@ class AICacheService {
 
 const aiCache = new AICacheService();
 module.exports = aiCache;
+
+

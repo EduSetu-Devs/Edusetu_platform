@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
   getMyTutorProfile,
@@ -212,7 +212,7 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
     return (
       <div className="min-h-screen bg-slate-50 py-12 flex items-center justify-center">
         <div className="text-center space-y-4">
-          <div className="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto" />
+          <div className="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full  mx-auto" />
           <p className="text-sm font-semibold text-slate-600">Loading tutor profile setup...</p>
         </div>
       </div>
@@ -220,7 +220,7 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 py-8 animate-fadeIn">
+    <div className="min-h-screen bg-slate-50 py-8 ">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         
         {onNavigateBack && (
@@ -230,7 +230,7 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
               className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl transition-colors shadow-xs"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>← Back to Teacher Dashboard</span>
+              <span>â† Back to TeacherDashboard </span>
             </button>
           </div>
         )}
@@ -238,20 +238,20 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
         {/* Header Strip */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center space-x-4">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white font-extrabold text-2xl flex items-center justify-center shadow-md">
+            <div className="w-14 h-14 rounded-2xl bg-coral text-white font-extrabold text-2xl flex items-center justify-center shadow-md">
               <GraduationCap className="w-8 h-8" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
                 <h1 className="text-2xl font-black text-slate-900">Tutor Profile & Marketplace Setup</h1>
                 {profileForm.verificationStatus === 'verified' && (
-                  <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+                  <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-charcoal text-xs font-bold border border-emerald-200">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Verified</span>
                   </span>
                 )}
                 {profileForm.verificationStatus === 'pending_verification' && (
-                  <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-xs font-bold border border-amber-200">
+                  <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-charcoal text-xs font-bold border border-amber-200">
                     <Clock className="w-3.5 h-3.5" />
                     <span>Pending Verification</span>
                   </span>
@@ -266,7 +266,7 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
           <div className="flex items-center space-x-3">
             <button
               onClick={() => onNavigate('teacher-tutor-requests')}
-              className="px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl text-xs font-bold transition-colors border border-indigo-100"
+              className="px-4 py-2 bg-charcoal hover:bg-charcoal text-white rounded-xl text-xs font-bold transition-colors border border-indigo-100"
             >
               Incoming Requests
             </button>
@@ -282,11 +282,7 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
         {/* Feedback Alert */}
         {feedback && (
           <div
-            className={`p-4 rounded-2xl text-xs font-bold flex items-center space-x-2 ${
-              feedback.type === 'success'
-                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                : 'bg-rose-50 text-rose-800 border border-rose-200'
-            }`}
+            className={`p-4rounded-2xltext-xsfont-boldflexitems-centerspace-x-2${feedback.type==='success'?'bg-emerald-50 text-charcoal border border-emerald-200':'bg-rose-50 text-charcoal border border-rose-200'}`}
           >
             {feedback.type === 'success' ? <CheckCircle2 className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
             <span>{feedback.message}</span>
@@ -309,7 +305,7 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
                 onClick={() => { setActiveTab(tab.id); setFeedback(null); }}
                 className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-2 ${
                   isActive
-                    ? 'bg-indigo-600 text-white shadow-xs'
+                    ? 'bg-charcoal text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-white'
                 }`}
               >
@@ -355,14 +351,14 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
                   onChange={(e) => setProfileForm({ ...profileForm, teachingMode: e.target.value })}
                   className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 bg-white"
                 >
-                  <option value="both">✨ Hybrid (Online & Home / Offline)</option>
-                  <option value="online">🌐 Online Classes Only</option>
-                  <option value="offline">🏡 Home / Offline Only</option>
+                  <option value="both">âœ¨ Hybrid (Online & Home / Offline)</option>
+                  <option value="online"> Online Classes Only</option>
+                  <option value="offline"> Home / Offline Only</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Standard Hourly Rate (₹ / hr)</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Standard Hourly Rate (â‚¹ / hr)</label>
                 <input
                   type="number"
                   min="0"
@@ -373,7 +369,7 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Monthly Rate (₹ / month, optional)</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Monthly Rate (â‚¹ / month, optional)</label>
                 <input
                   type="number"
                   min="0"
@@ -421,7 +417,7 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
               <button
                 type="submit"
                 disabled={isSaving}
-                className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center space-x-2 shadow-sm disabled:opacity-50"
+                className="px-6 py-2.5 bg-charcoal hover:bg-charcoal text-white rounded-xl text-xs font-bold flex items-center space-x-2 shadow-sm disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
                 <span>{isSaving ? 'Saving...' : 'Save General Info'}</span>
@@ -440,7 +436,7 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
               </div>
               <button
                 onClick={handleAddSubject}
-                className="px-3.5 py-2 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition-colors"
+                className="px-3.5 py-2 bg-charcoal text-white hover:bg-charcoal rounded-xl text-xs font-bold flex items-center space-x-1.5 transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add Subject</span>
@@ -452,7 +448,7 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
                 <p className="text-xs text-slate-500 mb-3">No subject specializations added yet.</p>
                 <button
                   onClick={handleAddSubject}
-                  className="px-4 py-2 bg-indigo-600 text-white text-xs font-bold rounded-xl"
+                  className="px-4 py-2 bg-charcoal text-white text-xs font-bold rounded-xl"
                 >
                   Add First Subject
                 </button>
@@ -465,7 +461,7 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
                       <span className="text-xs font-bold text-slate-600">Subject #{idx + 1}</span>
                       <button
                         onClick={() => handleRemoveSubject(idx)}
-                        className="text-rose-500 hover:text-rose-700 p-1"
+                        className="text-charcoal hover:text-charcoal p-1"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -504,7 +500,7 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700 mb-1">Custom Rate (₹/hr, optional)</label>
+                        <label className="block text-xs font-semibold text-slate-700 mb-1">Custom Rate (â‚¹/hr, optional)</label>
                         <input
                           type="number"
                           placeholder="Leave blank to use standard rate"
@@ -527,7 +523,7 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
               <button
                 onClick={handleSaveSubjects}
                 disabled={isSaving}
-                className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center space-x-2 shadow-sm disabled:opacity-50"
+                className="px-6 py-2.5 bg-charcoal hover:bg-charcoal text-white rounded-xl text-xs font-bold flex items-center space-x-2 shadow-sm disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
                 <span>{isSaving ? 'Saving...' : 'Save Subject Specializations'}</span>
@@ -546,7 +542,7 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
               </div>
               <button
                 onClick={handleAddAvailability}
-                className="px-3.5 py-2 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition-colors"
+                className="px-3.5 py-2 bg-charcoal text-white hover:bg-charcoal rounded-xl text-xs font-bold flex items-center space-x-1.5 transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add Time Slot</span>
@@ -558,7 +554,7 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
                 <p className="text-xs text-slate-500 mb-3">No availability slots defined.</p>
                 <button
                   onClick={handleAddAvailability}
-                  className="px-4 py-2 bg-indigo-600 text-white text-xs font-bold rounded-xl"
+                  className="px-4 py-2 bg-charcoal text-white text-xs font-bold rounded-xl"
                 >
                   Add Slot
                 </button>
@@ -632,7 +628,7 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
                             updated[idx].isSlotActive = e.target.checked;
                             setAvailabilitiesList(updated);
                           }}
-                          className="rounded border-slate-300 text-indigo-600"
+                          className="rounded border-slate-300 text-charcoal"
                         />
                         Active
                       </label>
@@ -640,7 +636,7 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
 
                     <button
                       onClick={() => handleRemoveAvailability(idx)}
-                      className="text-rose-500 hover:text-rose-700 p-1"
+                      className="text-charcoal hover:text-charcoal p-1"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -653,7 +649,7 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
               <button
                 onClick={handleSaveAvailabilities}
                 disabled={isSaving}
-                className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center space-x-2 shadow-sm disabled:opacity-50"
+                className="px-6 py-2.5 bg-charcoal hover:bg-charcoal text-white rounded-xl text-xs font-bold flex items-center space-x-2 shadow-sm disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
                 <span>{isSaving ? 'Saving...' : 'Save Availability Schedule'}</span>
@@ -673,12 +669,12 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
 
               <div>
                 {profileForm.verificationStatus === 'verified' && (
-                  <span className="px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
-                    ✓ Verified
+                  <span className="px-3 py-1.5 rounded-full bg-emerald-100 text-charcoal text-xs font-bold">
+                    âœ“ Verified
                   </span>
                 )}
                 {profileForm.verificationStatus === 'pending_verification' && (
-                  <span className="px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+                  <span className="px-3 py-1.5 rounded-full bg-amber-100 text-charcoal text-xs font-bold">
                     Pending Review
                   </span>
                 )}
@@ -688,7 +684,7 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
                   </span>
                 )}
                 {profileForm.verificationStatus === 'rejected' && (
-                  <span className="px-3 py-1.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">
+                  <span className="px-3 py-1.5 rounded-full bg-rose-100 text-charcoal text-xs font-bold">
                     Needs Correction
                   </span>
                 )}
@@ -696,7 +692,7 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
             </div>
 
             {profileForm.verificationNotes && (
-              <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-800">
+              <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-charcoal">
                 <span className="font-bold">Admin Feedback: </span>
                 {profileForm.verificationNotes}
               </div>
@@ -769,3 +765,6 @@ const TeacherTutorProfile = ({ onNavigate, onNavigateBack }) => {
 };
 
 export default TeacherTutorProfile;
+
+
+

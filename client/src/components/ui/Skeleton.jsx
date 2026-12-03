@@ -1,11 +1,11 @@
-import React from 'react';
+﻿import React from 'react';
 
 export const Skeleton = ({
   className = '',
   variant = 'rect',
   ...props
 }) => {
-  const base = 'animate-pulse bg-slate-200/80 rounded-lg';
+  const base = ' bg-slate-200/80 rounded-lg';
   const variants = {
     text: 'h-4 w-full rounded',
     circle: 'rounded-full shrink-0',
@@ -33,3 +33,6 @@ export const CardSkeleton = () => (
 );
 
 export default Skeleton;
+
+
+

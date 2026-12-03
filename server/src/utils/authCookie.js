@@ -1,4 +1,4 @@
-const crypto = require('crypto');
+﻿const crypto = require('crypto');
 
 const SESSION_COOKIE_NAME = process.env.AUTH_COOKIE_NAME || 'edusetu_session';
 const CSRF_COOKIE_NAME = process.env.CSRF_COOKIE_NAME || 'edusetu_csrf';
@@ -146,3 +146,5 @@ module.exports = {
   getCookieMaxAgeMs,
   shouldUseSecureCookie
 };
+
+

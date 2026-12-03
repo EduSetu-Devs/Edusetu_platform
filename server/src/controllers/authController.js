@@ -1,12 +1,15 @@
-const crypto = require('crypto');
+﻿const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
-const { User, StudentProfile, TeacherProfile, ParentProfile, ParentStudent, AdminProfile, EmailVerificationOTP } = require('../models');
+const { User, StudentProfile, TeacherProfile, ParentProfile, AdminProfile, EmailVerificationOTP } = require('../models');
 const { sequelize } = require('../config/db');
 const { generateToken } = require('../utils/tokenHandler');
 const { successResponse, errorResponse } = require('../utils/responseHandler');
 const { setAuthCookies, clearAuthCookies, refreshCsrfCookie } = require('../utils/authCookie');
-const emailService = require('../services/emailService');
+const { issueRegistrationOtp } = require('../services/registrationOtpService');
+const { createRegistrationProfiles } = require('../services/registrationProfileService');
+const { authenticatePasswordLogin } = require('../services/passwordLoginService');
+const logger = require('../utils/logger');
 
 const JWT_SECRET = process.env.JWT_SECRET || (process.env.NODE_ENV !== 'production' ? 'edusetu_dev_jwt_secret_key_2026' : undefined);
 if (!JWT_SECRET && process.env.NODE_ENV === 'production') {
@@ -15,7 +18,6 @@ if (!JWT_SECRET && process.env.NODE_ENV === 'production') {
 
 const ALLOWED_ROLES = ['student', 'teacher', 'parent'];
 const OTP_HASH_SECRET = process.env.OTP_HASH_SECRET || JWT_SECRET;
-const DUMMY_PASSWORD_HASH = '$2b$10$ZrtdDfB348Y/x5IzF4JNIuDQcOuOkYQdLhjW9q6u8.X0YQsK849cq';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const hashOtp = (normalizedEmail, otp) =>
@@ -39,66 +41,9 @@ const completeLogin = (res, user, token, message, statusCode = 200) => {
   return successResponse(res, statusCode, message, authSuccessData(user, token));
 };
 
-const buildRegistrationPayload = (body, normalizedEmail, userRole, hashedPassword, acceptedAt) => {
-  const payload = {
-    name: typeof body.name === 'string' ? body.name.trim() : '',
-    email: normalizedEmail,
-    password: hashedPassword,
-    role: userRole,
-    phone: typeof body.phone === 'string' ? body.phone.trim() : '',
-    profileImage: typeof body.profileImage === 'string' ? body.profileImage : '',
-    className: typeof body.className === 'string' ? body.className.trim() : '',
-    section: typeof body.section === 'string' ? body.section.trim() : '',
-    rollNumber: typeof body.rollNumber === 'string' ? body.rollNumber.trim() : '',
-    department: typeof body.department === 'string' ? body.department.trim() : '',
-    designation: typeof body.designation === 'string' ? body.designation.trim() : '',
-    subjects: Array.isArray(body.subjects) ? body.subjects.slice(0, 20) : [],
-    qualification: typeof body.qualification === 'string' ? body.qualification.trim() : '',
-    experience: typeof body.experience === 'string' ? body.experience.trim() : '',
-    relationship: typeof body.relationship === 'string' ? body.relationship.trim() : '',
-    occupation: typeof body.occupation === 'string' ? body.occupation.trim() : '',
-    address: typeof body.address === 'string' ? body.address.trim() : '',
-    studentId: body.studentId ? String(body.studentId).trim() : '',
-    studentIds: Array.isArray(body.studentIds) ? body.studentIds.slice(0, 10).map(String) : [],
-    termsAcceptedAt: acceptedAt,
-    privacyAcceptedAt: acceptedAt
-  };
-
-  return payload;
-};
-
 /**
  * Helper to generate a clean unique studentId (e.g. STU0012608)
  */
-const generateStudentId = (userId) => {
-  const timestampPart = Date.now().toString().slice(-4);
-  return `STU${String(userId || '').padStart(3, '0')}${timestampPart}`;
-};
-
-/**
- * Helper to generate a clean unique teacherId (e.g. TCH0012608)
- */
-const generateTeacherId = (userId) => {
-  const timestampPart = Date.now().toString().slice(-4);
-  return `TCH${String(userId || '').padStart(3, '0')}${timestampPart}`;
-};
-
-/**
- * Helper to generate a clean unique parentId (e.g. PAR0012608)
- */
-const generateParentId = (userId) => {
-  const timestampPart = Date.now().toString().slice(-4);
-  return `PAR${String(userId || '').padStart(3, '0')}${timestampPart}`;
-};
-
-/**
- * Helper to generate a clean unique adminId (e.g. ADM0012608)
- */
-const generateAdminId = (userId) => {
-  const timestampPart = Date.now().toString().slice(-4);
-  return `ADM${String(userId || '').padStart(3, '0')}${timestampPart}`;
-};
-
 /**
  * Register a new user
  * @route POST /api/auth/register
@@ -189,93 +134,13 @@ const register = async (req, res) => {
       { transaction }
     );
 
-    // 7. Role-Specific Profile Creation
-    let studentProfileData = null;
-    let teacherProfileData = null;
-    let parentProfileData = null;
-    let adminProfileData = null;
-
-    if (userRole === 'student') {
-      const generatedId = generateStudentId(newUser.id);
-      const studentProfile = await StudentProfile.create(
-        {
-          userId: newUser.id,
-          studentId: generatedId,
-          className: className || '',
-          section: section || '',
-          rollNumber: rollNumber || ''
-        },
-        { transaction }
-      );
-      studentProfileData = studentProfile.toJSON();
-    } else if (userRole === 'teacher') {
-      const generatedId = generateTeacherId(newUser.id);
-      const teacherProfile = await TeacherProfile.create(
-        {
-          userId: newUser.id,
-          teacherId: generatedId,
-          department: department || '',
-          designation: designation || '',
-          subjects: Array.isArray(subjects) ? subjects : subjects ? [subjects] : [],
-          className: className || '',
-          section: section || '',
-          phone: phone ? phone.trim() : '',
-          qualification: qualification || '',
-          experience: experience || ''
-        },
-        { transaction }
-      );
-      teacherProfileData = teacherProfile.toJSON();
-    } else if (userRole === 'parent') {
-      const generatedId = generateParentId(newUser.id);
-      const parentProfile = await ParentProfile.create(
-        {
-          userId: newUser.id,
-          parentId: generatedId,
-          phone: phone ? phone.trim() : '',
-          relationship: relationship || 'Parent',
-          occupation: occupation || '',
-          address: address || ''
-        },
-        { transaction }
-      );
-      parentProfileData = parentProfile.toJSON();
-
-      // Optional Child Mapping at Registration
-      const rawChildren = studentIds || (studentId ? [studentId] : []);
-      if (Array.isArray(rawChildren) && rawChildren.length > 0) {
-        for (const childIdent of rawChildren) {
-          const isNum = !isNaN(Number(childIdent));
-          const childWhere = isNum
-            ? { id: Number(childIdent) }
-            : { studentId: String(childIdent) };
-
-          const childProfile = await StudentProfile.findOne({ where: childWhere, transaction });
-          if (childProfile) {
-            await ParentStudent.create(
-              {
-                parentProfileId: parentProfile.id,
-                studentProfileId: childProfile.id,
-                relationship: relationship || 'Child'
-              },
-              { transaction }
-            );
-          }
-        }
-      }
-    } else if (userRole === 'admin') {
-      const generatedId = generateAdminId(newUser.id);
-      const adminProfile = await AdminProfile.create(
-        {
-          userId: newUser.id,
-          adminId: generatedId,
-          designation: designation || 'System Administrator',
-          department: department || 'Administration'
-        },
-        { transaction }
-      );
-      adminProfileData = adminProfile.toJSON();
-    }
+    // 7. Role-specific profile creation. Public registration deliberately does
+    // not link parent-supplied child identifiers.
+    const { studentProfileData, teacherProfileData, parentProfileData, adminProfileData } = await createRegistrationProfiles({
+      user: newUser,
+      payload: { className, section, rollNumber, department, designation, subjects, phone, qualification, experience, relationship, occupation, address, studentId, studentIds },
+      transaction
+    });
 
     // Commit database transaction
     await transaction.commit();
@@ -304,7 +169,7 @@ const register = async (req, res) => {
     if (transaction && !transaction.finished) {
       await transaction.rollback();
     }
-    console.error('[Auth Register Error]:', error.message);
+    logger.error({ err: error.message }, '[Auth Register Error]:');
     if (error.name === 'SequelizeValidationError') {
       return errorResponse(res, 400, error.errors[0]?.message || 'Validation error');
     }
@@ -321,69 +186,12 @@ const register = async (req, res) => {
  */
 const login = async (req, res) => {
   try {
-    const { email, password } = req.body;
-
-    // 1. Validate request body presence
-    if (!email || !password) {
-      return errorResponse(res, 400, 'Email and password are both required');
-    }
-
-    const normalizedEmail = email.trim().toLowerCase();
-
-    // 2. Lookup user by email (include StudentProfile, TeacherProfile, or ParentProfile)
-    const user = await User.findOne({
-      where: { email: normalizedEmail },
-      include: [
-        {
-          model: StudentProfile,
-          as: 'studentProfile',
-          required: false
-        },
-        {
-          model: TeacherProfile,
-          as: 'teacherProfile',
-          required: false
-        },
-        {
-          model: ParentProfile,
-          as: 'parentProfile',
-          required: false
-        }
-      ]
-    });
-
-    // Generic error message for security (prevent user enumeration)
-    const invalidCredentialsMessage = 'Invalid email or password';
-
-    if (!user) {
-      // Perform a dummy bcrypt comparison to keep response timing similar for unknown emails.
-      await bcrypt.compare(password, DUMMY_PASSWORD_HASH);
-      return errorResponse(res, 401, invalidCredentialsMessage);
-    }
-
-    // 3. Verify password hash using bcrypt
-    const isPasswordMatch = await user.comparePassword(password);
-    if (!isPasswordMatch) {
-      return errorResponse(res, 401, invalidCredentialsMessage);
-    }
-
-    // 4. Check if account is active
-    if (!user.isActive) {
-      return errorResponse(res, 401, 'Your account has been deactivated. Please contact support.');
-    }
-
-    // Administrators must pass the separate admin verification flow.
-    if (user.role === 'admin') {
-      return errorResponse(res, 403, 'Administrator login requires the protected admin portal.');
-    }
-
-    // 5. Generate JWT token and set the HttpOnly session cookie
+    const user = await authenticatePasswordLogin(req.body);
     const token = generateToken(user);
-
     return completeLogin(res, user.toJSON(), token, 'Login successful');
-
   } catch (error) {
-    console.error('[Auth Login Error]:', error.message);
+    logger.error({ err: error.message }, '[Auth Login Error]:');
+    if (error.statusCode) return errorResponse(res, error.statusCode, error.message);
     return errorResponse(res, 500, 'An error occurred during login. Please try again later.');
   }
 };
@@ -428,7 +236,7 @@ const getCurrentUser = async (req, res) => {
 
     return successResponse(res, 200, 'Current user profile retrieved', fullUser ? fullUser.toJSON() : req.user.toJSON());
   } catch (error) {
-    console.error('[Auth Me Error]:', error.message);
+    logger.error({ err: error.message }, '[Auth Me Error]:');
     return errorResponse(res, 500, 'Failed to retrieve user profile');
   }
 };
@@ -448,7 +256,7 @@ const verifyAdminPassword = async (req, res) => {
 
     const expectedSecret = process.env.ADMIN_VERIFICATION_PASSWORD || (process.env.DEMO_MODE === 'true' ? 'EduSetu@AdminPass2026!' : null);
     if (!expectedSecret) {
-      console.error('[Admin Verification] ADMIN_VERIFICATION_PASSWORD is not configured; refusing verification.');
+      logger.error('[Admin Verification] ADMIN_VERIFICATION_PASSWORD is not configured; refusing verification.');
       return errorResponse(res, 503, 'Administrator verification is not configured. Contact the system owner.');
     }
 
@@ -479,7 +287,7 @@ const verifyAdminPassword = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Admin Verification Error]:', error.message);
+    logger.error({ err: error.message }, '[Admin Verification Error]:');
     return errorResponse(res, 500, 'Verification error. Please try again.');
   }
 };
@@ -555,7 +363,7 @@ const adminLogin = async (req, res) => {
     return completeLogin(res, user.toJSON(), token, 'Admin login successful');
 
   } catch (error) {
-    console.error('[Admin Login Error]:', error.message);
+    logger.error({ err: error.message }, '[Admin Login Error]:');
     return errorResponse(res, 500, 'An error occurred during admin login. Please try again later.');
   }
 };
@@ -566,88 +374,12 @@ const adminLogin = async (req, res) => {
  */
 const sendRegistrationOtp = async (req, res) => {
   try {
-    const { name, email, password, role, acceptedTerms, acceptedPrivacy } = req.body;
-
-    if (!name || typeof name !== 'string' || name.trim().length < 2) {
-      return errorResponse(res, 400, 'Name is required and must be at least 2 characters long');
-    }
-    if (!email || typeof email !== 'string' || !EMAIL_REGEX.test(email.trim())) {
-      return errorResponse(res, 400, 'A valid email address is required');
-    }
-    const normalizedEmail = email.trim().toLowerCase();
-
-    if (!password || typeof password !== 'string' || password.length < 8) {
-      return errorResponse(res, 400, 'Password is required and must be at least 8 characters long');
-    }
-    if (acceptedTerms !== true || acceptedPrivacy !== true) {
-      return errorResponse(res, 400, 'You must accept the Terms of Service and Privacy Policy to create an account');
-    }
-    const userRole = role ? role.toLowerCase().trim() : 'student';
-    if (!ALLOWED_ROLES.includes(userRole)) {
-      return errorResponse(res, 400, `Invalid role '${role}'. Allowed roles are: ${ALLOWED_ROLES.join(', ')}`);
-    }
-
-    const existingUser = await User.findOne({ where: { email: normalizedEmail } });
-    if (existingUser) {
-      return errorResponse(res, 409, 'An account with this email address already exists');
-    }
-
-    // Cooldown per email in addition to the IP-based rate limiter to prevent email bombing.
-    const previousOtp = await EmailVerificationOTP.findOne({
-      where: { email: normalizedEmail, verified: false },
-      order: [['createdAt', 'DESC']]
-    });
-    if (previousOtp) {
-      const elapsedMs = Date.now() - new Date(previousOtp.createdAt).getTime();
-      const cooldownMs = 60 * 1000;
-      if (elapsedMs >= 0 && elapsedMs < cooldownMs) {
-        const retryAfterSeconds = Math.ceil((cooldownMs - elapsedMs) / 1000);
-        res.setHeader('Retry-After', String(retryAfterSeconds));
-        return errorResponse(res, 429, `Please wait ${retryAfterSeconds} seconds before requesting another OTP`);
-      }
-    }
-
-    // Generate cryptographically secure 6-digit OTP
-    const otp = String(crypto.randomInt(100000, 1000000));
-    const otpHash = hashOtp(normalizedEmail, otp);
-    const expiresAt = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes expiry
-
-    // Delete any previous unverified OTPs for this email
-    await EmailVerificationOTP.destroy({ where: { email: normalizedEmail, verified: false } });
-
-    // Pre-hash password before saving into temporary verification payload so cleartext password is never stored
-    const hashedPassword = await bcrypt.hash(password, 10);
-    const acceptedAt = new Date().toISOString();
-    const sanitizedPayload = buildRegistrationPayload(req.body, normalizedEmail, userRole, hashedPassword, acceptedAt);
-
-    const otpRecord = await EmailVerificationOTP.create({
-      email: normalizedEmail,
-      otp: otpHash,
-      payload: JSON.stringify(sanitizedPayload),
-      expiresAt,
-      verified: false,
-      attempts: 0
-    });
-
-    let sendResult;
-    try {
-      sendResult = await emailService.sendOtpEmail(normalizedEmail, otp, name.trim());
-    } catch (sendError) {
-      await EmailVerificationOTP.destroy({ where: { id: otpRecord.id } });
-      throw sendError;
-    }
-
-    const isDev = process.env.NODE_ENV !== 'production' && Boolean(sendResult?.devMode);
-
-    return successResponse(res, 200, isDev
-      ? `OTP code generated! (Dev Mode: ${otp})`
-      : 'OTP sent successfully to your email address', {
-      email: normalizedEmail,
-      expiresInMinutes: 10,
-      devOtp: isDev ? otp : undefined
-    });
+    const result = await issueRegistrationOtp(req.body, { otpHashSecret: OTP_HASH_SECRET });
+    return successResponse(res, 200, result.message, result.data);
   } catch (error) {
-    console.error('[Send Registration OTP Error]:', error.message);
+    logger.error({ err: error.message }, '[Send Registration OTP Error]:');
+    if (error.retryAfterSeconds) res.setHeader('Retry-After', String(error.retryAfterSeconds));
+    if (error.statusCode) return errorResponse(res, error.statusCode, error.message);
     return errorResponse(res, 500, 'Failed to send verification OTP. Please try again.');
   }
 };
@@ -783,75 +515,12 @@ const verifyAndRegisterOtp = async (req, res) => {
       { transaction }
     );
 
-    let studentProfileData = null;
-    let teacherProfileData = null;
-    let parentProfileData = null;
-
-    if (userRole === 'student') {
-      const generatedId = generateStudentId(newUser.id);
-      const studentProfile = await StudentProfile.create(
-        {
-          userId: newUser.id,
-          studentId: generatedId,
-          className: className || '',
-          section: section || '',
-          rollNumber: rollNumber || ''
-        },
-        { transaction }
-      );
-      studentProfileData = studentProfile.toJSON();
-    } else if (userRole === 'teacher') {
-      const generatedId = generateTeacherId(newUser.id);
-      const teacherProfile = await TeacherProfile.create(
-        {
-          userId: newUser.id,
-          teacherId: generatedId,
-          department: department || '',
-          designation: designation || '',
-          subjects: Array.isArray(subjects) ? subjects : subjects ? [subjects] : [],
-          className: className || '',
-          section: section || '',
-          phone: phone ? phone.trim() : '',
-          qualification: qualification || '',
-          experience: experience || ''
-        },
-        { transaction }
-      );
-      teacherProfileData = teacherProfile.toJSON();
-    } else if (userRole === 'parent') {
-      const generatedId = generateParentId(newUser.id);
-      const parentProfile = await ParentProfile.create(
-        {
-          userId: newUser.id,
-          parentId: generatedId,
-          phone: phone ? phone.trim() : '',
-          relationship: relationship || 'Parent',
-          occupation: occupation || '',
-          address: address || ''
-        },
-        { transaction }
-      );
-      parentProfileData = parentProfile.toJSON();
-
-      const rawChildren = studentIds || (studentId ? [studentId] : []);
-      if (Array.isArray(rawChildren) && rawChildren.length > 0) {
-        for (const childIdent of rawChildren) {
-          const isNum = !isNaN(Number(childIdent));
-          const childWhere = isNum ? { id: Number(childIdent) } : { studentId: String(childIdent) };
-          const childProfile = await StudentProfile.findOne({ where: childWhere, transaction });
-          if (childProfile) {
-            await ParentStudent.create(
-              {
-                parentProfileId: parentProfile.id,
-                studentProfileId: childProfile.id,
-                relationship: relationship || 'Child'
-              },
-              { transaction }
-            );
-          }
-        }
-      }
-    }
+    const { studentProfileData, teacherProfileData, parentProfileData } = await createRegistrationProfiles({
+      user: newUser,
+      payload,
+      transaction,
+      allowParentStudentLinks: true
+    });
 
     await transaction.commit();
 
@@ -866,7 +535,7 @@ const verifyAndRegisterOtp = async (req, res) => {
     if (transaction && !transaction.finished) {
       await transaction.rollback();
     }
-    console.error('[Verify & Register OTP Error]:', error.message);
+    logger.error({ err: error.message }, '[Verify & Register OTP Error]:');
     return errorResponse(res, 500, 'An error occurred during account verification. Please try again.');
   }
 };
@@ -907,7 +576,7 @@ const firebaseLogin = async (req, res) => {
   try {
     decodedToken = await firebaseAuthService.verifyIdToken(idToken);
   } catch (err) {
-    console.error('[Firebase Login Error]:', err.message);
+    logger.error({ err: err.message }, '[Firebase Login Error]:');
     return errorResponse(res, 401, 'Invalid or expired Firebase token');
   }
 
@@ -964,43 +633,11 @@ const firebaseLogin = async (req, res) => {
       { transaction }
     );
 
-    let studentProfileData = null;
-    let teacherProfileData = null;
-    let parentProfileData = null;
-
-    if (userRole === 'student') {
-      const studentId = `STU${Date.now()}`;
-      studentProfileData = await StudentProfile.create(
-        {
-          userId: newUser.id,
-          studentId,
-          className: '',
-          section: '',
-          rollNumber: ''
-        },
-        { transaction }
-      );
-    } else if (userRole === 'teacher') {
-      const teacherId = `TCH${Date.now()}`;
-      teacherProfileData = await TeacherProfile.create(
-        {
-          userId: newUser.id,
-          teacherId,
-          department: '',
-          designation: 'Instructor'
-        },
-        { transaction }
-      );
-    } else if (userRole === 'parent') {
-      const parentId = `PAR${Date.now()}`;
-      parentProfileData = await ParentProfile.create(
-        {
-          userId: newUser.id,
-          parentId
-        },
-        { transaction }
-      );
-    }
+    const { studentProfileData, teacherProfileData, parentProfileData } = await createRegistrationProfiles({
+      user: newUser,
+      payload: { designation: userRole === 'teacher' ? 'Instructor' : '' },
+      transaction
+    });
 
     await transaction.commit();
 
@@ -1016,7 +653,7 @@ const firebaseLogin = async (req, res) => {
     if (transaction && !transaction.finished) {
       await transaction.rollback();
     }
-    console.error('[Firebase User Creation Error]:', createErr.message);
+    logger.error({ err: createErr.message }, '[Firebase User Creation Error]:');
     return errorResponse(res, 500, 'Failed to complete registration with Google');
   }
 };
@@ -1033,3 +670,4 @@ module.exports = {
   verifyAndRegisterOtp,
   firebaseLogin
 };
+

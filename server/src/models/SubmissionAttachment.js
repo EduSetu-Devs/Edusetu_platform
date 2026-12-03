@@ -1,4 +1,4 @@
-const { DataTypes } = require('sequelize');
+﻿const { DataTypes } = require('sequelize');
 const { sequelize } = require('../config/db');
 
 const SubmissionAttachment = sequelize.define(
@@ -50,3 +50,5 @@ const SubmissionAttachment = sequelize.define(
 );
 
 module.exports = SubmissionAttachment;
+
+

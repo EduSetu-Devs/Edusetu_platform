@@ -1,6 +1,7 @@
-const { User, StudentProfile } = require('../models');
+﻿const { User, StudentProfile } = require('../models');
 const { successResponse, errorResponse } = require('../utils/responseHandler');
 const { getStudentAge } = require('../utils/tutorAssignmentEligibility');
+const logger = require('../utils/logger');
 
 /**
  * Helper to retrieve or lazily ensure a StudentProfile exists for the student user
@@ -59,7 +60,7 @@ const getStudentProfile = async (req, res) => {
     return successResponse(res, 200, 'Student profile retrieved successfully', combinedProfile);
 
   } catch (error) {
-    console.error('[Get Student Profile Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Student Profile Error]:');
     return errorResponse(res, 500, 'Failed to retrieve student profile');
   }
 };
@@ -153,7 +154,7 @@ const updateStudentProfile = async (req, res) => {
     return successResponse(res, 200, 'Student profile updated successfully', updatedProfile);
 
   } catch (error) {
-    console.error('[Update Student Profile Error]:', error.message);
+    logger.error({ err: error.message }, '[Update Student Profile Error]:');
     if (error.name === 'SequelizeValidationError') {
       return errorResponse(res, 400, error.errors[0]?.message || 'Validation error');
     }
@@ -202,7 +203,7 @@ const getStudentDashboard = async (req, res) => {
     return successResponse(res, 200, 'Student dashboard loaded successfully', dashboardData);
 
   } catch (error) {
-    console.error('[Student Dashboard Error]:', error.message);
+    logger.error({ err: error.message }, '[Student Dashboard Error]:');
     return errorResponse(res, 500, 'Failed to load student dashboard');
   }
 };
@@ -212,3 +213,5 @@ module.exports = {
   updateStudentProfile,
   getStudentDashboard
 };
+
+

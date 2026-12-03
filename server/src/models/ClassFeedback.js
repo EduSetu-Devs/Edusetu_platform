@@ -1,4 +1,4 @@
-const { DataTypes } = require('sequelize');
+﻿const { DataTypes } = require('sequelize');
 const { sequelize } = require('../config/db');
 
 const ClassFeedback = sequelize.define('ClassFeedback', {
@@ -16,3 +16,5 @@ const ClassFeedback = sequelize.define('ClassFeedback', {
 });
 
 module.exports = ClassFeedback;
+
+

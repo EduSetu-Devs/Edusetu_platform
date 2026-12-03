@@ -1,4 +1,4 @@
-const crypto = require('crypto');
+﻿const crypto = require('crypto');
 const { Op } = require('sequelize');
 const {
   sequelize,
@@ -654,3 +654,4 @@ module.exports = {
   rescheduleBooking,
   cancelBooking
 };
+

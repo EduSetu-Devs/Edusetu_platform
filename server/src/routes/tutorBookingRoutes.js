@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const authMiddleware = require('../middleware/authMiddleware');
 const { authorizeRoles } = require('../middleware/roleMiddleware');
 const {
@@ -32,3 +32,4 @@ router.patch('/bookings/:bookingId/cancel', authorizeRoles('student', 'parent', 
 router.post('/bookings/:bookingId/reports', authorizeRoles('student', 'parent', 'teacher'), createBookingReport);
 
 module.exports = router;
+

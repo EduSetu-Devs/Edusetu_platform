@@ -1,11 +1,11 @@
-const path = require('path');
+﻿const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 const http = require('http');
 const fs = require('fs');
 const jwt = require('jsonwebtoken');
 
 console.log('================================================================');
-console.log('🛡️ Running EduSetu Complete Admin Authentication & RBAC Test Suite');
+console.log('ðŸ›¡ï¸ Running EduSetu Complete Admin Authentication & RBAC Test Suite');
 console.log('================================================================\n');
 
 let totalTests = 0;
@@ -14,10 +14,10 @@ let passedTests = 0;
 function assert(condition, name, details = '') {
   totalTests++;
   if (condition) {
-    console.log(`✅ PASS [${totalTests}]: ${name}`);
+    console.log(`âœ… PASS [${totalTests}]: ${name}`);
     passedTests++;
   } else {
-    console.error(`❌ FAIL [${totalTests}]: ${name} ${details}`);
+    console.error(`âŒ FAIL [${totalTests}]: ${name} ${details}`);
     process.exitCode = 1;
   }
 }
@@ -337,7 +337,7 @@ async function runTests() {
     assert(resNotifs.status === 200, '36. Existing notifications continue to work');
 
     console.log(`\n================================================================`);
-    console.log(`🎉 Complete Admin Auth Flow Summary: ${passedTests}/${totalTests} Tests Passed!`);
+    console.log(`ðŸŽ‰ Complete Admin Auth Flow Summary: ${passedTests}/${totalTests} Tests Passed!`);
     console.log(`================================================================\n`);
 
   } catch (error) {
@@ -347,3 +347,5 @@ async function runTests() {
 }
 
 runTests();
+
+

@@ -1,8 +1,9 @@
-let admin = null;
+const logger = require('../utils/logger');
+﻿let admin = null;
 try {
   admin = require('firebase-admin');
 } catch (err) {
-  console.warn('[Firebase] firebase-admin package not available');
+  logger.warn('[Firebase] firebase-admin package not available');
 }
 
 let isInitialized = false;
@@ -21,10 +22,10 @@ const initFirebase = () => {
         projectId
       });
       isInitialized = true;
-      console.log('[Firebase] Admin SDK initialized via FIREBASE_SERVICE_ACCOUNT');
+      logger.info('[Firebase] Admin SDK initialized via FIREBASE_SERVICE_ACCOUNT');
       return;
     } catch (err) {
-      console.warn('[Firebase] Failed to parse FIREBASE_SERVICE_ACCOUNT:', err.message);
+      logger.warn({ err: err.message }, '[Firebase] Failed to parse FIREBASE_SERVICE_ACCOUNT:');
     }
   }
 
@@ -34,9 +35,9 @@ const initFirebase = () => {
       projectId
     });
     isInitialized = true;
-    console.log('[Firebase] Admin SDK initialized with projectId:', projectId);
+    logger.info({ err: projectId }, '[Firebase] Admin SDK initialized with projectId:');
   } catch (err) {
-    console.warn('[Firebase] Default initialization note:', err.message);
+    logger.warn({ err: err.message }, '[Firebase] Default initialization note:');
   }
 };
 
@@ -53,3 +54,5 @@ module.exports = {
   verifyIdToken,
   admin
 };
+
+

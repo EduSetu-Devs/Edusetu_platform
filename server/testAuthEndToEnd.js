@@ -1,7 +1,7 @@
-const http = require('http');
+﻿const http = require('http');
 
 console.log('====================================================');
-console.log('🧪 Running EduSetu Step 3 End-to-End API Test Suite');
+console.log('ðŸ§ª Running EduSetu Step 3 End- API Test Suite');
 console.log('====================================================\n');
 
 let totalTests = 0;
@@ -10,10 +10,10 @@ let passedTests = 0;
 function assert(condition, name, details = '') {
   totalTests++;
   if (condition) {
-    console.log(`✅ PASS [${totalTests}]: ${name}`);
+    console.log(`âœ… PASS [${totalTests}]: ${name}`);
     passedTests++;
   } else {
-    console.error(`❌ FAIL [${totalTests}]: ${name} ${details}`);
+    console.error(`âŒ FAIL [${totalTests}]: ${name} ${details}`);
     process.exitCode = 1;
   }
 }
@@ -337,7 +337,7 @@ async function runE2ETests() {
     assert(res18.status === 403 && res18.data.success === false, '18. Student denied on teacher route (HTTP 403 Forbidden)');
 
     console.log(`\n====================================================`);
-    console.log(`🎉 End-to-End API Test Summary: ${passedTests}/${totalTests} Tests Passed!`);
+    console.log(`ðŸŽ‰ End- API Test Summary: ${passedTests}/${totalTests} Tests Passed!`);
     console.log(`====================================================\n`);
 
   } catch (error) {
@@ -347,3 +347,4 @@ async function runE2ETests() {
 }
 
 runE2ETests();
+

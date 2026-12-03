@@ -1,4 +1,4 @@
-const path = require('path');
+﻿const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 const http = require('http');
 const {
@@ -17,7 +17,7 @@ const {
 } = require('./src/models');
 
 console.log('================================================================');
-console.log('🔔 Running EduSetu Step 7B Notification System Test Suite');
+console.log('ðŸ”” Running EduSetu Step 7B Notification System Test Suite');
 console.log('================================================================\n');
 
 let totalTests = 0;
@@ -26,10 +26,10 @@ let passedTests = 0;
 function assert(condition, name, details = '') {
   totalTests++;
   if (condition) {
-    console.log(`✅ PASS [${totalTests}]: ${name}`);
+    console.log(`âœ… PASS [${totalTests}]: ${name}`);
     passedTests++;
   } else {
-    console.error(`❌ FAIL [${totalTests}]: ${name} ${details}`);
+    console.error(`âŒ FAIL [${totalTests}]: ${name} ${details}`);
     process.exitCode = 1;
   }
 }
@@ -409,7 +409,7 @@ async function runNotificationTests() {
     assert(resParentANotifs4.data.data.notifications[0].password === undefined, '44. Passwords and secrets NOT exposed');
 
     console.log(`\n================================================================`);
-    console.log(`🎉 Step 7B Notification System Summary: ${passedTests}/${totalTests} Tests Passed!`);
+    console.log(`ðŸŽ‰ Step 7B Notification System Summary: ${passedTests}/${totalTests} Tests Passed!`);
     console.log(`================================================================\n`);
 
   } catch (error) {
@@ -419,3 +419,5 @@ async function runNotificationTests() {
 }
 
 runNotificationTests();
+
+

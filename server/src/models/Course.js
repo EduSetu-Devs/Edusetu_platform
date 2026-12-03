@@ -1,4 +1,4 @@
-const { DataTypes } = require('sequelize');
+﻿const { DataTypes } = require('sequelize');
 const { sequelize } = require('../config/db');
 
 /**
@@ -69,7 +69,7 @@ const Course = sequelize.define(
     schedule: {
       type: DataTypes.STRING(150),
       allowNull: true,
-      defaultValue: 'Mon, Wed, Fri · 5:00 PM'
+      defaultValue: 'Mon, Wed, Fri Â· 5:00 PM'
     },
     status: {
       type: DataTypes.ENUM('active', 'upcoming', 'archived'),
@@ -89,3 +89,5 @@ const Course = sequelize.define(
 );
 
 module.exports = Course;
+
+

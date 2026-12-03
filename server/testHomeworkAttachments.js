@@ -1,4 +1,4 @@
-require('dotenv').config({ path: require('path').join(__dirname, '.env') });
+﻿require('dotenv').config({ path: require('path').join(__dirname, '.env') });
 
 const assert = require('assert');
 const path = require('path');
@@ -169,3 +169,5 @@ run().catch((error) => {
   console.error(`Attachment test failed: ${error.message}`);
   process.exitCode = 1;
 });
+
+

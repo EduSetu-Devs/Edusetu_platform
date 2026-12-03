@@ -1,4 +1,4 @@
-const { sequelize, getDBStatus } = require('../config/db');
+﻿const { sequelize, getDBStatus } = require('../config/db');
 const User = require('../models/User');
 const { successResponse, errorResponse } = require('../utils/responseHandler');
 
@@ -79,3 +79,5 @@ module.exports = {
   testDatabaseConnection,
   testUserSchema
 };
+
+

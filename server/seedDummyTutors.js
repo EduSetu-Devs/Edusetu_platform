@@ -1,4 +1,4 @@
-const path = require('path');
+﻿const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 const { sequelize, User, TutorProfile, TutorSubject, TutorAvailability } = require('./src/models');
 
@@ -55,3 +55,5 @@ const tutors = [
   await sequelize.close();
   console.log('Done');
 })();
+
+

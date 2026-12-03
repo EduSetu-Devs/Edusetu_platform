@@ -1,4 +1,4 @@
-import apiClient from './api';
+﻿import apiClient from './api';
 
 /**
  * Fetch all available courses with optional search/filter
@@ -120,3 +120,5 @@ export const getAdminCoursesOverview = async () => {
     };
   }
 };
+
+

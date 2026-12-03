@@ -1,4 +1,4 @@
-const { DataTypes } = require('sequelize');
+﻿const { DataTypes } = require('sequelize');
 const { sequelize } = require('../config/db');
 
 const AIChatHistory = sequelize.define('AIChatHistory', {
@@ -14,3 +14,5 @@ const AIChatHistory = sequelize.define('AIChatHistory', {
 });
 
 module.exports = AIChatHistory;
+
+

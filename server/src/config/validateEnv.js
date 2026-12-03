@@ -1,17 +1,17 @@
-const MIN_JWT_SECRET_LENGTH = 32;
+const logger = require('../utils/logger');
+﻿const MIN_JWT_SECRET_LENGTH = 32;
 const MIN_ADMIN_SECRET_LENGTH = 12;
 
 const collectProductionErrors = () => {
   const errors = [];
-  // For demo/development deployments, bypass hard crash and allow defaults
-  if (process.env.DEMO_MODE === 'true' || process.env.ALLOW_DEMO_ENV === 'true') {
-    console.log('[Config] DEMO_MODE is active. Strict production secret checks are bypassed.');
-    return [];
-  }
-
   const isProduction = process.env.NODE_ENV === 'production';
 
-  if (!isProduction) return errors;
+  if (!isProduction) {
+    if (process.env.DEMO_MODE === 'true' || process.env.ALLOW_DEMO_ENV === 'true') {
+      logger.info('[Config] DEMO_MODE is active in non-production.');
+    }
+    return errors;
+  }
 
   const jwtSecret = process.env.JWT_SECRET || '';
   if (!jwtSecret) {
@@ -44,7 +44,7 @@ const collectProductionErrors = () => {
 
   if (process.env.AUTH_COOKIE_SAMESITE === 'none' && process.env.AUTH_COOKIE_SECURE !== 'true') {
     // The cookie helper forces Secure for SameSite=None, but make the deployment intent explicit.
-    console.warn('[Config] SameSite=None cookies require HTTPS; Secure will be forced.');
+    logger.warn('[Config] SameSite=None cookies require HTTPS; Secure will be forced.');
   }
 
   if (process.env.ALLOW_UNVERIFIED_REGISTRATION === 'true') {
@@ -63,12 +63,14 @@ const validateEnvironment = () => {
   const errors = collectProductionErrors();
 
   if (errors.length > 0) {
-    console.error('====================================================');
-    console.error('[Config] Refusing to start: insecure production configuration');
-    for (const error of errors) console.error(`  - ${error}`);
-    console.error('====================================================');
+    logger.error('====================================================');
+    logger.error('[Config] Refusing to start: insecure production configuration');
+    for (const error of errors) logger.error(`  - ${error}`);
+    logger.error('====================================================');
     process.exit(1);
   }
 };
 
 module.exports = { validateEnvironment };
+
+

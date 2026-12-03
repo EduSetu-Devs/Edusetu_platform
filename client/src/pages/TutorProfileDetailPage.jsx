@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+﻿import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
   getTutorById,
@@ -228,7 +228,7 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
     return (
       <div className="min-h-screen bg-slate-50 py-12 flex items-center justify-center">
         <div className="text-center space-y-4">
-          <div className="w-12 h-12 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto" />
+          <div className="w-12 h-12 border-4 border-emerald-600 border-t-transparent rounded-full  mx-auto" />
           <p className="text-sm font-semibold text-slate-600">Loading tutor profile...</p>
         </div>
       </div>
@@ -260,7 +260,7 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
         {/* Navigation / Back Bar */}
         <button
           onClick={() => (onBack ? onBack() : onNavigate('find-tutors'))}
-          className="inline-flex items-center space-x-2 text-xs font-bold text-slate-600 hover:text-emerald-700 bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-2xs transition-colors"
+          className="inline-flex items-center space-x-2 text-xs font-bold text-slate-600 hover:text-charcoal bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-2xs transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Tutors List</span>
@@ -280,7 +280,7 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
                   onError={(e) => { e.currentTarget.style.display = 'none'; }}
                 />
               ) : (
-                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-tr from-emerald-600 to-indigo-600 text-white font-extrabold text-3xl sm:text-4xl flex items-center justify-center shadow-lg shadow-emerald-700/15 shrink-0">
+                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-coral text-white font-extrabold text-3xl sm:text-4xl flex items-center justify-center shadow-lg shadow-emerald-700/15 shrink-0">
                   {tutor.name?.charAt(0) || 'T'}
                 </div>
               )}
@@ -289,8 +289,8 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">{tutor.name}</h1>
                   {tutor.isVerified && (
-                    <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                    <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-emerald-50 text-charcoal text-xs font-bold border border-emerald-200">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-charcoal" />
                       <span>Verified Educator</span>
                     </span>
                   )}
@@ -306,11 +306,11 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
                     </span>
                   )}
                   <span className="flex items-center space-x-1">
-                    <Award className="w-3.5 h-3.5 text-blue-500" />
+                    <Award className="w-3.5 h-3.5 text-charcoal" />
                     <span>{tutor.experienceYears} Years Experience</span>
                   </span>
                   <span className="flex items-center space-x-1">
-                    <GraduationCap className="w-3.5 h-3.5 text-indigo-500" />
+                    <GraduationCap className="w-3.5 h-3.5 text-charcoal" />
                     <span>{tutor.totalStudentsTaught || 0}+ Students Taught</span>
                   </span>
                 </div>
@@ -322,7 +322,7 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
               <div className="text-left md:text-right">
                 <span className="text-xs text-slate-400 block font-medium">Standard Rate</span>
                 <span className="text-3xl font-black text-slate-900">
-                  {tutor.hourlyRate > 0 ? `₹${tutor.hourlyRate}` : 'Contact'}
+                  {tutor.hourlyRate > 0 ? `â‚¹${tutor.hourlyRate}` : 'Contact'}
                 </span>
                 <span className="text-xs text-slate-500 font-medium"> / hour</span>
               </div>
@@ -330,11 +330,7 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
               <div className="flex items-center space-x-2 w-full sm:w-auto">
                 <button
                   onClick={handleToggleShortlist}
-                  className={`p-3 rounded-2xl border transition-colors ${
-                    isShortlisted
-                      ? 'bg-amber-50 text-amber-600 border-amber-200'
-                      : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-                  }`}
+                  className={`p-3rounded-2xlbordertransition-colors${isShortlisted?'bg-amber-50 text-charcoal border-amber-200':'bg-whitetext-slate-600border-slate-200hover:bg-slate-50'}`}
                   title="Bookmark Tutor"
                 >
                   <Bookmark className="w-4 h-4" />
@@ -351,18 +347,13 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
                     className="flex-1 sm:flex-none px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center space-x-2"
                   >
                     <Send className="w-4 h-4" />
-                    <span>{eligibilityLoading ? 'Checking eligibility…' : 'Hire / Book Sessions'}</span>
+                    <span>{eligibilityLoading ? 'Checking eligibilityâ€¦' : 'Hire / Book Sessions'}</span>
                   </button>
                 )}
               </div>
               {isAuthenticated && ['student', 'parent'].includes(user?.role) && (
-                <p className={`mt-3 text-xs ${
-                  eligibilityError ? 'text-rose-700' :
-                  user.role === 'student' && assignmentEligibility && !assignmentEligibility.canRequest
-                    ? 'text-amber-800'
-                    : 'text-slate-500'
-                }`}>
-                  {eligibilityLoading ? 'Checking tutor request eligibility…' :
+                <p className={`mt-3text-xs${eligibilityError?'text-[#0F172A]':user.role==='student'&&assignmentEligibility&&!assignmentEligibility.canRequest?'text-[#0F172A]':'text-slate-500'}`}>
+                  {eligibilityLoading ? 'Checking tutor request eligibilityâ€¦' :
                     eligibilityError ? eligibilityError :
                     user.role === 'student'
                       ? getTutorAssignmentMessage(assignmentEligibility?.reason)
@@ -385,7 +376,7 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
             {/* About & Bio Card */}
             <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-xs space-y-4">
               <h2 className="text-lg font-bold text-slate-900 flex items-center space-x-2">
-                <BookOpen className="w-5 h-5 text-emerald-600" />
+                <BookOpen className="w-5 h-5 text-charcoal" />
                 <span>About the Educator</span>
               </h2>
               <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
@@ -416,7 +407,7 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
             {/* Subjects & Grade Specialization Card */}
             <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-xs space-y-4">
               <h2 className="text-lg font-bold text-slate-900 flex items-center space-x-2">
-                <GraduationCap className="w-5 h-5 text-indigo-600" />
+                <GraduationCap className="w-5 h-5 text-charcoal" />
                 <span>Subjects & Grade Levels</span>
               </h2>
 
@@ -432,8 +423,8 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
                       <div className="flex items-center justify-between mb-2">
                         <h4 className="text-sm font-bold text-slate-900">{sub.subjectName}</h4>
                         {sub.hourlyRate && (
-                          <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">
-                            ₹{sub.hourlyRate}/hr
+                          <span className="text-xs font-bold text-charcoal bg-emerald-100 px-2 py-0.5 rounded-md">
+                            â‚¹{sub.hourlyRate}/hr
                           </span>
                         )}
                       </div>
@@ -458,7 +449,7 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
             {/* Weekly Availability Schedule */}
             <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-xs space-y-4">
               <h2 className="text-lg font-bold text-slate-900 flex items-center space-x-2">
-                <Clock className="w-5 h-5 text-teal-600" />
+                <Clock className="w-5 h-5 text-charcoal" />
                 <span>Weekly Availability Schedule</span>
               </h2>
 
@@ -472,7 +463,7 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
                       className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs"
                     >
                       <span className="font-bold text-slate-800 capitalize flex items-center space-x-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-teal-600" />
+                        <Calendar className="w-3.5 h-3.5 text-charcoal" />
                         <span>{slot.dayOfWeek}</span>
                       </span>
                       <span className="text-slate-600 font-semibold">
@@ -489,7 +480,7 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-lg font-bold text-slate-900 flex items-center space-x-2">
-                    <Star className="w-5 h-5 fill-amber-500 text-amber-500" />
+                    <Star className="w-5 h-5 fill-amber-500 text-charcoal" />
                     <span>Verified Reviews ({tutor.reviewsCount || 0})</span>
                   </h2>
                   <p className="text-xs text-slate-500">Authentic feedback from verified students and parents</p>
@@ -528,9 +519,7 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
                           {[1, 2, 3, 4, 5].map((star) => (
                             <Star
                               key={star}
-                              className={`w-3.5 h-3.5 ${
-                                star <= rev.rating ? 'fill-amber-500 text-amber-500' : 'text-slate-200'
-                              }`}
+                              className={`w-3.5h-3.5${star<=rev.rating?'fill-amber-500text-[#0F172A]':'text-slate-200'}`}
                             />
                           ))}
                         </div>
@@ -551,7 +540,7 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
             {/* Credentials Card */}
             <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-4">
               <h3 className="text-base font-bold text-slate-900 flex items-center space-x-2">
-                <ShieldCheck className="w-5 h-5 text-emerald-600" />
+                <ShieldCheck className="w-5 h-5 text-charcoal" />
                 <span>Verification & Credentials</span>
               </h3>
 
@@ -578,29 +567,29 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
                 <div>
                   <span className="text-slate-400 block">Monthly Package (Approx)</span>
                   <span className="font-bold text-slate-800">
-                    {tutor.monthlyRate > 0 ? `₹${tutor.monthlyRate}/month` : 'Available on Request'}
+                    {tutor.monthlyRate > 0 ? `â‚¹${tutor.monthlyRate}/month` : 'Available on Request'}
                   </span>
                 </div>
               </div>
             </div>
 
             {/* EduSetu Trust Badge Card */}
-            <div className="bg-gradient-to-br from-emerald-50 via-teal-50 to-indigo-50 rounded-3xl p-6 border border-emerald-100 space-y-3">
-              <div className="flex items-center space-x-2 text-emerald-800 font-bold text-sm">
-                <Sparkles className="w-4 h-4 text-emerald-600" />
+            <div className="bg-coral rounded-3xl p-6 border border-emerald-100 space-y-3">
+              <div className="flex items-center space-x-2 text-charcoal font-bold text-sm">
+                <Sparkles className="w-4 h-4 text-charcoal" />
                 <span>EduSetu Guarantee</span>
               </div>
               <ul className="text-xs text-slate-600 space-y-2">
                 <li className="flex items-start space-x-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-charcoal shrink-0 mt-0.5" />
                   <span>Admin-verified academic qualifications</span>
                 </li>
                 <li className="flex items-start space-x-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-charcoal shrink-0 mt-0.5" />
                   <span>Integrated live classroom & learning notes</span>
                 </li>
                 <li className="flex items-start space-x-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-charcoal shrink-0 mt-0.5" />
                   <span>Direct communication with zero middleman fee</span>
                 </li>
               </ul>
@@ -613,7 +602,7 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
         {/* Request / Hire Modal */}
         {showRequestModal && (
           <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 animate-in zoom-in-95">
+            <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200  zoom-in-95">
               <div className="flex items-start justify-between pb-4 border-b border-slate-100 mb-5">
                 <div>
                   <h3 className="text-base font-bold text-slate-900">Request Tutoring Sessions</h3>
@@ -629,11 +618,7 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
 
               {requestFeedback && (
                 <div
-                  className={`p-3 rounded-xl mb-4 text-xs font-semibold ${
-                    requestFeedback.type === 'success'
-                      ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                      : 'bg-rose-50 text-rose-800 border border-rose-200'
-                  }`}
+                  className={`p-3rounded-xlmb-4text-xsfont-semibold${requestFeedback.type==='success'?'bg-emerald-50 text-charcoal border border-emerald-200':'bg-rose-50 text-charcoal border border-rose-200'}`}
                 >
                   {requestFeedback.message}
                 </div>
@@ -691,13 +676,13 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
                       onChange={(e) => setRequestForm({ ...requestForm, preferredMode: e.target.value })}
                       className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 bg-white"
                     >
-                      <option value="online">🌐 Online</option>
-                      <option value="offline">🏡 Offline / Home</option>
-                      <option value="both">✨ Hybrid</option>
+                      <option value="online"> Online</option>
+                      <option value="offline"> Offline / Home</option>
+                      <option value="both">âœ¨ Hybrid</option>
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">Budget (₹/hr)</label>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">Budget (â‚¹/hr)</label>
                     <input
                       type="number"
                       placeholder="e.g. 500"
@@ -756,7 +741,7 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
         {/* Review Modal */}
         {showReviewModal && (
           <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-in zoom-in-95">
+            <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200  zoom-in-95">
               <div className="flex items-start justify-between pb-4 border-b border-slate-100 mb-5">
                 <div>
                   <h3 className="text-base font-bold text-slate-900">Review {tutor.name}</h3>
@@ -772,11 +757,7 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
 
               {reviewFeedback && (
                 <div
-                  className={`p-3 rounded-xl mb-4 text-xs font-semibold ${
-                    reviewFeedback.type === 'success'
-                      ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                      : 'bg-rose-50 text-rose-800 border border-rose-200'
-                  }`}
+                  className={`p-3rounded-xlmb-4text-xsfont-semibold${reviewFeedback.type==='success'?'bg-emerald-50 text-charcoal border border-emerald-200':'bg-rose-50 text-charcoal border border-rose-200'}`}
                 >
                   {reviewFeedback.message}
                 </div>
@@ -811,12 +792,10 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
                         type="button"
                         key={star}
                         onClick={() => setReviewForm({ ...reviewForm, rating: star })}
-                        className="p-1 text-amber-500 focus:outline-none"
+                        className="p-1 text-charcoal focus:outline-none"
                       >
                         <Star
-                          className={`w-7 h-7 ${
-                            star <= reviewForm.rating ? 'fill-amber-500 text-amber-500' : 'text-slate-300'
-                          }`}
+                          className={`w-7h-7${star<=reviewForm.rating?'fill-amber-500text-[#0F172A]':'text-slate-300'}`}
                         />
                       </button>
                     ))}
@@ -861,3 +840,6 @@ const TutorProfileDetailPage = ({ tutorId, onNavigate, onBack }) => {
 };
 
 export default TutorProfileDetailPage;
+
+
+

@@ -1,7 +1,8 @@
-const { Op } = require('sequelize');
+﻿const { Op } = require('sequelize');
 const { User, StudentProfile, TeacherProfile, Attendance, Marks, Homework, HomeworkSubmission, Course, CourseEnrollment } = require('../models');
 const { successResponse, errorResponse } = require('../utils/responseHandler');
 const { calculatePercentage, calculateGrade } = require('../utils/gradeCalculator');
+const logger = require('../utils/logger');
 
 /**
  * Helper to retrieve teacher profile and ensure teacher exists
@@ -202,7 +203,7 @@ const getMyStudents = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Teacher Students Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Teacher Students Error]:');
     return errorResponse(res, 500, 'Failed to retrieve students list');
   }
 };
@@ -248,7 +249,7 @@ const getStudentDetails = async (req, res) => {
     return successResponse(res, 200, 'Student details retrieved successfully', safeStudent);
 
   } catch (error) {
-    console.error('[Get Student Details Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Student Details Error]:');
     return errorResponse(res, 500, 'Failed to retrieve student details');
   }
 };
@@ -302,7 +303,7 @@ const getStudentAttendanceSummary = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Teacher Student Attendance Error]:', error.message);
+    logger.error({ err: error.message }, '[Teacher Student Attendance Error]:');
     return errorResponse(res, 500, 'Failed to retrieve student attendance summary');
   }
 };
@@ -404,7 +405,7 @@ const getStudentMarksSummary = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Teacher Student Marks Error]:', error.message);
+    logger.error({ err: error.message }, '[Teacher Student Marks Error]:');
     return errorResponse(res, 500, 'Failed to retrieve student marks summary');
   }
 };
@@ -490,7 +491,7 @@ const getStudentHomeworkSummary = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Teacher Student Homework Error]:', error.message);
+    logger.error({ err: error.message }, '[Teacher Student Homework Error]:');
     return errorResponse(res, 500, 'Failed to retrieve student homework summary');
   }
 };
@@ -502,3 +503,5 @@ module.exports = {
   getStudentMarksSummary,
   getStudentHomeworkSummary
 };
+
+

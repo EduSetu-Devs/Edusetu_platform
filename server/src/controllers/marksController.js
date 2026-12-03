@@ -1,7 +1,8 @@
-const { Op } = require('sequelize');
+﻿const { Op } = require('sequelize');
 const { Marks, StudentProfile, User } = require('../models');
 const { successResponse, errorResponse } = require('../utils/responseHandler');
 const { calculatePercentage, calculateGrade } = require('../utils/gradeCalculator');
+const logger = require('../utils/logger');
 
 const ALLOWED_EXAM_TYPES = ['unit_test', 'mid_term', 'final_exam', 'assignment', 'practical', 'quiz'];
 
@@ -141,7 +142,7 @@ const getStudentMarks = async (req, res) => {
     return successResponse(res, 200, 'Marks list retrieved successfully', formattedData);
 
   } catch (error) {
-    console.error('[Get Student Marks Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Student Marks Error]:');
     return errorResponse(res, 500, 'Failed to retrieve marks');
   }
 };
@@ -170,7 +171,7 @@ const getMarksById = async (req, res) => {
     return successResponse(res, 200, 'Marks details retrieved successfully', formatMarksRecord(mark));
 
   } catch (error) {
-    console.error('[Get Marks By ID Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Marks By ID Error]:');
     return errorResponse(res, 500, 'Failed to retrieve marks details');
   }
 };
@@ -258,7 +259,7 @@ const getStudentPerformance = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Student Performance Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Student Performance Error]:');
     return errorResponse(res, 500, 'Failed to calculate academic performance');
   }
 };
@@ -268,3 +269,5 @@ module.exports = {
   getMarksById,
   getStudentPerformance
 };
+
+

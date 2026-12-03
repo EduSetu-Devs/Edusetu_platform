@@ -1,6 +1,7 @@
-const { Op } = require('sequelize');
+﻿const { Op } = require('sequelize');
 const { User, ParentProfile, StudentProfile, ParentStudent } = require('../models');
 const { successResponse, errorResponse } = require('../utils/responseHandler');
+const logger = require('../utils/logger');
 
 /**
  * Helper to retrieve parent profile for authenticated user
@@ -93,7 +94,7 @@ const getProfile = async (req, res) => {
     return successResponse(res, 200, 'Parent profile retrieved successfully', responsePayload);
 
   } catch (error) {
-    console.error('[Get Parent Profile Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Parent Profile Error]:');
     return errorResponse(res, 500, 'Failed to retrieve parent profile');
   }
 };
@@ -159,7 +160,7 @@ const updateProfile = async (req, res) => {
     return successResponse(res, 200, 'Parent profile updated successfully', responsePayload);
 
   } catch (error) {
-    console.error('[Update Parent Profile Error]:', error.message);
+    logger.error({ err: error.message }, '[Update Parent Profile Error]:');
     return errorResponse(res, 500, 'Failed to update parent profile');
   }
 };
@@ -215,7 +216,7 @@ const getChildren = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Parent Children Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Parent Children Error]:');
     return errorResponse(res, 500, 'Failed to retrieve linked children');
   }
 };
@@ -263,7 +264,7 @@ const getChildDetails = async (req, res) => {
     return successResponse(res, 200, 'Child details retrieved successfully', responsePayload);
 
   } catch (error) {
-    console.error('[Get Child Details Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Child Details Error]:');
     return errorResponse(res, 500, 'Failed to retrieve child details');
   }
 };
@@ -322,7 +323,7 @@ const linkChild = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Link Child Error]:', error.message);
+    logger.error({ err: error.message }, '[Link Child Error]:');
     return errorResponse(res, 500, 'Failed to link child');
   }
 };
@@ -335,3 +336,5 @@ module.exports = {
   linkChild,
   verifyParentOwnsStudent
 };
+
+

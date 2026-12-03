@@ -1,4 +1,4 @@
-const { Op } = require('sequelize');
+﻿const { Op } = require('sequelize');
 const {
   User,
   ParentProfile,
@@ -11,6 +11,7 @@ const {
 } = require('../models');
 const { successResponse, errorResponse } = require('../utils/responseHandler');
 const { calculatePercentage, calculateGrade } = require('../utils/gradeCalculator');
+const logger = require('../utils/logger');
 
 /**
  * Helper to retrieve parent profile for authenticated user
@@ -211,7 +212,7 @@ const getAcademicOverview = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Parent Academic Overview Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Parent Academic Overview Error]:');
     return errorResponse(res, 500, 'Failed to retrieve child academic overview');
   }
 };
@@ -276,7 +277,7 @@ const getAttendance = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Parent Child Attendance Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Parent Child Attendance Error]:');
     return errorResponse(res, 500, 'Failed to retrieve attendance summary');
   }
 };
@@ -323,7 +324,7 @@ const getAttendanceHistory = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Parent Child Attendance History Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Parent Child Attendance History Error]:');
     return errorResponse(res, 500, 'Failed to retrieve attendance history');
   }
 };
@@ -426,7 +427,7 @@ const getHomework = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Parent Child Homework Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Parent Child Homework Error]:');
     return errorResponse(res, 500, 'Failed to retrieve child homework summary');
   }
 };
@@ -515,7 +516,7 @@ const getHomeworkHistory = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Parent Child Homework History Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Parent Child Homework History Error]:');
     return errorResponse(res, 500, 'Failed to retrieve child homework history');
   }
 };
@@ -622,7 +623,7 @@ const getMarks = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Parent Child Marks Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Parent Child Marks Error]:');
     return errorResponse(res, 500, 'Failed to retrieve child marks');
   }
 };
@@ -740,7 +741,7 @@ const getResult = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Parent Child Result Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Parent Child Result Error]:');
     return errorResponse(res, 500, 'Failed to calculate child result');
   }
 };
@@ -754,3 +755,5 @@ module.exports = {
   getMarks,
   getResult
 };
+
+

@@ -1,4 +1,4 @@
-const path = require('path');
+﻿const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 const http = require('http');
 const {
@@ -13,7 +13,7 @@ const {
 } = require('./src/models');
 
 console.log('================================================================');
-console.log('💬 Running EduSetu Step 7A Teacher ↔ Parent Messaging Test Suite');
+console.log('ðŸ’¬ Running EduSetu Step 7A Teacher â†” Parent Messaging Test Suite');
 console.log('================================================================\n');
 
 let totalTests = 0;
@@ -22,10 +22,10 @@ let passedTests = 0;
 function assert(condition, name, details = '') {
   totalTests++;
   if (condition) {
-    console.log(`✅ PASS [${totalTests}]: ${name}`);
+    console.log(`âœ… PASS [${totalTests}]: ${name}`);
     passedTests++;
   } else {
-    console.error(`❌ FAIL [${totalTests}]: ${name} ${details}`);
+    console.error(`âŒ FAIL [${totalTests}]: ${name} ${details}`);
     process.exitCode = 1;
   }
 }
@@ -410,7 +410,7 @@ async function runMessagingTests() {
     assert(resTeacherConvs.data.data.conversations[0].parent.password === undefined, '56. Password NOT exposed in conversation list');
 
     console.log(`\n================================================================`);
-    console.log(`🎉 Step 7A Messaging System Summary: ${passedTests}/${totalTests} Tests Passed!`);
+    console.log(`ðŸŽ‰ Step 7A Messaging System Summary: ${passedTests}/${totalTests} Tests Passed!`);
     console.log(`================================================================\n`);
 
   } catch (error) {
@@ -420,3 +420,5 @@ async function runMessagingTests() {
 }
 
 runMessagingTests();
+
+

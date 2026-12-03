@@ -1,4 +1,4 @@
-const path = require('path');
+﻿const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 const http = require('http');
 const {
@@ -15,7 +15,7 @@ const {
 } = require('./src/models');
 
 console.log('================================================================');
-console.log('👨‍👩‍👧 Running EduSetu Step 6B Parent Academic Dashboard Test Suite');
+console.log('ðŸ‘¨â€ðŸ‘©â€ðŸ‘§ Running EduSetu Step 6B Parent Academic Dashboard Test Suite');
 console.log('================================================================\n');
 
 let totalTests = 0;
@@ -24,10 +24,10 @@ let passedTests = 0;
 function assert(condition, name, details = '') {
   totalTests++;
   if (condition) {
-    console.log(`✅ PASS [${totalTests}]: ${name}`);
+    console.log(`âœ… PASS [${totalTests}]: ${name}`);
     passedTests++;
   } else {
-    console.error(`❌ FAIL [${totalTests}]: ${name} ${details}`);
+    console.error(`âŒ FAIL [${totalTests}]: ${name} ${details}`);
     process.exitCode = 1;
   }
 }
@@ -384,7 +384,7 @@ async function runParentAcademicDashboardTests() {
     assert(resOverview.data.data.student.password === undefined, '50. Passwords and hashes NOT exposed');
 
     console.log(`\n================================================================`);
-    console.log(`🎉 Parent Academic Dashboard Summary: ${passedTests}/${totalTests} Tests Passed!`);
+    console.log(`ðŸŽ‰ Parent Academic Dashboard Summary: ${passedTests}/${totalTests} Tests Passed!`);
     console.log(`================================================================\n`);
 
   } catch (error) {
@@ -394,3 +394,5 @@ async function runParentAcademicDashboardTests() {
 }
 
 runParentAcademicDashboardTests();
+
+

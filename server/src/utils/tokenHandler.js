@@ -1,4 +1,4 @@
-const jwt = require('jsonwebtoken');
+﻿const jwt = require('jsonwebtoken');
 
 const DEFAULT_FALLBACK_SECRET = 'edusetu_demo_jwt_fallback_secret_key_2026_super_long';
 
@@ -35,3 +35,5 @@ module.exports = {
   generateToken,
   verifyToken
 };
+
+

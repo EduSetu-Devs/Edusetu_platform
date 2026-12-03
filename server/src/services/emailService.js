@@ -1,8 +1,9 @@
-let nodemailer = null;
+const logger = require('../utils/logger');
+﻿let nodemailer = null;
 try {
   nodemailer = require('nodemailer');
 } catch (e) {
-  console.warn('[EmailService] nodemailer not installed or unavailable.');
+  logger.warn('[EmailService] nodemailer not installed or unavailable.');
 }
 
 const isProduction = () => process.env.NODE_ENV === 'production';
@@ -24,9 +25,9 @@ class EmailService {
   initTransporter() {
     if (!nodemailer) {
       if (isProduction()) {
-        console.error('[EmailService] nodemailer is unavailable; OTP email cannot be sent in production.');
+        logger.error('[EmailService] nodemailer is unavailable; OTP email cannot be sent in production.');
       } else {
-        console.log('[EmailService] nodemailer not available. Development console OTP mode enabled.');
+        logger.info('[EmailService] nodemailer not available. Development console OTP mode enabled.');
       }
       return;
     }
@@ -43,14 +44,14 @@ class EmailService {
             pass: SMTP_PASS
           }
         });
-        console.log('[EmailService] SMTP transporter initialized successfully');
+        logger.info('[EmailService] SMTP transporter initialized successfully');
       } catch (err) {
-        console.error('[EmailService] Failed to initialize SMTP transporter:', err.message);
+        logger.error({ err: err.message }, '[EmailService] Failed to initialize SMTP transporter:');
       }
     } else if (isProduction()) {
-      console.error('[EmailService] SMTP credentials are missing; OTP email cannot be sent in production.');
+      logger.error('[EmailService] SMTP credentials are missing; OTP email cannot be sent in production.');
     } else {
-      console.log('[EmailService] SMTP credentials not provided. Development console OTP mode enabled.');
+      logger.info('[EmailService] SMTP credentials not provided. Development console OTP mode enabled.');
     }
   }
 
@@ -84,10 +85,10 @@ class EmailService {
           text: textBody,
           html: htmlBody
         });
-        console.log(`[EmailService] OTP email sent to ${toEmail}: messageId=${info.messageId}`);
+        logger.info(`[EmailService] OTP email sent to ${toEmail}: messageId=${info.messageId}`);
         return { success: true, messageId: info.messageId };
       } catch (error) {
-        console.error('[EmailService] Error sending email via SMTP:', error.message);
+        logger.error({ err: error.message }, '[EmailService] Error sending email via SMTP:');
         if (isProduction()) throw new Error('Failed to send verification email');
       }
     } else if (isProduction()) {
@@ -95,11 +96,13 @@ class EmailService {
     }
 
     // Development-only console fallback. Never reached in production.
-    console.log('========================================');
-    console.log(`[EmailService (DEV)] OTP for ${toEmail}: ${otp}`);
-    console.log('========================================');
+    logger.info('========================================');
+    logger.info(`[EmailService (DEV)] OTP for ${toEmail}: ${otp}`);
+    logger.info('========================================');
     return { success: true, devMode: true };
   }
 }
 
 module.exports = new EmailService();
+
+

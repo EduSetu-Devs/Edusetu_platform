@@ -1,11 +1,11 @@
-const path = require('path');
+﻿const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 const http = require('http');
 const { User, StudentProfile, Marks, sequelize } = require('./src/models');
 const { calculatePercentage, calculateGrade } = require('./src/utils/gradeCalculator');
 
 console.log('====================================================');
-console.log('📊 Running EduSetu Step 4D Marks System Test Suite');
+console.log('ðŸ“Š Running EduSetu Step 4D Marks System Test Suite');
 console.log('====================================================\n');
 
 let totalTests = 0;
@@ -14,10 +14,10 @@ let passedTests = 0;
 function assert(condition, name, details = '') {
   totalTests++;
   if (condition) {
-    console.log(`✅ PASS [${totalTests}]: ${name}`);
+    console.log(`âœ… PASS [${totalTests}]: ${name}`);
     passedTests++;
   } else {
-    console.error(`❌ FAIL [${totalTests}]: ${name} ${details}`);
+    console.error(`âŒ FAIL [${totalTests}]: ${name} ${details}`);
     process.exitCode = 1;
   }
 }
@@ -445,7 +445,7 @@ async function runMarksTests() {
     assert(resBadToken.status === 401, '56. Invalid JWT returns HTTP 401 Unauthorized');
 
     console.log(`\n====================================================`);
-    console.log(`🎉 Marks System Test Summary: ${passedTests}/${totalTests} Tests Passed!`);
+    console.log(`ðŸŽ‰ Marks System Test Summary: ${passedTests}/${totalTests} Tests Passed!`);
     console.log(`====================================================\n`);
 
   } catch (error) {
@@ -455,3 +455,4 @@ async function runMarksTests() {
 }
 
 runMarksTests();
+

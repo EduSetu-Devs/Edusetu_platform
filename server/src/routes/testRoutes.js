@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const router = express.Router();
 const { testDatabaseConnection, testUserSchema } = require('../controllers/testController');
 
@@ -9,3 +9,4 @@ router.get('/db', testDatabaseConnection);
 router.get('/user-schema', testUserSchema);
 
 module.exports = router;
+

@@ -1,4 +1,4 @@
-const { Op } = require('sequelize');
+﻿const { Op } = require('sequelize');
 const { StudentProfile, Marks, Attendance, Homework, HomeworkSubmission, TeachingSession, ClassFeedback } = require('../models');
 
 const getAcademicProfile = async (studentProfileId) => {
@@ -49,3 +49,5 @@ const teacherCanAccessStudent = async (teacherProfile, studentProfileId) => {
 };
 
 module.exports = { getAcademicProfile, teacherCanAccessStudent };
+
+

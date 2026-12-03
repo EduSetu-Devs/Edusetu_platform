@@ -1,6 +1,7 @@
-const { Op } = require('sequelize');
+﻿const { Op } = require('sequelize');
 const { TeachingSession, TutorRequest, Notification, StudentProfile } = require('../models');
 const { createNotification } = require('./notificationService');
+const logger = require('../utils/logger');
 
 let timer = null;
 const sendUpcomingReminders = async () => {
@@ -32,8 +33,10 @@ const sendUpcomingReminders = async () => {
 
 const startTeachingSessionReminderWorker = () => {
   if (timer) return;
-  timer = setInterval(() => sendUpcomingReminders().catch((error) => console.error('[Teaching Session Reminder Error]:', error.message)), 60 * 1000);
-  sendUpcomingReminders().catch((error) => console.error('[Teaching Session Reminder Error]:', error.message));
+  timer = setInterval(() => sendUpcomingReminders().catch((error) => logger.error({ err: error.message }, '[Teaching Session Reminder Error]:')), 60 * 1000);
+  sendUpcomingReminders().catch((error) => logger.error({ err: error.message }, '[Teaching Session Reminder Error]:'));
 };
 
 module.exports = { startTeachingSessionReminderWorker, sendUpcomingReminders };
+
+

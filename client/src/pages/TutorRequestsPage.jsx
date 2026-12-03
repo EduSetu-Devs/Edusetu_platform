@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+﻿import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
   getMyRequests,
@@ -189,15 +189,15 @@ const TutorRequestsPage = ({ onNavigate, onNavigateBack, onEnterClassroom }) => 
     switch (status) {
       case 'accepted':
         return (
-          <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+          <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-emerald-50 text-charcoal text-xs font-bold border border-emerald-200">
+            <CheckCircle2 className="w-3.5 h-3.5 text-charcoal" />
             <span>Accepted</span>
           </span>
         );
       case 'rejected':
         return (
-          <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold border border-rose-200">
-            <XCircle className="w-3.5 h-3.5 text-rose-600" />
+          <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-rose-50 text-charcoal text-xs font-bold border border-rose-200">
+            <XCircle className="w-3.5 h-3.5 text-charcoal" />
             <span>Declined</span>
           </span>
         );
@@ -209,8 +209,8 @@ const TutorRequestsPage = ({ onNavigate, onNavigateBack, onEnterClassroom }) => 
         );
       default:
         return (
-          <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
-            <Clock className="w-3.5 h-3.5 text-amber-600" />
+          <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-amber-50 text-charcoal text-xs font-bold border border-amber-200">
+            <Clock className="w-3.5 h-3.5 text-charcoal" />
             <span>Pending Review</span>
           </span>
         );
@@ -218,7 +218,7 @@ const TutorRequestsPage = ({ onNavigate, onNavigateBack, onEnterClassroom }) => 
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 py-8 animate-fadeIn">
+    <div className="min-h-screen bg-slate-50 py-8 ">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         
         {onNavigateBack && (
@@ -228,7 +228,7 @@ const TutorRequestsPage = ({ onNavigate, onNavigateBack, onEnterClassroom }) => 
               className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl transition-colors shadow-xs"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>← Back to Dashboard</span>
+              <span>â† Back to Dashboard</span>
             </button>
           </div>
         )}
@@ -236,7 +236,7 @@ const TutorRequestsPage = ({ onNavigate, onNavigateBack, onEnterClassroom }) => 
         {/* Header */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center space-x-4">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-teal-600 to-indigo-600 text-white font-extrabold text-2xl flex items-center justify-center shadow-md">
+            <div className="w-14 h-14 rounded-2xl bg-coral text-white font-extrabold text-2xl flex items-center justify-center shadow-md">
               <MessageSquare className="w-7 h-7" />
             </div>
             <div>
@@ -252,7 +252,7 @@ const TutorRequestsPage = ({ onNavigate, onNavigateBack, onEnterClassroom }) => 
               onClick={() => onNavigate('find-tutors')}
               className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-colors shadow-xs"
             >
-              Explore Tutors
+              Explore Tutors 
             </button>
           </div>
         </div>
@@ -260,11 +260,7 @@ const TutorRequestsPage = ({ onNavigate, onNavigateBack, onEnterClassroom }) => 
         {/* Feedback Alert */}
         {feedback && (
           <div
-            className={`p-4 rounded-2xl text-xs font-bold flex items-center space-x-2 ${
-              feedback.type === 'success'
-                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                : 'bg-rose-50 text-rose-800 border border-rose-200'
-            }`}
+            className={`p-4rounded-2xltext-xsfont-boldflexitems-centerspace-x-2${feedback.type==='success'?'bg-emerald-50 text-charcoal border border-emerald-200':'bg-rose-50 text-charcoal border border-rose-200'}`}
           >
             {feedback.type === 'success' ? <CheckCircle2 className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
             <span>{feedback.message}</span>
@@ -281,7 +277,7 @@ const TutorRequestsPage = ({ onNavigate, onNavigateBack, onEnterClassroom }) => 
                 onClick={() => { setActiveTab('incoming'); setFeedback(null); }}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 ${
                   activeTab === 'incoming'
-                    ? 'bg-indigo-600 text-white shadow-xs'
+                    ? 'bg-charcoal text-white shadow-xs'
                     : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
                 }`}
               >
@@ -294,7 +290,7 @@ const TutorRequestsPage = ({ onNavigate, onNavigateBack, onEnterClassroom }) => 
               onClick={() => { setActiveTab('outgoing'); setFeedback(null); }}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 ${
                 activeTab === 'outgoing'
-                  ? 'bg-indigo-600 text-white shadow-xs'
+                  ? 'bg-charcoal text-white shadow-xs'
                   : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
               }`}
             >
@@ -323,7 +319,7 @@ const TutorRequestsPage = ({ onNavigate, onNavigateBack, onEnterClassroom }) => 
         {isLoading ? (
           <div className="space-y-4">
             {[1, 2, 3].map((idx) => (
-              <div key={idx} className="bg-white rounded-3xl p-6 border border-slate-200 animate-pulse space-y-3">
+              <div key={idx} className="bg-white rounded-3xl p-6 border border-slate-200  space-y-3">
                 <div className="h-4 bg-slate-200 rounded w-1/4" />
                 <div className="h-3 bg-slate-100 rounded w-1/2" />
               </div>
@@ -380,12 +376,12 @@ const TutorRequestsPage = ({ onNavigate, onNavigateBack, onEnterClassroom }) => 
                     <div className="p-3 bg-slate-50 rounded-xl">
                       <span className="text-slate-400 block font-medium">Mode & Budget</span>
                       <span className="font-bold text-slate-800 capitalize">
-                        {reqItem.preferredMode} {reqItem.budget ? `• ₹${reqItem.budget}/hr` : ''}
+                        {reqItem.preferredMode} {reqItem.budget ? `• â‚¹${reqItem.budget}/hr` : ''}
                       </span>
                     </div>
 
                     <div className="p-3 bg-slate-50 rounded-xl">
-                      <span className="text-slate-400 block font-medium">Preferred Schedule</span>
+                      <span className="text-slate-400 block font-medium">Preferred Schedule </span>
                       <span className="font-bold text-slate-800">
                         {reqItem.scheduledDate
                           ? `${reqItem.scheduledDate} • ${String(reqItem.startTime).slice(0, 5)}–${String(reqItem.endTime).slice(0, 5)}`
@@ -404,8 +400,8 @@ const TutorRequestsPage = ({ onNavigate, onNavigateBack, onEnterClassroom }) => 
 
                   {/* Response Message */}
                   {reqItem.responseMessage && (
-                    <div className="text-xs text-indigo-900 bg-indigo-50/70 p-3 rounded-xl border border-indigo-100">
-                      <span className="font-semibold text-indigo-950">Tutor Response: </span>
+                    <div className="text-xs text-charcoal bg-charcoal/70 p-3 rounded-xl border border-indigo-100">
+                      <span className="font-semibold text-charcoal">Tutor Response: </span>
                       {reqItem.responseMessage}
                     </div>
                   )}
@@ -415,7 +411,7 @@ const TutorRequestsPage = ({ onNavigate, onNavigateBack, onEnterClassroom }) => 
                       {reqItem.status === 'accepted' && !isIncoming && !reqItem.teachingSessionId && (
                         <button
                           onClick={() => openBooking(reqItem)}
-                          className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold"
+                          className="px-4 py-2 bg-charcoal hover:bg-charcoal text-white rounded-xl text-xs font-bold"
                         >
                           Book a class
                         </button>
@@ -446,7 +442,7 @@ const TutorRequestsPage = ({ onNavigate, onNavigateBack, onEnterClassroom }) => 
                       <div className="flex items-center space-x-2 ml-auto">
                         <button
                           onClick={() => handleOpenActionModal(reqItem, 'reject')}
-                          className="px-4 py-2 bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 rounded-xl text-xs font-bold transition-colors"
+                          className="px-4 py-2 bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-charcoal rounded-xl text-xs font-bold transition-colors"
                         >
                           Decline
                         </button>
@@ -463,7 +459,7 @@ const TutorRequestsPage = ({ onNavigate, onNavigateBack, onEnterClassroom }) => 
                     {!isIncoming && reqItem.status === 'pending' && (
                       <button
                         onClick={() => handleCancelRequest(reqItem.id)}
-                        className="px-3.5 py-1.5 bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 rounded-xl text-xs font-semibold ml-auto"
+                        className="px-3.5 py-1.5 bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-charcoal rounded-xl text-xs font-semibold ml-auto"
                       >
                         Cancel Request
                       </button>
@@ -478,7 +474,7 @@ const TutorRequestsPage = ({ onNavigate, onNavigateBack, onEnterClassroom }) => 
         {/* Accept / Decline Response Modal */}
         {selectedRequest && actionType && (
           <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-in zoom-in-95">
+            <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200  zoom-in-95">
               <div className="flex items-start justify-between pb-3 border-b border-slate-100 mb-4">
                 <h3 className="text-base font-bold text-slate-900">
                   {actionType === 'accept' ? 'Accept Tutor Request' : 'Decline Request'}
@@ -505,7 +501,7 @@ const TutorRequestsPage = ({ onNavigate, onNavigateBack, onEnterClassroom }) => 
                 </div>
 
                 {actionType === 'accept' && (
-                  <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800">
+                  <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-charcoal">
                     <span className="font-bold">Booking flow: </span>
                     The learner will choose an available slot after you accept. The class is created after the tutor confirms that booking.
                   </div>
@@ -545,13 +541,7 @@ const TutorRequestsPage = ({ onNavigate, onNavigateBack, onEnterClassroom }) => 
               <label className="block text-xs font-semibold text-slate-600">Date<input required type="date" min={new Date().toISOString().slice(0, 10)} value={bookingForm.date} onChange={(event) => { setBookingForm({ ...bookingForm, date: event.target.value, startTime: '' }); setAvailableSlots([]); }} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2" /></label>
               <div className="grid grid-cols-2 gap-3">
                 <label className="text-xs font-semibold text-slate-600">Duration<select value={bookingForm.durationMinutes} onChange={(event) => { setBookingForm({ ...bookingForm, durationMinutes: event.target.value, startTime: '' }); setAvailableSlots([]); }} className="mt-1 w-full rounded-xl border border-slate-200 p-2"><option value="30">30 minutes</option><option value="60">1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option></select></label>
-                <label className="text-xs font-semibold text-slate-600">Mode<select value={bookingForm.mode} onChange={(event) => { setBookingForm({ ...bookingForm, mode: event.target.value, startTime: '' }); setAvailableSlots([]); }} className="mt-1 w-full rounded-xl border border-slate-200 p-2"><option value="ONLINE">Online</option><option value="OFFLINE">Offline</option></select></label>
-              </div>
-              <button type="button" disabled={!bookingForm.date || isLoadingSlots} onClick={loadAvailableSlots} className="w-full rounded-xl border border-indigo-200 bg-indigo-50 py-2 text-sm font-bold text-indigo-700 disabled:opacity-50">{isLoadingSlots ? 'Checking times…' : 'Show available times'}</button>
-              {availableSlots.length > 0 && <label className="block text-xs font-semibold text-slate-600">Available start time<select required value={bookingForm.startTime} onChange={(event) => setBookingForm({ ...bookingForm, startTime: event.target.value })} className="mt-1 w-full rounded-xl border border-slate-200 p-2">{availableSlots.map(slot => <option key={slot} value={slot}>{slot}</option>)}</select></label>}
-              {bookingForm.date && !isLoadingSlots && availableSlots.length === 0 && <p className="text-xs text-amber-700">No available times for this date and duration.</p>}
-              <label className="block text-xs font-semibold text-slate-600">Topic or note (optional)<textarea maxLength={500} value={bookingForm.topic} onChange={(event) => setBookingForm({ ...bookingForm, topic: event.target.value })} className="mt-1 w-full rounded-xl border border-slate-200 p-2" rows="2" /></label>
-              <button disabled={isProcessing || !bookingForm.startTime} className="w-full rounded-xl bg-emerald-600 py-2.5 text-sm font-bold text-white disabled:opacity-50">{isProcessing ? 'Sending…' : 'Request booking'}</button>
+                <label className="text-xs font-semibold text-slate-600">Mode<select value={bookingForm.mode} onChange={(event) => { setBookingForm({ ...bookingForm, mode: event.target.value, startTime: ''});setAvailableSlots([]);}} className="mt-1 w-full rounded-xl border border-slate-200 p-2"><option value="ONLINE">Online</option><option value="OFFLINE">Offline</option></select></label></div><button type="button"disabled={!bookingForm.date||isLoadingSlots} onClick={loadAvailableSlots} className="w-full rounded-xl border border-indigo-200 bg-charcoal py-2 text-sm font-bold text-white disabled:opacity-50">{isLoadingSlots?'Checking timesâ€¦' : 'Show available times'}</button>{availableSlots.length>0&&<label className="block text-xs font-semibold text-slate-600">Availablestarttime<select requiredvalue={bookingForm.startTime} onChange={(event)=>setBookingForm({...bookingForm,startTime:event.target.value})} className="mt-1 w-full rounded-xl border border-slate-200 p-2">{availableSlots.map(slot=><option key={slot} value={slot}>{slot}</option>)}</select></label>}{bookingForm.date&&!isLoadingSlots&&availableSlots.length===0&&<p className="text-xs text-[#0F172A]">Noavailabletimesforthisdateandduration.</p>}<label className="block text-xs font-semibold text-slate-600">Topicornote(optional)<textarea maxLength={500} value={bookingForm.topic} onChange={(event)=>setBookingForm({...bookingForm,topic:event.target.value})} className="mt-1 w-full rounded-xl border border-slate-200 p-2"rows="2"/></label><button disabled={isProcessing||!bookingForm.startTime} className="w-full rounded-xl bg-emerald-600 py-2.5 text-sm font-bold text-white disabled:opacity-50">{isProcessing?'Sendingâ€¦' : 'Request booking'}</button>
             </form>
           </div>
         )}
@@ -562,3 +552,6 @@ const TutorRequestsPage = ({ onNavigate, onNavigateBack, onEnterClassroom }) => 
 };
 
 export default TutorRequestsPage;
+
+
+

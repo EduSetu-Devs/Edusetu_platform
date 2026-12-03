@@ -33,7 +33,7 @@ const {
   getSummary,
   getStudentHistory
 } = require('../controllers/teachingLearningController');
-const rateLimit = require('express-rate-limit');
+const { createAiLimiter } = require('../middleware/rateLimiters');
 const {
   studentPerformance,
   studentRecommendations,
@@ -45,7 +45,7 @@ const {
 } = require('../controllers/aiController');
 const aiQuota = require('../middleware/aiQuota');
 
-const aiLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 60, standardHeaders: true, legacyHeaders: false, message: { success: false, message: 'AI service is temporarily busy. Please try again.' } });
+const aiLimiter = createAiLimiter(60);
 
 // All student routes require valid JWT authentication and 'student' role
 router.use(authMiddleware);

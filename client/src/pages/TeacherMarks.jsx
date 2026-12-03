@@ -1,41 +1,33 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
   getTeacherProfile,
   getClassMarks,
   bulkCreateMarks,
   getClassResultSummary,
-  getStudentResult,
-  getStudentMarks
+  getStudentResult
 } from '../services/teacherService';
 import {
-  FileSpreadsheet,
   Award,
   BookOpen,
-  Calendar,
   Save,
   ArrowLeft,
   Loader2,
   CheckCircle2,
   AlertCircle,
-  TrendingUp,
-  BarChart3,
   Users,
-  Eye,
-  History,
   X,
-  Sparkles,
   Info
 } from 'lucide-react';
 
 const gradeBadgeStyles = {
-  'A+': 'bg-emerald-100 text-emerald-800 border-emerald-300 font-black',
-  A: 'bg-emerald-50 text-emerald-700 border-emerald-200 font-bold',
-  'B+': 'bg-blue-100 text-blue-800 border-blue-200 font-bold',
-  B: 'bg-blue-50 text-blue-700 border-blue-200 font-semibold',
-  C: 'bg-amber-100 text-amber-800 border-amber-200 font-semibold',
+  'A+': 'bg-emerald-100 text-charcoal border-emerald-300 font-black',
+  A: 'bg-emerald-50 text-charcoal border-emerald-200 font-bold',
+  'B+': 'bg-blue-100 text-charcoal border-blue-200 font-bold',
+  B: 'bg-blue-50 text-charcoal border-blue-200 font-semibold',
+  C: 'bg-amber-100 text-charcoal border-amber-200 font-semibold',
   D: 'bg-orange-100 text-orange-800 border-orange-200 font-semibold',
-  F: 'bg-rose-100 text-rose-800 border-rose-200 font-bold',
+  F: 'bg-rose-100 text-charcoal border-rose-200 font-bold',
   'N/A': 'bg-slate-100 text-slate-500 border-slate-200 font-medium'
 };
 
@@ -227,7 +219,7 @@ const TeacherMarks = ({ onNavigateBack }) => {
         <div className="space-y-1">
           <button
             onClick={onNavigateBack}
-            className="inline-flex items-center space-x-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition-colors mb-1"
+            className="inline-flex items-center space-x-1.5 text-xs font-semibold text-charcoal hover:text-charcoal transition-colors mb-1"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Faculty Dashboard</span>
@@ -236,7 +228,7 @@ const TeacherMarks = ({ onNavigateBack }) => {
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
               Marks & Result Management
             </h1>
-            <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-purple-50 text-purple-700 border border-purple-200">
+            <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-coral text-charcoal border border-purple-200">
               Gradebook Entry
             </span>
           </div>
@@ -253,13 +245,13 @@ const TeacherMarks = ({ onNavigateBack }) => {
           disabled={isSaving}
           className={`px-6 py-2.5 font-semibold text-xs rounded-2xl shadow-md transition-all flex items-center space-x-1.5 shrink-0 ${
             isDirty
-              ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-500/20 ring-2 ring-indigo-400 animate-pulse'
-              : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-500/10'
+              ? 'bg-charcoal hover:bg-charcoal text-white shadow-indigo-500/20 ring-2 ring-indigo-400 '
+              : 'bg-charcoal hover:bg-charcoal text-white shadow-indigo-500/10'
           }`}
         >
           {isSaving ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 className="w-4 h-4 " />
               <span>Saving Records...</span>
             </>
           ) : (
@@ -273,15 +265,11 @@ const TeacherMarks = ({ onNavigateBack }) => {
 
       {/* Feedback Banner */}
       {feedback && (
-        <div className={`p-4 rounded-2xl border text-xs sm:text-sm flex items-center space-x-3 transition-all animate-fadeIn ${
-          feedback.type === 'success'
-            ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-            : 'bg-rose-50 border-rose-200 text-rose-900'
-        }`}>
+        <div className={`p-4rounded-2xlbordertext-xssm:text-smflexitems-centerspace-x-3transition-all${feedback.type==='success'?'bg-emerald-50border-emerald-200text-[#0F172A]':'bg-rose-50border-rose-200text-[#0F172A]'}`}>
           {feedback.type === 'success' ? (
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-charcoal shrink-0" />
           ) : (
-            <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
+            <AlertCircle className="w-5 h-5 text-charcoal shrink-0" />
           )}
           <span className="font-semibold">{feedback.message}</span>
         </div>
@@ -290,29 +278,29 @@ const TeacherMarks = ({ onNavigateBack }) => {
       {/* Class Result Summary Metrics */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
         
-        <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-indigo-800">Class Average</p>
-          <p className="text-2xl font-black text-indigo-900 mt-1">{summary?.classAverage ?? 0}%</p>
+        <div className="p-4 rounded-2xl bg-charcoal border border-indigo-200 text-center">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-charcoal">Class Average</p>
+          <p className="text-2xl font-black text-charcoal mt-1">{summary?.classAverage ?? 0}%</p>
         </div>
 
         <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Highest Score</p>
-          <p className="text-2xl font-black text-emerald-900 mt-1">{summary?.highestMarks ?? 0}</p>
+          <p className="text-[10px] font-bold uppercase tracking-wider text-charcoal">Highest Score</p>
+          <p className="text-2xl font-black text-charcoal mt-1">{summary?.highestMarks ?? 0}</p>
         </div>
 
         <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-amber-800">Lowest Score</p>
-          <p className="text-2xl font-black text-amber-900 mt-1">{summary?.lowestMarks ?? 0}</p>
+          <p className="text-[10px] font-bold uppercase tracking-wider text-charcoal">Lowest Score</p>
+          <p className="text-2xl font-black text-charcoal mt-1">{summary?.lowestMarks ?? 0}</p>
         </div>
 
         <div className="p-4 rounded-2xl bg-teal-50 border border-teal-200 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-teal-800">Passed (&ge;40%)</p>
-          <p className="text-2xl font-black text-teal-900 mt-1">{summary?.passCount ?? 0}</p>
+          <p className="text-[10px] font-bold uppercase tracking-wider text-charcoal">Passed (&ge;40%)</p>
+          <p className="text-2xl font-black text-charcoal mt-1">{summary?.passCount ?? 0}</p>
         </div>
 
         <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-center col-span-2 sm:col-span-1">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-rose-800">Failed (&lt;40%)</p>
-          <p className="text-2xl font-black text-rose-900 mt-1">{summary?.failCount ?? 0}</p>
+          <p className="text-[10px] font-bold uppercase tracking-wider text-charcoal">Failed (&lt;40%)</p>
+          <p className="text-2xl font-black text-charcoal mt-1">{summary?.failCount ?? 0}</p>
         </div>
 
       </div>
@@ -407,7 +395,7 @@ const TeacherMarks = ({ onNavigateBack }) => {
       <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
         {isLoading ? (
           <div className="p-12 text-center space-y-3">
-            <Loader2 className="w-8 h-8 text-indigo-600 animate-spin mx-auto" />
+            <Loader2 className="w-8 h-8 text-charcoal mx-auto" />
             <p className="text-xs text-slate-500 font-medium">Loading classroom gradebook roster...</p>
           </div>
         ) : students.length === 0 ? (
@@ -442,7 +430,7 @@ const TeacherMarks = ({ onNavigateBack }) => {
 
                     <td className="py-3.5 px-4">
                       <div className="flex items-center space-x-2.5">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-600 to-indigo-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
+                        <div className="w-8 h-8 rounded-full bg-coral text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
                           {student.name.charAt(0).toUpperCase()}
                         </div>
                         <div>
@@ -452,7 +440,7 @@ const TeacherMarks = ({ onNavigateBack }) => {
                       </div>
                     </td>
 
-                    <td className="py-3.5 px-4 font-mono font-semibold text-indigo-600">
+                    <td className="py-3.5 px-4 font-mono font-semibold text-charcoal">
                       {student.studentId}
                     </td>
 
@@ -472,14 +460,14 @@ const TeacherMarks = ({ onNavigateBack }) => {
                       </div>
                     </td>
 
-                    {/* Auto-Calculated Percentage */}
+                    {/* Auto-steel Percentage */}
                     <td className="py-3.5 px-4 text-center font-mono font-bold text-slate-800">
                       {student.percentage !== null && student.percentage !== undefined
                         ? `${student.percentage}%`
                         : '—'}
                     </td>
 
-                    {/* Auto-Calculated Grade */}
+                    {/* Auto-steel Grade */}
                     <td className="py-3.5 px-4 text-center">
                       <span className={`text-[11px] px-2.5 py-0.5 rounded-full border ${
                         gradeBadgeStyles[student.grade] || 'bg-slate-100 text-slate-700'
@@ -492,9 +480,9 @@ const TeacherMarks = ({ onNavigateBack }) => {
                     <td className="py-3.5 px-4 text-right">
                       <button
                         onClick={() => handleOpenStudentResult(student)}
-                        className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 font-semibold text-xs transition-colors"
+                        className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-coral hover:bg-coral text-charcoal font-semibold text-xs transition-colors"
                       >
-                        <Award className="w-3.5 h-3.5 text-purple-600" />
+                        <Award className="w-3.5 h-3.5 text-charcoal" />
                         <span>Result & GPA</span>
                       </button>
                     </td>
@@ -509,49 +497,14 @@ const TeacherMarks = ({ onNavigateBack }) => {
 
       {/* CUMULATIVE STUDENT RESULT MODAL */}
       {resultStudent && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs ">
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-6">
             
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center space-x-2">
-                <Award className="w-5 h-5 text-purple-600" />
+                <Award className="w-5 h-5 text-charcoal" />
                 <div>
-                  <h3 className="text-base font-black text-slate-900">{resultStudent.name}'s Academic Card</h3>
-                  <p className="text-xs text-slate-500 font-mono">ID: {resultStudent.studentId}</p>
-                </div>
-              </div>
-              <button
-                onClick={() => {
-                  setResultStudent(null);
-                  setResultData(null);
-                }}
-                className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-600"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {isResultLoading ? (
-              <div className="py-8 text-center space-y-2">
-                <Loader2 className="w-6 h-6 text-purple-600 animate-spin mx-auto" />
-                <p className="text-xs text-slate-500">Calculating GPA and academic performance...</p>
-              </div>
-            ) : (
-              <div className="space-y-4 text-xs">
-                
-                {/* Metric Grid */}
-                <div className="grid grid-cols-3 gap-2 text-center">
-                  <div className="p-3 bg-indigo-50 border border-indigo-100 rounded-xl">
-                    <p className="text-[10px] uppercase font-bold text-indigo-600">Total Exams</p>
-                    <p className="text-lg font-black text-indigo-700 mt-1">{resultData?.totalExams ?? 0}</p>
-                  </div>
-                  <div className="p-3 bg-emerald-50 border border-emerald-100 rounded-xl">
-                    <p className="text-[10px] uppercase font-bold text-emerald-600">Overall %</p>
-                    <p className="text-lg font-black text-emerald-700 mt-1">{resultData?.overallPercentage ?? 0}%</p>
-                  </div>
-                  <div className="p-3 bg-purple-50 border border-purple-100 rounded-xl">
-                    <p className="text-[10px] uppercase font-bold text-purple-600">GPA Score</p>
-                    <p className="text-lg font-black text-purple-700 mt-1">{resultData?.gpa ?? '0.00'}</p>
+                  <h3 className="text-base font-black text-slate-900">{resultStudent.name}'sAcademicCard</h3><p className="text-xs text-slate-500 font-mono">ID:{resultStudent.studentId}</p></div></div><button onClick={()=>{setResultStudent(null);setResultData(null);}} className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-600"><XclassNam e="w-5h-5"/></button></div>{isResultLoading?(<div className="py-8 text-center space-y-2"><Loader2classNam e="w-6h-6text-charcoalmx-auto"/><p className="text-xs text-slate-500">CalculatingGPAandacademicperformance...</p></div>):(<div className="space-y-4 text-xs">{/*MetricGrid*/}<div className="grid grid-cols-3 gap-2 text-center"><div className="p-3 bg-charcoal border border-indigo-100 rounded-xl"><p className="text-[10px] uppercase font-bold text-[#0F172A]">TotalExams</p><p className="text-lg font-black text-white mt-1">{resultData?.totalExams??0}</p></div><div className="p-3 bg-emerald-50 border border-emerald-100 rounded-xl"><p className="text-[10px] uppercase font-bold text-[#0F172A]">Overall%</p><p className="text-lg font-black text-white mt-1">{resultData?.overallPercentage??0}%</p></div><div className="p-3 bg-coral border border-purple-100 rounded-xl"><p className="text-[10px] uppercase font-bold text-[#0F172A]">GPAScore</p><p className="text-lg font-black text-white mt-1">{resultData?.gpa??'0.00'}</p>
                   </div>
                 </div>
 
@@ -607,3 +560,6 @@ const TeacherMarks = ({ onNavigateBack }) => {
 };
 
 export default TeacherMarks;
+
+
+

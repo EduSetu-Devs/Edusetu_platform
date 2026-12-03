@@ -1,9 +1,10 @@
-const crypto = require('crypto');
+﻿const crypto = require('crypto');
 const { Op } = require('sequelize');
 const { sequelize, User, StudentProfile, TeacherProfile, Subject, TeachingSession, TutorRequest } = require('../models');
 const { successResponse, errorResponse } = require('../utils/responseHandler');
 const { createNotification } = require('../services/notificationService');
 const { emitToUser, emitToClassroom } = require('../socket');
+const logger = require('../utils/logger');
 
 const getTeacherProfileForUser = async (userId) => {
   let profile = await TeacherProfile.findOne({ where: { userId } });
@@ -141,7 +142,7 @@ const createSession = async (req, res) => {
     return successResponse(res, 201, 'Teaching session scheduled successfully', formatted);
   } catch (error) {
     if (error.status === 409) return errorResponse(res, 409, error.message);
-    console.error('[Create Teaching Session Error]:', error.message);
+    logger.error({ err: error.message }, '[Create Teaching Session Error]:');
     return errorResponse(res, 500, 'Failed to schedule teaching session');
   }
 };
@@ -155,7 +156,7 @@ const listTeacherSessions = async (req, res) => {
     const sessions = await TeachingSession.findAll({ where, include: includeOptions, order: [['scheduledDate', 'ASC'], ['startTime', 'ASC']] });
     return successResponse(res, 200, 'Teaching sessions retrieved successfully', { sessions: sessions.map(formatSession), count: sessions.length });
   } catch (error) {
-    console.error('[List Teacher Sessions Error]:', error.message);
+    logger.error({ err: error.message }, '[List Teacher Sessions Error]:');
     return errorResponse(res, 500, 'Failed to retrieve teaching sessions');
   }
 };
@@ -165,7 +166,7 @@ const listSubjects = async (req, res) => {
     const subjects = await Subject.findAll({ where: { status: 'active' }, attributes: ['id', 'name', 'code'], order: [['name', 'ASC']] });
     return successResponse(res, 200, 'Subjects retrieved successfully', subjects);
   } catch (error) {
-    console.error('[List Teaching Subjects Error]:', error.message);
+    logger.error({ err: error.message }, '[List Teaching Subjects Error]:');
     return errorResponse(res, 500, 'Failed to retrieve subjects');
   }
 };
@@ -179,7 +180,7 @@ const listStudentSessions = async (req, res) => {
     const sessions = await TeachingSession.findAll({ where, include: includeOptions, order: [['scheduledDate', 'ASC'], ['startTime', 'ASC']] });
     return successResponse(res, 200, 'Teaching sessions retrieved successfully', { sessions: sessions.map(formatSession), count: sessions.length });
   } catch (error) {
-    console.error('[List Student Sessions Error]:', error.message);
+    logger.error({ err: error.message }, '[List Student Sessions Error]:');
     return errorResponse(res, 500, 'Failed to retrieve teaching sessions');
   }
 };
@@ -191,7 +192,7 @@ const getTeacherSession = async (req, res) => {
     if (!session) return errorResponse(res, 404, 'Teaching session not found');
     return successResponse(res, 200, 'Teaching session retrieved successfully', formatSession(session));
   } catch (error) {
-    console.error('[Get Teacher Session Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Teacher Session Error]:');
     return errorResponse(res, 500, 'Failed to retrieve teaching session');
   }
 };
@@ -203,7 +204,7 @@ const getStudentSessionDetails = async (req, res) => {
     if (!session) return errorResponse(res, 404, 'Teaching session not found');
     return successResponse(res, 200, 'Teaching session retrieved successfully', formatSession(session));
   } catch (error) {
-    console.error('[Get Student Session Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Student Session Error]:');
     return errorResponse(res, 500, 'Failed to retrieve teaching session');
   }
 };
@@ -250,7 +251,7 @@ const updateSession = async (req, res) => {
     return successResponse(res, 200, 'Teaching session updated successfully', formatSession(hydrated));
   } catch (error) {
     if (error.status === 409) return errorResponse(res, 409, error.message);
-    console.error('[Update Teaching Session Error]:', error.message);
+    logger.error({ err: error.message }, '[Update Teaching Session Error]:');
     return errorResponse(res, 500, 'Failed to update teaching session');
   }
 };
@@ -272,7 +273,7 @@ const cancelSession = async (req, res) => {
     emitToUser(hydrated.studentProfile.userId, 'session:cancelled', formatted);
     return successResponse(res, 200, 'Teaching session cancelled successfully', formatted);
   } catch (error) {
-    console.error('[Cancel Teaching Session Error]:', error.message);
+    logger.error({ err: error.message }, '[Cancel Teaching Session Error]:');
     return errorResponse(res, 500, 'Failed to cancel teaching session');
   }
 };
@@ -293,7 +294,7 @@ const startSession = async (req, res) => {
     emitToClassroom(hydrated.id, 'classroom:started', formatted);
     return successResponse(res, 200, 'Online teaching session started successfully', formatted);
   } catch (error) {
-    console.error('[Start Teaching Session Error]:', error.message);
+    logger.error({ err: error.message }, '[Start Teaching Session Error]:');
     return errorResponse(res, 500, 'Failed to start teaching session');
   }
 };
@@ -314,7 +315,7 @@ const completeSession = async (req, res) => {
     emitToUser(hydrated.studentProfile.userId, 'session:completed', formatted);
     return successResponse(res, 200, 'Teaching session completed successfully', formatted);
   } catch (error) {
-    console.error('[Complete Teaching Session Error]:', error.message);
+    logger.error({ err: error.message }, '[Complete Teaching Session Error]:');
     return errorResponse(res, 500, 'Failed to complete teaching session');
   }
 };
@@ -327,9 +328,10 @@ const joinSession = async (req, res) => {
     if (session.mode !== 'ONLINE' || session.status !== 'LIVE' || (session.tutorRequestId && session.bookingStatus !== 'CONFIRMED')) return errorResponse(res, 409, 'This confirmed online session is not live yet');
     return successResponse(res, 200, 'Online session join details retrieved', { sessionId: session.id, classRoomId: session.classRoomId, status: session.status, videoAvailable: true });
   } catch (error) {
-    console.error('[Join Teaching Session Error]:', error.message);
+    logger.error({ err: error.message }, '[Join Teaching Session Error]:');
     return errorResponse(res, 500, 'Failed to join teaching session');
   }
 };
 
 module.exports = { createSession, listTeacherSessions, listSubjects, listStudentSessions, getTeacherSession, getStudentSessionDetails, updateSession, cancelSession, startSession, joinSession, completeSession };
+

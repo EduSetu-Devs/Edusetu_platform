@@ -1,13 +1,10 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
-  searchTutors,
   toggleTutorShortlist,
-  sendTutorRequest,
-  getMyShortlist,
-  getTutorAssignmentEligibility,
-  getRecommendedTutors
+  sendTutorRequest
 } from '../services/tutorService';
+import { useTutorDiscoveryData } from '../features/tutors/hooks/useTutorDiscoveryData';
 import {
   getParentAssignmentSummary,
   getTutorAssignmentMessage
@@ -72,12 +69,6 @@ const FindTutorsPage = ({ onNavigate, onNavigateBack, onSelectTutor, onCompareTu
   const [sort, setSort] = useState('rating_desc');
   const [page, setPage] = useState(1);
 
-  // Data State
-  const [tutors, setTutors] = useState([]);
-  const [pagination, setPagination] = useState({ total: 0, page: 1, limit: 12, totalPages: 1 });
-  const [isLoading, setIsLoading] = useState(true);
-  const [shortlistedMap, setShortlistedMap] = useState({});
-
   // Request Modal State
   const [requestModalTutor, setRequestModalTutor] = useState(null);
   const [requestForm, setRequestForm] = useState({
@@ -93,79 +84,24 @@ const FindTutorsPage = ({ onNavigate, onNavigateBack, onSelectTutor, onCompareTu
     budget: ''
   });
   const [children, setChildren] = useState([]);
-  const [assignmentEligibility, setAssignmentEligibility] = useState(null);
-  const [eligibilityLoading, setEligibilityLoading] = useState(false);
-  const [eligibilityError, setEligibilityError] = useState('');
   const [preferredLanguage, setPreferredLanguage] = useState('');
-  const [recommendations, setRecommendations] = useState([]);
-  const [recommendationLoading, setRecommendationLoading] = useState(false);
-  const [recommendationError, setRecommendationError] = useState('');
-  const [recommendationsLoaded, setRecommendationsLoaded] = useState(false);
   const [recommendationStudentId, setRecommendationStudentId] = useState('');
   const [isSubmittingRequest, setIsSubmittingRequest] = useState(false);
   const [requestFeedback, setRequestFeedback] = useState(null);
 
-  // Fetch Tutors
-  const fetchTutors = useCallback(async () => {
-    setIsLoading(true);
-    const params = {
-      subject: subject || undefined,
-      city: city || undefined,
-      area: area || undefined,
-      qualification: qualification || undefined,
-      availability: availability || undefined,
-      teachingMode: teachingMode || undefined,
-      minRate: minRate || undefined,
-      maxRate: maxRate || undefined,
-      minExperience: minExperience || undefined,
-      minRating: minRating || undefined,
-      verifiedOnly: verifiedOnly ? 'true' : undefined,
-      sort,
-      page,
-      limit: 12
-    };
-
-    const res = await searchTutors(params);
-    if (res.success && res.data) {
-      setTutors(res.data.tutors || []);
-      setPagination(res.data.pagination || { total: 0, page: 1, limit: 12, totalPages: 1 });
-    }
-    setIsLoading(false);
-  }, [subject, city, area, qualification, availability, teachingMode, minRate, maxRate, minExperience, minRating, verifiedOnly, sort, page]);
-
-  useEffect(() => {
-    fetchTutors();
-  }, [fetchTutors]);
-
-  useEffect(() => {
-    let cancelled = false;
-    if (!isAuthenticated || !['student', 'parent'].includes(user?.role)) {
-      setAssignmentEligibility(null);
-      setEligibilityError('');
-      return () => { cancelled = true; };
-    }
-    setEligibilityLoading(true);
-    getTutorAssignmentEligibility().then(result => {
-      if (cancelled) return;
-      if (result.success) {
-        setAssignmentEligibility(result.data);
-        setEligibilityError('');
-      } else {
-        setEligibilityError(result.error);
-      }
-      setEligibilityLoading(false);
-    });
-    return () => { cancelled = true; };
-  }, [isAuthenticated, user?.role]);
-
-  useEffect(() => {
-    if (!isAuthenticated || !['student', 'parent', 'school'].includes(user?.role)) return;
-    getMyShortlist().then(result => {
-      if (result.success) {
-        setShortlistedMap(Object.fromEntries((result.data || []).map(item => [item.tutor?.id, true])));
-      }
-    });
-  }, [isAuthenticated, user?.role]);
+  const filters = useMemo(() => ({ subject, city, area, qualification, availability, teachingMode, minRate, maxRate, minExperience, minRating, verifiedOnly, sort, page }), [subject, city, area, qualification, availability, teachingMode, minRate, maxRate, minExperience, minRating, verifiedOnly, sort, page]);
+  const {
+    tutors, pagination, isLoading, shortlistedMap, setShortlistedMap,
+    assignmentEligibility, eligibilityLoading, eligibilityError, refreshAssignmentEligibility,
+    recommendations, recommendationLoading, recommendationError,
+    recommendationsLoaded, fetchRecommendations
+  } = useTutorDiscoveryData({
+    filters,
+    isAuthenticated,
+    role: user?.role,
+    preferredLanguage,
+    recommendationStudentId
+  });
 
   const handleResetFilters = () => {
     setSubject('');
@@ -182,44 +118,6 @@ const FindTutorsPage = ({ onNavigate, onNavigateBack, onSelectTutor, onCompareTu
     setSort('rating_desc');
     setPage(1);
   };
-
-  const fetchRecommendations = useCallback(async () => {
-    setRecommendationLoading(true);
-    setRecommendationError('');
-    const childrenList = assignmentEligibility?.children || [];
-    const params = {
-      subject: subject || undefined,
-      city: city || undefined,
-      area: area || undefined,
-      teachingMode: teachingMode || undefined,
-      budget: maxRate || undefined,
-      language: preferredLanguage || undefined,
-      availability: availability || undefined,
-      studentProfileId: user?.role === 'parent'
-        ? (recommendationStudentId || childrenList[0]?.studentProfileId)
-        : undefined
-    };
-    const result = await getRecommendedTutors(params);
-    if (result.success) {
-      setRecommendations(result.data?.recommendations || []);
-      setRecommendationsLoaded(true);
-    } else {
-      if (!result.error?.toLowerCase().includes('not eligible')) {
-        setRecommendationError(result.error);
-      } else {
-        setRecommendationError('');
-      }
-      setRecommendations([]);
-      setRecommendationsLoaded(false);
-    }
-    setRecommendationLoading(false);
-  }, [subject, city, area, teachingMode, maxRate, preferredLanguage, availability, recommendationStudentId, assignmentEligibility, user?.role]);
-
-  useEffect(() => {
-    if (isAuthenticated && ['student', 'parent'].includes(user?.role)) {
-      fetchRecommendations();
-    }
-  }, [isAuthenticated, user?.role, fetchRecommendations]);
 
   // Compare Toggle
   const handleToggleCompare = (tutor) => {
@@ -254,16 +152,11 @@ const FindTutorsPage = ({ onNavigate, onNavigateBack, onSelectTutor, onCompareTu
       onNavigate('login');
       return;
     }
-    setEligibilityLoading(true);
-    const eligibilityResult = await getTutorAssignmentEligibility();
-    setEligibilityLoading(false);
+    const eligibilityResult = await refreshAssignmentEligibility();
     if (!eligibilityResult.success) {
-      setEligibilityError(eligibilityResult.error);
       setRequestFeedback({ type: 'error', message: eligibilityResult.error });
       return;
     }
-    setAssignmentEligibility(eligibilityResult.data);
-    setEligibilityError('');
     if (user?.role === 'student' && !eligibilityResult.data.canRequest) {
       setRequestFeedback({ type: 'error', message: getTutorAssignmentMessage(eligibilityResult.data.reason) });
       return;

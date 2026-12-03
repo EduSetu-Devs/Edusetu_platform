@@ -1,6 +1,7 @@
-const fs = require('fs');
+﻿const fs = require('fs');
 const path = require('path');
 const { Op } = require('sequelize');
+const logger = require('../utils/logger');
 const {
   User, TeacherProfile, StudentProfile, ParentProfile, ParentStudent,
   TeachingSession, TeachingSessionParticipant, ClassResource, ClassNote, ClassFeedback,
@@ -87,7 +88,7 @@ const listResources = async (req, res) => {
     const resources = await ClassResource.findAll({ where: { teachingSessionId: session.id }, include: [{ model: User, as: 'uploader', attributes: ['name'] }], order: [['uploadedAt', 'DESC']] });
     return successResponse(res, 200, 'Class resources retrieved successfully', { resources: resources.map((item) => serializeResource(item, req)), count: resources.length });
   } catch (error) {
-    console.error('[List Class Resources Error]:', error.message);
+    logger.error({ err: error.message }, '[List Class Resources Error]:');
     return errorResponse(res, 500, 'Failed to retrieve class resources');
   }
 };
@@ -102,7 +103,7 @@ const uploadResource = async (req, res) => {
     return successResponse(res, 201, 'Class resource uploaded successfully', serializeResource(hydrated, req));
   } catch (error) {
     cleanupResource(req.file ? [req.file] : []);
-    console.error('[Upload Class Resource Error]:', error.message);
+    logger.error({ err: error.message }, '[Upload Class Resource Error]:');
     return errorResponse(res, 500, 'Failed to upload class resource');
   }
 };
@@ -125,7 +126,7 @@ const downloadResource = async (req, res) => {
     res.setHeader('Content-Disposition', `${req.query.download === '1' ? 'attachment' : 'inline'}; filename="${path.basename(resource.originalFilename).replace(/"/g, '')}"`);
     return res.sendFile(path.resolve(resource.storagePath));
   } catch (error) {
-    console.error('[Download Class Resource Error]:', error.message);
+    logger.error({ err: error.message }, '[Download Class Resource Error]:');
     return errorResponse(res, 500, 'Failed to access class resource');
   }
 };
@@ -142,7 +143,7 @@ const saveNote = async (req, res) => {
     await note.save();
     return successResponse(res, 200, 'Class notes saved successfully', note);
   } catch (error) {
-    console.error('[Save Class Note Error]:', error.message);
+    logger.error({ err: error.message }, '[Save Class Note Error]:');
     return errorResponse(res, 500, 'Failed to save class notes');
   }
 };
@@ -160,7 +161,7 @@ const saveFeedback = async (req, res) => {
     await record.save();
     return successResponse(res, 200, 'Class feedback saved successfully', record);
   } catch (error) {
-    console.error('[Save Class Feedback Error]:', error.message);
+    logger.error({ err: error.message }, '[Save Class Feedback Error]:');
     return errorResponse(res, 500, 'Failed to save class feedback');
   }
 };
@@ -171,7 +172,7 @@ const getSummary = async (req, res) => {
     if (!session) return errorResponse(res, 404, 'Teaching session not found');
     return successResponse(res, 200, 'Class summary retrieved successfully', formatSummary(session));
   } catch (error) {
-    console.error('[Get Class Summary Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Class Summary Error]:');
     return errorResponse(res, 500, 'Failed to retrieve class summary');
   }
 };
@@ -185,7 +186,7 @@ const getStudentHistory = async (req, res) => {
     const marks = await Marks.findAll({ where: { studentId: student.id }, order: [['examDate', 'DESC'], ['id', 'DESC']] });
     return successResponse(res, 200, 'Learning history retrieved successfully', { sessions: sessions.map((item) => ({ ...formatSummary(item), subject: item.subject?.name || item.subjectName || '' })), assignments: homeworks, grades: marks });
   } catch (error) {
-    console.error('[Get Student Learning History Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Student Learning History Error]:');
     return errorResponse(res, 500, 'Failed to retrieve learning history');
   }
 };
@@ -198,9 +199,11 @@ const getParentSessions = async (req, res) => {
     const sessions = await TeachingSession.findAll({ where: { studentProfileId: student.id }, include: sessionInclude, order: [['scheduledDate', 'DESC'], ['startTime', 'DESC']] });
     return successResponse(res, 200, 'Child class history retrieved successfully', { sessions: sessions.map(formatSummary), count: sessions.length });
   } catch (error) {
-    console.error('[Get Parent Sessions Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Parent Sessions Error]:');
     return errorResponse(res, 500, 'Failed to retrieve child class history');
   }
 };
 
 module.exports = { listResources, uploadResource, downloadResource, saveNote, saveFeedback, getSummary, getStudentHistory, getParentSessions };
+
+

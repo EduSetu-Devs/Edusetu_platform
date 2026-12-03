@@ -1,4 +1,4 @@
-const path = require('path');
+﻿const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 const { sequelize } = require('./src/config/db');
@@ -7,7 +7,7 @@ const { generateToken, verifyToken } = require('./src/utils/tokenHandler');
 const bcrypt = require('bcryptjs');
 
 console.log('====================================================');
-console.log('🔐 Running EduSetu Step 3 Authentication Test Suite');
+console.log('ðŸ” Running EduSetu Step 3 Authentication Test Suite');
 console.log('====================================================\n');
 
 let totalTests = 0;
@@ -16,10 +16,10 @@ let passedTests = 0;
 function assert(condition, testName) {
   totalTests++;
   if (condition) {
-    console.log(`✅ PASS [${totalTests}]: ${testName}`);
+    console.log(`âœ… PASS [${totalTests}]: ${testName}`);
     passedTests++;
   } else {
-    console.error(`❌ FAIL [${totalTests}]: ${testName}`);
+    console.error(`âŒ FAIL [${totalTests}]: ${testName}`);
     process.exitCode = 1;
   }
 }
@@ -113,7 +113,7 @@ async function runAuthTests() {
     }
 
     console.log(`\n====================================================`);
-    console.log(`📊 Auth Unit & Security Test Results: ${passedTests}/${totalTests} Passed`);
+    console.log(`ðŸ“Š Auth Unit & Security Test Results: ${passedTests}/${totalTests} Passed`);
     console.log(`====================================================\n`);
 
   } catch (error) {
@@ -123,3 +123,4 @@ async function runAuthTests() {
 }
 
 runAuthTests();
+

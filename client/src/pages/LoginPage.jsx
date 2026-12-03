@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { verifyAdminSecretPassword } from '../services/authService';
 import { Button } from '../components/ui/Button';
@@ -29,33 +29,28 @@ const accountTypes = [
   {
     id: 'student',
     title: 'Student',
-    emoji: '👨‍🎓',
     icon: GraduationCap,
     desc: 'Access your classroom, homework, exams, and AI study assistant'
   },
   {
     id: 'teacher',
     title: 'Teacher',
-    emoji: '👨‍🏫',
     icon: BookOpen,
     desc: 'Manage classes, attendance, grading, and parent communications'
   },
   {
     id: 'parent',
     title: 'Parent',
-    emoji: '👨‍👩‍👧',
     icon: HeartHandshake,
     desc: "Monitor your child's real-time progress and school updates"
   },
   {
     id: 'admin',
     title: 'Institutional Admin',
-    emoji: '🛡️',
     icon: ShieldCheck,
     desc: 'Institution governance, marketplace audits, and user approvals'
   }
 ];
-
 const LoginPage = ({
   onLoginSuccess,
   onNavigateToRegister,
@@ -181,16 +176,16 @@ const LoginPage = ({
       <div className="w-full max-w-5xl bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[620px]">
         
         {/* LEFT SHOWCASE PANEL (5 COLUMNS ON DESKTOP) */}
-        <div className="lg:col-span-5 bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+        <div className="lg:col-span-5 bg-coral text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
           {/* Subtle background glow circles */}
-          <div className="absolute -top-24 -left-24 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-24 -left-24 w-64 h-64 bg-charcoal/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-coral/20 rounded-full blur-3xl pointer-events-none" />
 
           {/* Top Brand */}
           <div className="relative z-10 space-y-4">
-            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-indigo-200">
-              <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-              <span>EduSetu Unified SaaS</span>
+            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-white">
+              <Sparkles className="w-3.5 h-3.5 text-white" />
+              <span>EduSetu Platform</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">
               Education Platform for Modern Institutions.
@@ -202,42 +197,42 @@ const LoginPage = ({
 
           {/* Live Platform Highlights */}
           <div className="relative z-10 space-y-3.5 my-8">
-            <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs">
-              <div className="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300 shrink-0">
+            <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-xs">
+              <div className="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center text-white shrink-0">
                 <Users className="w-4 h-4" />
               </div>
               <div>
                 <p className="text-xs font-bold text-white">Verified Academic Community</p>
-                <p className="text-2xs text-slate-400">Institutional rosters with strict role boundaries</p>
+                <p className="text-2xs text-white/80">Institutional rosters with strict role boundaries</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs">
-              <div className="w-9 h-9 rounded-xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center text-teal-300 shrink-0">
+            <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-xs">
+              <div className="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center text-white shrink-0">
                 <ShieldCheck className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-xs font-bold text-white">Secure OTP & Google Auth</p>
-                <p className="text-2xs text-slate-400">End-to-end token verification via Brevo & Firebase</p>
+                <p className="text-xs font-bold text-white">Secure Authentication </p>
+                <p className="text-2xs text-white/80">Fast sign-in with Google or verified credentials</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs">
-              <div className="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300 shrink-0">
+            <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-xs">
+              <div className="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center text-white shrink-0">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
               <div>
                 <p className="text-xs font-bold text-white">Full Privacy & Compliance</p>
-                <p className="text-2xs text-slate-400">Encrypted communications & parental oversight</p>
+                <p className="text-2xs text-white/80">Encrypted communications & parental oversight</p>
               </div>
             </div>
           </div>
 
           {/* Bottom Social Proof */}
-          <div className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between text-2xs text-slate-400 font-medium">
+          <div className="relative z-10 pt-4 border-t border-white/15 flex items-center justify-between text-2xs text-white/70 font-medium">
             <span>© 2026 EduSetu Platform</span>
-            <span className="text-emerald-400 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-white flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
               Systems Operational
             </span>
           </div>
@@ -264,13 +259,13 @@ const LoginPage = ({
                       key={acc.id}
                       type="button"
                       onClick={() => handleRoleChange(acc.id)}
-                      className={`py-2 px-2 rounded-xl text-xs font-semibold flex flex-col items-center gap-1 transition-all cursor-pointer ${
+                      className={`py-2 px-2 rounded-xl text-xs font-semibold flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
                         isSelected
-                          ? 'bg-white text-slate-900 shadow-2xs'
+                          ? 'bg-white text-indigo-600 shadow-2xs'
                           : 'text-slate-500 hover:text-slate-900'
                       }`}
                     >
-                      <span className="text-sm">{acc.emoji}</span>
+                      <acc.icon className={`w-4 h-4 ${isSelected ? 'text-indigo-600' : 'text-slate-400'}`} />
                       <span className="truncate">{acc.title.split(' ')[0]}</span>
                     </button>
                   );
@@ -290,8 +285,8 @@ const LoginPage = ({
 
             {/* Server Error Notice */}
             {authError && (
-              <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl flex items-start gap-2.5 text-xs text-rose-800">
-                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl flex items-start gap-2.5 text-xs text-charcoal">
+                <AlertCircle className="w-4 h-4 text-charcoal shrink-0 mt-0.5" />
                 <div>
                   <span className="font-semibold">Authentication Notice:</span> {authError}
                 </div>
@@ -301,12 +296,12 @@ const LoginPage = ({
             {/* ADMIN GATE: Passkey Entry Screen */}
             {isAdminMode && !adminVerificationToken ? (
               <form onSubmit={handleAdminVerifySubmit} className="space-y-4 pt-2">
-                <div className="p-4 bg-purple-50 border border-purple-200/80 rounded-2xl text-xs text-purple-950 space-y-1">
-                  <div className="font-bold flex items-center gap-1.5 text-purple-900">
-                    <KeyRound className="w-4 h-4 text-purple-700" />
+                <div className="p-4 bg-coral border border-purple-200/80 rounded-2xl text-xs text-charcoal space-y-1">
+                  <div className="font-bold flex items-center gap-1.5 text-charcoal">
+                    <KeyRound className="w-4 h-4 text-charcoal" />
                     <span>Administrator Master Gate</span>
                   </div>
-                  <p className="text-purple-800/80">
+                  <p className="text-charcoal/80">
                     Institutional governance accounts require master authorization passkey before proceeding.
                   </p>
                 </div>
@@ -338,7 +333,7 @@ const LoginPage = ({
                 <Button
                   type="submit"
                   variant="primary"
-                  className="w-full bg-purple-600 hover:bg-purple-700 focus-visible:ring-purple-500"
+                  className="w-full bg-coral hover:bg-coral focus-visible:ring-purple-500"
                   isLoading={isVerifyingAdmin}
                 >
                   Verify Master Gate
@@ -422,7 +417,7 @@ const LoginPage = ({
             <button
               type="button"
               onClick={onNavigateToRegister}
-              className="font-bold text-indigo-600 hover:text-indigo-700 underline cursor-pointer"
+              className="font-bold text-charcoal hover:text-charcoal underline cursor-pointer"
             >
               Create Account
             </button>
@@ -436,3 +431,6 @@ const LoginPage = ({
 };
 
 export default LoginPage;
+
+
+

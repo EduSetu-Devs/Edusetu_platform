@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const rateLimit = require('express-rate-limit');
 const router = express.Router();
 const authMiddleware = require('../middleware/authMiddleware');
@@ -21,3 +21,4 @@ router.get('/export', accountActionLimiter, exportAccountData);
 router.delete('/', accountActionLimiter, deleteAccount);
 
 module.exports = router;
+

@@ -1,4 +1,4 @@
-const { verifyToken } = require('../utils/tokenHandler');
+﻿const { verifyToken } = require('../utils/tokenHandler');
 const { parseCookies, SESSION_COOKIE_NAME } = require('../utils/authCookie');
 const User = require('../models/User');
 
@@ -80,3 +80,5 @@ const authMiddleware = async (req, res, next) => {
 };
 
 module.exports = authMiddleware;
+
+

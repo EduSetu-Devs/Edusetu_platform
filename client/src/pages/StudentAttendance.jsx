@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import { useAuth } from '../context/AuthContext';
+﻿import React, { useState, useEffect } from 'react';
 import { getStudentAttendance, getStudentAttendanceSummary } from '../services/studentService';
 import {
   Calendar,
@@ -13,27 +12,25 @@ import {
   ArrowLeft,
   AlertCircle,
   Loader2,
-  TrendingUp,
   Percent,
   Layers
 } from 'lucide-react';
 
 const statusBadgeStyles = {
-  present: 'bg-emerald-50 text-emerald-700 border-emerald-200 ring-1 ring-emerald-500/20',
-  absent: 'bg-rose-50 text-rose-700 border-rose-200 ring-1 ring-rose-500/20',
-  late: 'bg-amber-50 text-amber-700 border-amber-200 ring-1 ring-amber-500/20',
-  leave: 'bg-blue-50 text-blue-700 border-blue-200 ring-1 ring-blue-500/20'
+  present: 'bg-emerald-50 text-charcoal border-emerald-200 ring-1 ring-emerald-500/20',
+  absent: 'bg-rose-50 text-charcoal border-rose-200 ring-1 ring-rose-500/20',
+  late: 'bg-amber-50 text-charcoal border-amber-200 ring-1 ring-amber-500/20',
+  leave: 'bg-blue-50 text-charcoal border-blue-200 ring-1 ring-blue-500/20'
 };
 
 const statusIcons = {
-  present: <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />,
-  absent: <XCircle className="w-3.5 h-3.5 text-rose-600" />,
-  late: <Clock className="w-3.5 h-3.5 text-amber-600" />,
-  leave: <FileText className="w-3.5 h-3.5 text-blue-600" />
+  present: <CheckCircle2 className="w-3.5 h-3.5 text-charcoal" />,
+  absent: <XCircle className="w-3.5 h-3.5 text-charcoal" />,
+  late: <Clock className="w-3.5 h-3.5 text-charcoal" />,
+  leave: <FileText className="w-3.5 h-3.5 text-charcoal" />
 };
 
 const StudentAttendance = ({ onNavigateBack }) => {
-  const { user } = useAuth();
 
   const [attendanceList, setAttendanceList] = useState([]);
   const [summary, setSummary] = useState({
@@ -110,9 +107,9 @@ const StudentAttendance = ({ onNavigateBack }) => {
 
   // Helper for attendance progress bar coloring
   const getPercentageColor = (pct) => {
-    if (pct >= 75) return 'text-emerald-600 border-emerald-500 bg-emerald-50';
-    if (pct >= 60) return 'text-amber-600 border-amber-500 bg-amber-50';
-    return 'text-rose-600 border-rose-500 bg-rose-50';
+    if (pct >= 75) return 'text-charcoal border-emerald-500 bg-emerald-50';
+    if (pct >= 60) return 'text-charcoal border-amber-500 bg-amber-50';
+    return 'text-charcoal border-rose-500 bg-rose-50';
   };
 
   const getProgressBarBg = (pct) => {
@@ -129,7 +126,7 @@ const StudentAttendance = ({ onNavigateBack }) => {
         <div className="flex items-center space-x-3">
           <button
             onClick={onNavigateBack}
-            className="p-2.5 rounded-2xl bg-white border border-slate-200 text-slate-600 hover:text-indigo-600 hover:bg-slate-50 transition-colors shadow-xs"
+            className="p-2.5 rounded-2xl bg-white border border-slate-200 text-slate-600 hover:text-charcoal hover:bg-slate-50 transition-colors shadow-xs"
             title="Back to Dashboard"
           >
             <ArrowLeft className="w-5 h-5" />
@@ -139,7 +136,7 @@ const StudentAttendance = ({ onNavigateBack }) => {
               <h1 className="text-2xl font-black text-slate-900 tracking-tight">
                 My Attendance Records
               </h1>
-              <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-blue-50 text-blue-700 border border-blue-200">
+              <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-blue-50 text-charcoal border border-blue-200">
                 Step 4B Active
               </span>
             </div>
@@ -154,18 +151,18 @@ const StudentAttendance = ({ onNavigateBack }) => {
           disabled={isLoading}
           className="inline-flex items-center space-x-1.5 px-4 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-semibold shadow-xs transition-colors self-start sm:self-auto disabled:opacity-50"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? '' : ''}`} />
           <span>Refresh Data</span>
         </button>
       </div>
 
       {/* Error Alert */}
       {error && (
-        <div className="p-4 bg-rose-50 border border-rose-200 rounded-2xl flex items-start space-x-3 text-xs sm:text-sm text-rose-800 animate-fadeIn">
-          <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+        <div className="p-4 bg-rose-50 border border-rose-200 rounded-2xl flex items-start space-x-3 text-xs sm:text-sm text-charcoal">
+          <AlertCircle className="w-5 h-5 text-charcoal shrink-0 mt-0.5" />
           <div>
             <p className="font-bold">Attendance Error</p>
-            <p className="text-rose-700 mt-0.5">{error}</p>
+            <p className="text-charcoal mt-0.5">{error}</p>
           </div>
         </div>
       )}
@@ -196,7 +193,7 @@ const StudentAttendance = ({ onNavigateBack }) => {
             </div>
             <div className="flex justify-between text-[11px] text-slate-500 font-medium">
               <span>Required: 75% Minimum</span>
-              <span className={summary.attendancePercentage >= 75 ? 'text-emerald-600 font-bold' : 'text-rose-600 font-bold'}>
+              <span className={summary.attendancePercentage >= 75 ? 'text-charcoal font-bold' : 'text-charcoal font-bold'}>
                 {summary.attendancePercentage >= 75 ? 'Eligible' : 'Shortage'}
               </span>
             </div>
@@ -219,11 +216,11 @@ const StudentAttendance = ({ onNavigateBack }) => {
         <div className="p-5 rounded-3xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Present</span>
-            <div className="p-2 rounded-xl bg-emerald-50 text-emerald-600">
+            <div className="p-2 rounded-xl bg-emerald-50 text-charcoal">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-2xl font-black text-emerald-600 mt-3">{summary.present}</p>
+          <p className="text-2xl font-black text-charcoal mt-3">{summary.present}</p>
           <p className="text-[11px] text-slate-500 mt-1">Classes attended</p>
         </div>
 
@@ -231,11 +228,11 @@ const StudentAttendance = ({ onNavigateBack }) => {
         <div className="p-5 rounded-3xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Absent / Leaves</span>
-            <div className="p-2 rounded-xl bg-rose-50 text-rose-600">
+            <div className="p-2 rounded-xl bg-rose-50 text-charcoal">
               <XCircle className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-2xl font-black text-rose-600 mt-3">
+          <p className="text-2xl font-black text-charcoal mt-3">
             {summary.absent} <span className="text-xs font-normal text-slate-400">({summary.late}L / {summary.leave}Lv)</span>
           </p>
           <p className="text-[11px] text-slate-500 mt-1">Missed sessions</p>
@@ -247,7 +244,7 @@ const StudentAttendance = ({ onNavigateBack }) => {
       <section className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-xs">
         <form onSubmit={handleFilterSubmit} className="space-y-4">
           <div className="flex items-center space-x-2 text-slate-900 font-bold text-sm">
-            <Filter className="w-4 h-4 text-indigo-600" />
+            <Filter className="w-4 h-4 text-charcoal" />
             <span>Filter Attendance History</span>
           </div>
 
@@ -295,7 +292,7 @@ const StudentAttendance = ({ onNavigateBack }) => {
           <div className="flex items-center space-x-2 pt-1">
             <button
               type="submit"
-              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow-xs transition-colors"
+              className="px-4 py-2 bg-charcoal hover:bg-charcoal text-white font-semibold text-xs rounded-xl shadow-xs transition-colors"
             >
               Apply Filters
             </button>
@@ -323,7 +320,7 @@ const StudentAttendance = ({ onNavigateBack }) => {
 
         {isLoading ? (
           <div className="py-16 text-center space-y-3">
-            <Loader2 className="w-8 h-8 text-indigo-600 animate-spin mx-auto" />
+            <Loader2 className="w-8 h-8 text-charcoal mx-auto" />
             <p className="text-xs font-medium text-slate-500">Loading attendance history...</p>
           </div>
         ) : attendanceList.length === 0 ? (
@@ -338,7 +335,7 @@ const StudentAttendance = ({ onNavigateBack }) => {
             {(appliedFilters.subject || appliedFilters.startDate || appliedFilters.endDate) && (
               <button
                 onClick={handleClearFilters}
-                className="text-xs font-semibold text-indigo-600 hover:underline"
+                className="text-xs font-semibold text-charcoal hover:underline"
               >
                 Clear all filters
               </button>
@@ -388,3 +385,5 @@ const StudentAttendance = ({ onNavigateBack }) => {
 };
 
 export default StudentAttendance;
+
+

@@ -1,4 +1,4 @@
-const getStudentAge = (dateOfBirth, referenceDate = new Date()) => {
+﻿const getStudentAge = (dateOfBirth, referenceDate = new Date()) => {
   if (typeof dateOfBirth !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dateOfBirth)) {
     return { age: null, reason: dateOfBirth ? 'dob_invalid' : 'dob_missing' };
   }
@@ -50,3 +50,5 @@ const getTutorAssignmentDecision = (student, requesterRole, referenceDate = new 
 };
 
 module.exports = { getStudentAge, getTutorAssignmentDecision };
+
+

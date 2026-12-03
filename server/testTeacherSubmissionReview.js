@@ -1,4 +1,4 @@
-require('dotenv').config({ path: require('path').join(__dirname, '.env') });
+﻿require('dotenv').config({ path: require('path').join(__dirname, '.env') });
 const path = require('path');
 const assert = require('assert');
 const fs = require('fs');
@@ -30,10 +30,10 @@ let total = 0;
 const check = (condition, name) => {
   total += 1;
   if (condition) {
-    console.log(`  ✅ PASS [${total}]: ${name}`);
+    console.log(`  âœ… PASS [${total}]: ${name}`);
     passed += 1;
   } else {
-    console.error(`  ❌ FAIL [${total}]: ${name}`);
+    console.error(`  âŒ FAIL [${total}]: ${name}`);
     throw new Error(`Assertion failed: ${name}`);
   }
 };
@@ -161,7 +161,7 @@ const startTestServer = async () => {
 const run = async () => {
   try {
     console.log('================================================================');
-    console.log('🔍 Running EduSetu Teacher Assignment Submission Review Test Suite');
+    console.log('ðŸ” Running EduSetu Teacher Assignment Submission Review Test Suite');
     console.log('================================================================\n');
 
     await startTestServer();
@@ -462,7 +462,7 @@ const run = async () => {
     check(student2CrossAtt.status === 403, 'Student 2 is denied (HTTP 403) from downloading Student 1 submission attachment');
 
     console.log(`\n================================================================`);
-    console.log(`🎉 Teacher Submission Review Tests: ${passed}/${total} checks passed!`);
+    console.log(`ðŸŽ‰ Teacher Submission Review Tests: ${passed}/${total} checks passed!`);
     console.log(`================================================================\n`);
 
   } finally {
@@ -493,3 +493,5 @@ run().catch((err) => {
   console.error(`Teacher Submission Review test failed: ${err.message}`);
   process.exitCode = 1;
 });
+
+

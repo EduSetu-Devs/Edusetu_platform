@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import GoogleAuthButton from '../components/ui/GoogleAuthButton';
 import {
@@ -27,8 +27,8 @@ const roleOptions = [
     icon: GraduationCap,
     color: 'blue',
     borderHover: 'hover:border-blue-500 hover:shadow-blue-500/10',
-    bgBadge: 'bg-blue-50 text-blue-700 border-blue-200',
-    iconBg: 'bg-blue-100 text-blue-700',
+    bgBadge: 'bg-blue-50 text-charcoal border-blue-200',
+    iconBg: 'bg-blue-100 text-charcoal',
     description: 'Access your class schedules, daily homework, exam marks, and academic notices.'
   },
   {
@@ -38,8 +38,8 @@ const roleOptions = [
     icon: BookOpen,
     color: 'indigo',
     borderHover: 'hover:border-indigo-500 hover:shadow-indigo-500/10',
-    bgBadge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-    iconBg: 'bg-indigo-100 text-indigo-700',
+    bgBadge: 'bg-charcoal text-white border-indigo-200',
+    iconBg: 'bg-charcoal text-white',
     description: 'Manage assigned class rosters, attendance registers, assignments, and parent communication.'
   },
   {
@@ -49,8 +49,8 @@ const roleOptions = [
     icon: HeartHandshake,
     color: 'emerald',
     borderHover: 'hover:border-emerald-500 hover:shadow-emerald-500/10',
-    bgBadge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    iconBg: 'bg-emerald-100 text-emerald-700',
+    bgBadge: 'bg-emerald-50 text-charcoal border-emerald-200',
+    iconBg: 'bg-emerald-100 text-charcoal',
     description: "Monitor your ward's attendance, report cards, homework, and chat directly with teachers."
   }
 ];
@@ -215,7 +215,7 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
   const currentRoleMeta = roleOptions.find((r) => r.id === selectedRole) || roleOptions[0];
 
   return (
-    <div className="max-w-3xl mx-auto my-6 px-4 animate-fadeIn">
+    <div className="max-w-3xl mx-auto my-6 px-4 ">
       
       {/* STEP 1: ROLE SELECTION SCREEN */}
       {step === 'role-select' && (
@@ -223,7 +223,7 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
           
           {/* Header */}
           <div className="text-center space-y-3 max-w-xl mx-auto">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center mx-auto shadow-md shadow-indigo-500/20">
+            <div className="w-12 h-12 rounded-2xl bg-coral text-white flex items-center justify-center mx-auto shadow-md shadow-indigo-500/20">
               <Sparkles className="w-6 h-6" />
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
@@ -255,9 +255,9 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
                   </div>
 
                   <div className="space-y-1.5 flex-1">
-                    <h3 className="text-base font-black text-slate-900 group-hover:text-indigo-600 transition-colors flex items-center justify-between">
+                    <h3 className="text-base font-black text-slate-900 group-hover:text-charcoal transition-colors flex items-center justify-between">
                       <span>{opt.title}</span>
-                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-1 transition-all" />
+                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-charcoal group-hover:translate-x-1 transition-all" />
                     </h3>
                     <p className="text-xs text-slate-500 leading-relaxed">
                       {opt.description}
@@ -274,7 +274,7 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
             <button
               type="button"
               onClick={onNavigateToLogin}
-              className="font-bold text-indigo-600 hover:text-indigo-700 underline"
+              className="font-bold text-charcoal hover:text-charcoal underline"
             >
               Sign In to EduSetu
             </button>
@@ -285,7 +285,7 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
 
       {/* STEP 2: REGISTRATION FORM FOR SELECTED ROLE */}
       {step === 'form' && (
-        <div className="max-w-xl mx-auto bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6 animate-fadeIn">
+        <div className="max-w-xl mx-auto bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6 ">
           
           {/* Top Bar with Back Button & Role Badge */}
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -295,7 +295,7 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
                 setStep('role-select');
                 if (authError) setAuthError(null);
               }}
-              className="text-xs font-bold text-slate-600 hover:text-indigo-600 flex items-center space-x-1.5 transition-colors group px-2.5 py-1.5 rounded-xl hover:bg-slate-100"
+              className="text-xs font-bold text-slate-600 hover:text-charcoal flex items-center space-x-1.5 transition-colors group px-2.5 py-1.5 rounded-xl hover:bg-slate-100"
             >
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
               <span>Change Role</span>
@@ -319,11 +319,11 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
 
           {/* Server Auth Error Banner */}
           {authError && (
-            <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-2xl flex items-start space-x-2.5 text-xs text-rose-800 animate-fadeIn">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+            <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-2xl flex items-start space-x-2.5 text-xs text-charcoal">
+              <AlertCircle className="w-4 h-4 text-charcoal shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold">Registration Error</p>
-                <p className="text-rose-700">{authError}</p>
+                <p className="text-charcoal">{authError}</p>
               </div>
             </div>
           )}
@@ -365,7 +365,7 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
                 />
               </div>
               {localErrors.name && (
-                <p className="text-xs text-rose-600 font-medium pl-1">{localErrors.name}</p>
+                <p className="text-xs text-charcoal font-medium pl-1">{localErrors.name}</p>
               )}
             </div>
 
@@ -386,7 +386,7 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
                 />
               </div>
               {localErrors.email && (
-                <p className="text-xs text-rose-600 font-medium pl-1">{localErrors.email}</p>
+                <p className="text-xs text-charcoal font-medium pl-1">{localErrors.email}</p>
               )}
             </div>
 
@@ -417,7 +417,7 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
                   </button>
                 </div>
                 {localErrors.password && (
-                  <p className="text-xs text-rose-600 font-medium pl-1">{localErrors.password}</p>
+                  <p className="text-xs text-charcoal font-medium pl-1">{localErrors.password}</p>
                 )}
               </div>
 
@@ -437,7 +437,7 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
                   />
                 </div>
                 {localErrors.confirmPassword && (
-                  <p className="text-xs text-rose-600 font-medium pl-1">{localErrors.confirmPassword}</p>
+                  <p className="text-xs text-charcoal font-medium pl-1">{localErrors.confirmPassword}</p>
                 )}
               </div>
 
@@ -468,26 +468,26 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
                 name="acceptedTerms"
                 checked={formData.acceptedTerms}
                 onChange={(e) => setFormData((prev) => ({ ...prev, acceptedTerms: e.target.checked }))}
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-charcoal focus:ring-indigo-500"
               />
               <span>
-                I agree to the <a href="/terms" className="font-bold text-indigo-600 hover:underline">Terms of Service</a> and{' '}
-                <a href="/privacy" className="font-bold text-indigo-600 hover:underline">Privacy Policy</a>, and I consent to EduSetu processing my data to provide the service. For students under 18, a parent or guardian must provide consent.
+                I agree to the <a href="/terms" className="font-bold text-charcoal hover:underline">Terms of Service</a> and{' '}
+                <a href="/privacy" className="font-bold text-charcoal hover:underline">Privacy Policy</a>, and I consent to EduSetu processing my data to provide the service. For students under 18, a parent or guardian must provide consent.
               </span>
             </label>
             {localErrors.acceptedTerms && (
-              <p className="text-xs text-rose-600 font-medium pl-1">{localErrors.acceptedTerms}</p>
+              <p className="text-xs text-charcoal font-medium pl-1">{localErrors.acceptedTerms}</p>
             )}
 
             {/* Submit Button */}
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold text-sm rounded-xl shadow-md shadow-indigo-500/25 transition-all flex items-center justify-center space-x-2 disabled:opacity-50 mt-4"
+              className="w-full py-3 px-4 bg-charcoal hover:bg-charcoal active:bg-charcoal text-white font-bold text-sm rounded-xl shadow-md shadow-indigo-500/25 transition-all flex items-center justify-center space-x-2 disabled:opacity-50 mt-4"
             >
               {isSubmitting ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 className="w-4 h-4 " />
                   <span>Registering {currentRoleMeta.title}...</span>
                 </>
               ) : (
@@ -506,7 +506,7 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
             <button
               type="button"
               onClick={onNavigateToLogin}
-              className="font-bold text-indigo-600 hover:text-indigo-700 underline"
+              className="font-bold text-charcoal hover:text-charcoal underline"
             >
               Sign In
             </button>
@@ -517,7 +517,7 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
 
       {/* STEP 3: EMAIL VERIFICATION OTP SCREEN */}
       {step === 'otp' && (
-        <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6 animate-fadeIn">
+        <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6 ">
 
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <button
@@ -526,20 +526,20 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
                 setStep('form');
                 if (authError) setAuthError(null);
               }}
-              className="text-xs font-bold text-slate-600 hover:text-indigo-600 flex items-center space-x-1.5 transition-colors group px-2.5 py-1.5 rounded-xl hover:bg-slate-100"
+              className="text-xs font-bold text-slate-600 hover:text-charcoal flex items-center space-x-1.5 transition-colors group px-2.5 py-1.5 rounded-xl hover:bg-slate-100"
             >
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
               <span>Back to Form</span>
             </button>
 
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center space-x-1">
+            <span className="px-3 py-1 rounded-full text-xs font-bold bg-charcoal text-white border border-indigo-200 flex items-center space-x-1">
               <Mail className="w-3.5 h-3.5" />
-              <span>Email Verification</span>
+              <span>Email Verification </span>
             </span>
           </div>
 
           <div className="text-center space-y-2">
-            <div className="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center mx-auto shadow-xs">
+            <div className="w-14 h-14 rounded-2xl bg-charcoal text-white flex items-center justify-center mx-auto shadow-xs">
               <Mail className="w-7 h-7" />
             </div>
             <h2 className="text-2xl font-black text-slate-900 tracking-tight">
@@ -551,13 +551,13 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
           </div>
 
           {devOtp && (
-            <div className="p-4 bg-indigo-50 border border-indigo-200 rounded-2xl space-y-2 animate-fadeIn">
+            <div className="p-4 bg-charcoal border border-indigo-200 rounded-2xl space-y-2 ">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-indigo-900 flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-indigo-600" />
+                <span className="text-xs font-bold text-charcoal flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-charcoal" />
                   Your Verification Code:
                 </span>
-                <span className="text-base font-black font-mono text-indigo-700 bg-white px-3 py-1 rounded-xl border border-indigo-200 tracking-widest">
+                <span className="text-base font-black font-mono text-charcoal bg-white px-3 py-1 rounded-xl border border-indigo-200 tracking-widest">
                   {devOtp}
                 </span>
               </div>
@@ -567,29 +567,29 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
                   setOtpCode(devOtp);
                   if (localErrors.otp) setLocalErrors((prev) => ({ ...prev, otp: '' }));
                 }}
-                className="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1.5"
+                className="w-full py-2 bg-charcoal hover:bg-charcoal text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1.5"
               >
-                <span>Click to Auto-fill Code ({devOtp})</span>
+                <span>Click to Auto-steel Code ({devOtp})</span>
               </button>
             </div>
           )}
 
           {successMessage && !devOtp && (
-            <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-start space-x-2.5 text-xs text-emerald-800 animate-fadeIn">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+            <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-start space-x-2.5 text-xs text-charcoal">
+              <CheckCircle2 className="w-4 h-4 text-charcoal shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold">OTP Sent</p>
-                <p className="text-emerald-700">{successMessage}</p>
+                <p className="text-charcoal">{successMessage}</p>
               </div>
             </div>
           )}
 
           {authError && (
-            <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-2xl flex items-start space-x-2.5 text-xs text-rose-800 animate-fadeIn">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+            <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-2xl flex items-start space-x-2.5 text-xs text-charcoal">
+              <AlertCircle className="w-4 h-4 text-charcoal shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold">Verification Error</p>
-                <p className="text-rose-700">{authError}</p>
+                <p className="text-charcoal">{authError}</p>
               </div>
             </div>
           )}
@@ -643,7 +643,7 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
                 ))}
               </div>
               {localErrors.otp && (
-                <p className="text-xs text-rose-600 font-medium text-center">{localErrors.otp}</p>
+                <p className="text-xs text-charcoal font-medium text-center">{localErrors.otp}</p>
               )}
               <p className="text-[11px] text-slate-400 text-center pt-1">
                 Code is valid for 10 minutes. Check server console if running in development mode.
@@ -653,11 +653,11 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
             <button
               type="submit"
               disabled={isSubmitting || otpCode.length !== 6}
-              className="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold text-sm rounded-xl shadow-md shadow-indigo-500/25 transition-all flex items-center justify-center space-x-2 disabled:opacity-50"
+              className="w-full py-3 px-4 bg-charcoal hover:bg-charcoal active:bg-charcoal text-white font-bold text-sm rounded-xl shadow-md shadow-indigo-500/25 transition-all flex items-center justify-center space-x-2 disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 className="w-4 h-4 " />
                   <span>Verifying & Registering...</span>
                 </>
               ) : (
@@ -676,7 +676,7 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
               type="button"
               onClick={handleResendOtp}
               disabled={isSubmitting}
-              className="font-bold text-indigo-600 hover:text-indigo-700 underline disabled:opacity-50"
+              className="font-bold text-charcoal hover:text-charcoal underline disabled:opacity-50"
             >
               Resend OTP
             </button>
@@ -691,3 +691,5 @@ const RegisterPage = ({ onNavigateToLogin, onRegisterSuccess }) => {
 };
 
 export default RegisterPage;
+
+

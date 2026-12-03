@@ -1,4 +1,4 @@
-const { DataTypes } = require('sequelize');
+﻿const { DataTypes } = require('sequelize');
 const bcrypt = require('bcryptjs');
 const { sequelize } = require('../config/db');
 
@@ -140,3 +140,5 @@ User.prototype.toJSON = function () {
 };
 
 module.exports = User;
+
+

@@ -1,4 +1,4 @@
-const { Op } = require('sequelize');
+﻿const { Op } = require('sequelize');
 const { SchoolProfile, TutorProfile, TutorSubject, User } = require('../models');
 
 /**
@@ -236,3 +236,4 @@ module.exports = {
   upsertSchoolProfile,
   searchTeachersForSchool
 };
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Role-Based Access Control (RBAC) Middleware
  * Restricts access to routes based on user roles
  * @param  {...String} allowedRoles - e.g. 'admin', 'teacher', 'student', 'parent'
@@ -33,3 +33,5 @@ module.exports = {
   authorizeRoles,
   requireAdmin
 };
+
+

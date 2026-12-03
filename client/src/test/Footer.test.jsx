@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+﻿import { render, screen } from '@testing-library/react';
 import Footer from '../components/Footer';
 
 describe('Footer', () => {
@@ -7,3 +7,4 @@ describe('Footer', () => {
     expect(screen.getByText(/EduSetu/i)).toBeInTheDocument();
   });
 });
+

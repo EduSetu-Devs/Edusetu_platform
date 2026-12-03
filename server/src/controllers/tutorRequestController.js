@@ -1,4 +1,4 @@
-const {
+﻿const {
   sequelize,
   TutorRequest,
   TutorProfile,
@@ -546,3 +546,4 @@ module.exports = {
   rejectRequest,
   cancelRequest
 };
+

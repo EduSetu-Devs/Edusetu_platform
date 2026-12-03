@@ -1,4 +1,4 @@
-const metrics = {
+﻿const metrics = {
   requestsTotal: 0,
   requestsByStatus: {},
   requestsByRoute: {},
@@ -27,3 +27,4 @@ const metricsMiddleware = (req, res, next) => {
 const getMetrics = () => metrics;
 
 module.exports = { metricsMiddleware, getMetrics };
+

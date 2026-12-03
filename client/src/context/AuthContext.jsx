@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+﻿import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import {
   loginUser,
   adminLoginUser,
@@ -13,9 +13,7 @@ import {
   signInWithGoogle,
   getGoogleRedirectResult,
   getPendingGoogleRole,
-  clearPendingGoogleRole,
-  loginWithEmailFirebase,
-  registerWithEmailFirebase
+  clearPendingGoogleRole
 } from '../config/firebase';
 import { syncUserProfileFirestore } from '../services/firestoreService';
 import { connectSocket, disconnectSocket } from '../services/socket';
@@ -214,3 +212,5 @@ export const useAuth = () => {
 };
 
 export default AuthContext;
+
+

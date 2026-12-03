@@ -1,9 +1,10 @@
-const { Op } = require('sequelize');
+﻿const { Op } = require('sequelize');
 const fs = require('fs');
 const { User, StudentProfile, TeacherProfile, Homework, HomeworkSubmission, SubmissionAttachment, sequelize } = require('../models');
 const { successResponse, errorResponse } = require('../utils/responseHandler');
 const { notifyForHomework, notifyForHomeworkGraded } = require('../services/notificationService');
 const { SUBMISSION_UPLOAD_DIR } = require('../middleware/submissionUpload');
+const logger = require('../utils/logger');
 
 const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 const VALID_STATUSES = ['active', 'closed', 'draft'];
@@ -83,13 +84,13 @@ const createHomework = async (req, res) => {
 
     // Notify students and parents asynchronously
     notifyForHomework(homework).catch((err) =>
-      console.error('[Notification Error on createHomework]:', err.message)
+      logger.error({ err: err.message }, '[Notification Error on createHomework]:')
     );
 
     return successResponse(res, 201, 'Homework assignment created successfully', homework);
 
   } catch (error) {
-    console.error('[Create Teacher Homework Error]:', error.message);
+    logger.error({ err: error.message }, '[Create Teacher Homework Error]:');
     return errorResponse(res, 500, 'Failed to create homework assignment');
   }
 };
@@ -209,7 +210,7 @@ const getMyHomework = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Teacher Homework Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Teacher Homework Error]:');
     return errorResponse(res, 500, 'Failed to retrieve homework assignments');
   }
 };
@@ -282,7 +283,7 @@ const getHomeworkDetails = async (req, res) => {
     return successResponse(res, 200, 'Homework details retrieved successfully', responsePayload);
 
   } catch (error) {
-    console.error('[Get Teacher Homework Details Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Teacher Homework Details Error]:');
     return errorResponse(res, 500, 'Failed to retrieve homework details');
   }
 };
@@ -343,7 +344,7 @@ const updateHomework = async (req, res) => {
     return successResponse(res, 200, 'Homework assignment updated successfully', homework);
 
   } catch (error) {
-    console.error('[Update Teacher Homework Error]:', error.message);
+    logger.error({ err: error.message }, '[Update Teacher Homework Error]:');
     return errorResponse(res, 500, 'Failed to update homework assignment');
   }
 };
@@ -382,7 +383,7 @@ const deleteHomework = async (req, res) => {
     return successResponse(res, 200, 'Homework assignment deleted successfully');
 
   } catch (error) {
-    console.error('[Delete Teacher Homework Error]:', error.message);
+    logger.error({ err: error.message }, '[Delete Teacher Homework Error]:');
     return errorResponse(res, 500, 'Failed to delete homework assignment');
   }
 };
@@ -527,7 +528,7 @@ const getHomeworkSubmissions = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Homework Submissions Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Homework Submissions Error]:');
     return errorResponse(res, 500, 'Failed to retrieve homework submissions');
   }
 };
@@ -647,7 +648,7 @@ const getSubmissionDetails = async (req, res) => {
     return successResponse(res, 200, 'Submission details retrieved successfully', responsePayload);
 
   } catch (error) {
-    console.error('[Get Submission Details Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Submission Details Error]:');
     return errorResponse(res, 500, 'Failed to retrieve submission details');
   }
 };
@@ -707,7 +708,7 @@ const gradeSubmission = async (req, res) => {
           await notifyForHomeworkGraded(homework, submission, studentProfile);
         }
       } catch (err) {
-        console.error('[Notification Error on gradeSubmission]:', err.message);
+        logger.error({ err: err.message }, '[Notification Error on gradeSubmission]:');
       }
     })();
 
@@ -721,7 +722,7 @@ const gradeSubmission = async (req, res) => {
       status: submission.status
     });
   } catch (error) {
-    console.error('[Grade Submission Error]:', error.message);
+    logger.error({ err: error.message }, '[Grade Submission Error]:');
     return errorResponse(res, 500, 'Failed to save submission grade');
   }
 };
@@ -736,3 +737,5 @@ module.exports = {
   getSubmissionDetails,
   gradeSubmission
 };
+
+

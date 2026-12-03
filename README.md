@@ -132,7 +132,7 @@ EduSetu Platform
 ## 🚀 Quick Start Guide
 
 ### Prerequisites
-- **Node.js**: v18.x or higher
+- **Node.js**: v20.x or higher
 - **MySQL Server**: v8.0 running locally or in the cloud
 - **Python**: v3.10+ (for running DeepEval benchmarks)
 
@@ -257,7 +257,7 @@ Before exposing EduSetu to real students:
 2. Configure `CLIENT_URL` / `CORS_ORIGIN` to the exact HTTPS origin, set `AUTH_COOKIE_SECURE=true`, and keep `AUTH_COOKIE_SAMESITE=lax` for same-site deployments.
 3. Configure transactional SMTP with SPF, DKIM, and DMARC. Production startup fails if SMTP is missing, and verification emails fail closed.
 4. Run `npm run check:prod` in the release environment. The server refuses to start with insecure or placeholder secrets.
-5. Apply `server/migrations/20261101-production-hardening.sql` to add consent columns, AI usage counters, and hot-path indexes. Set `DB_SYNC=true` only for an initial bootstrap; normal production deploys rely on migrations.
+5. For a new empty database only, run `cd server && CONFIRM_DB_BOOTSTRAP=BOOTSTRAP npm run db:bootstrap`. Check an existing database first with `cd server && npm run migrate:status`; after a verified backup, run `npm run migrate` before starting the production API. Production startup rejects pending migrations and `DB_SYNC=true`.
 6. Run `CONFIRM_DEMO_ROTATION=ROTATE npm run rotate-demo-credentials` against any database that still contains demo accounts.
 7. Keep `ALLOW_UNVERIFIED_REGISTRATION=false` and `SEED_INDIAN_TUTORS=false` in production.
 8. Review `SECURITY.md`, `docs/PRODUCTION_LAUNCH_CHECKLIST.md`, `docs/INCIDENT_RESPONSE.md`, and `docs/LEGAL_AND_COMPLIANCE.md`.

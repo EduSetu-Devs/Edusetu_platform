@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Loader2 } from 'lucide-react';
 
 const variants = {
@@ -35,11 +35,11 @@ export const Button = React.forwardRef(({
       ref={ref}
       type={type}
       disabled={isDisabled}
-      className={`inline-flex items-center justify-center font-medium transition-all duration-150 select-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${variants[variant] || variants.primary} ${sizes[size] || sizes.md} ${className}`}
+      className={`inline-flex items-center justify-center font-medium transition-[transform,background-color,border-color,color,box-shadow] duration-150 ease-out select-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${variants[variant] || variants.primary} ${sizes[size] || sizes.md} ${className}`}
       {...props}
     >
       {isLoading ? (
-        <Loader2 className="w-4 h-4 animate-spin text-current shrink-0" />
+        <Loader2 className="w-4 h-4  text-current shrink-0" />
       ) : Icon ? (
         <Icon className="w-4 h-4 shrink-0" />
       ) : null}
@@ -53,3 +53,6 @@ export const Button = React.forwardRef(({
 
 Button.displayName = 'Button';
 export default Button;
+
+
+

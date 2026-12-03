@@ -1,4 +1,4 @@
-const { Op } = require('sequelize');
+﻿const { Op } = require('sequelize');
 const {
   Notification,
   User,
@@ -9,6 +9,7 @@ const {
   Conversation
 } = require('../models');
 const { emitNewNotification } = require('../socket');
+const logger = require('../utils/logger');
 
 /**
  * Create a single notification safely and emit real-time event
@@ -48,7 +49,7 @@ const createNotification = async ({
 
     return notif;
   } catch (error) {
-    console.error('[NotificationService createNotification Error]:', error.message);
+    logger.error({ err: error.message }, '[NotificationService createNotification Error]:');
     return null;
   }
 };
@@ -91,7 +92,7 @@ const createBulkNotifications = async (items = []) => {
 
     return createdItems;
   } catch (error) {
-    console.error('[NotificationService createBulkNotifications Error]:', error.message);
+    logger.error({ err: error.message }, '[NotificationService createBulkNotifications Error]:');
     return [];
   }
 };
@@ -160,7 +161,7 @@ const notifyForHomework = async (homework) => {
 
     await createBulkNotifications(notifs);
   } catch (error) {
-    console.error('[NotificationService notifyForHomework Error]:', error.message);
+    logger.error({ err: error.message }, '[NotificationService notifyForHomework Error]:');
   }
 };
 
@@ -225,7 +226,7 @@ const notifyForAttendance = async (attendanceRecord, studentProfile) => {
 
     await createBulkNotifications(notifs);
   } catch (error) {
-    console.error('[NotificationService notifyForAttendance Error]:', error.message);
+    logger.error({ err: error.message }, '[NotificationService notifyForAttendance Error]:');
   }
 };
 
@@ -288,7 +289,7 @@ const notifyForMarks = async (marksRecord, studentProfile) => {
 
     await createBulkNotifications(notifs);
   } catch (error) {
-    console.error('[NotificationService notifyForMarks Error]:', error.message);
+    logger.error({ err: error.message }, '[NotificationService notifyForMarks Error]:');
   }
 };
 
@@ -324,7 +325,7 @@ const notifyForMessage = async (messageRecord, conversation, senderUser) => {
       relatedEntityId: conversation.id
     });
   } catch (error) {
-    console.error('[NotificationService notifyForMessage Error]:', error.message);
+    logger.error({ err: error.message }, '[NotificationService notifyForMessage Error]:');
   }
 };
 
@@ -354,7 +355,7 @@ const notifyForHomeworkSubmission = async (homework, submission, studentProfile)
       relatedEntityId: submission.id
     });
   } catch (error) {
-    console.error('[NotificationService notifyForHomeworkSubmission Error]:', error.message);
+    logger.error({ err: error.message }, '[NotificationService notifyForHomeworkSubmission Error]:');
   }
 };
 
@@ -420,7 +421,7 @@ const notifyForHomeworkGraded = async (homework, submission, studentProfile) => 
 
     await createBulkNotifications(notifs);
   } catch (error) {
-    console.error('[NotificationService notifyForHomeworkGraded Error]:', error.message);
+    logger.error({ err: error.message }, '[NotificationService notifyForHomeworkGraded Error]:');
   }
 };
 
@@ -475,7 +476,7 @@ const getUserNotifications = async (
       notifications: rows
     };
   } catch (error) {
-    console.error('[NotificationService getUserNotifications Error]:', error.message);
+    logger.error({ err: error.message }, '[NotificationService getUserNotifications Error]:');
     throw error;
   }
 };
@@ -563,3 +564,5 @@ module.exports = {
   markAllAsRead,
   deleteNotification
 };
+
+

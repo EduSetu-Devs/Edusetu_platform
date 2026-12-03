@@ -1,10 +1,37 @@
-const { Server } = require('socket.io');
+﻿const { Server } = require('socket.io');
 const { verifyToken } = require('./utils/tokenHandler');
 const { parseCookies, SESSION_COOKIE_NAME } = require('./utils/authCookie');
 const { createCorsOriginValidator } = require('./utils/originUtils');
 const { TeachingSession, TeachingSessionParticipant, TeacherProfile, StudentProfile, User, Attendance } = require('./models');
+const logger = require('./utils/logger');
 
 let io = null;
+
+/**
+ * Enable the Redis adapter so realtime events fan out across every server
+ * instance. The adapter packages are declared dependencies, so a failure here
+ * is a real deployment problem and is reported as an error rather than being
+ * swallowed into a silent in-memory fallback.
+ */
+const enableRedisAdapter = async () => {
+  if (!process.env.REDIS_URL) return;
+
+  try {
+    const { createAdapter } = require('@socket.io/redis-adapter');
+    const { createClient } = require('redis');
+
+    const pubClient = createClient({ url: process.env.REDIS_URL });
+    const subClient = pubClient.duplicate();
+    await Promise.all([pubClient.connect(), subClient.connect()]);
+    io.adapter(createAdapter(pubClient, subClient));
+    logger.info('Socket.IO Redis adapter enabled for multi-instance scaling');
+  } catch (err) {
+    logger.error(
+      { err: err.message },
+      'Socket.IO Redis adapter failed to initialise - realtime events will NOT fan out across instances'
+    );
+  }
+};
 
 /**
  * Initialize Socket.IO with HTTP server and JWT authentication
@@ -21,6 +48,9 @@ const initSocket = (httpServer) => {
     pingTimeout: 60000,
     pingInterval: 25000
   });
+
+  // Optional Redis adapter for horizontal scaling across multiple server instances
+  enableRedisAdapter();
 
   // Socket Authentication Middleware
   io.use(async (socket, next) => {
@@ -66,7 +96,7 @@ const initSocket = (httpServer) => {
     const userRoom = `user_${user.id}`;
     socket.join(userRoom);
 
-    console.log(`[Socket] User connected: ${user.name || 'User'} (ID: ${user.id}, Role: ${user.role}) joined ${userRoom}`);
+    logger.info(`[Socket] User connected: ${user.name || 'User'} (ID: ${user.id}, Role: ${user.role}) joined ${userRoom}`);
 
     socket.emit('authenticated', {
       success: true,
@@ -142,7 +172,7 @@ const initSocket = (httpServer) => {
         });
         return acknowledge({ success: true, sessionId: session.id, room, role: socket.user.role });
       } catch (error) {
-        console.error('[Socket Classroom Join Error]:', error.message);
+        logger.error({ err: error.message }, '[Socket Classroom Join Error]:');
         return acknowledge({ success: false, message: 'Unable to join classroom' });
       }
     });
@@ -156,7 +186,7 @@ const initSocket = (httpServer) => {
       TeachingSessionParticipant.update(
         { leftAt: new Date() },
         { where: { teachingSessionId: socket.data.classroomId, userId: socket.user.id, leftAt: null } }
-      ).catch((error) => console.error('[Socket Classroom Leave Error]:', error.message));
+      ).catch((error) => logger.error({ err: error.message }, '[Socket Classroom Leave Error]:'));
       socket.leave(socket.data.classroomRoom);
       socket.data.classroomId = null;
       socket.data.classroomRoom = null;
@@ -167,9 +197,24 @@ const initSocket = (httpServer) => {
       socket.to(socket.data.classroomRoom).emit(event, payload);
     };
 
-    socket.on('webrtc:offer', (payload) => relayToClassroom('webrtc:offer', payload));
-    socket.on('webrtc:answer', (payload) => relayToClassroom('webrtc:answer', payload));
-    socket.on('webrtc:ice-candidate', (payload) => relayToClassroom('webrtc:ice-candidate', payload));
+    const isValidWebRtcPayload = (payload) => {
+      if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return false;
+      try {
+        return JSON.stringify(payload).length <= 32768;
+      } catch {
+        return false;
+      }
+    };
+
+    socket.on('webrtc:offer', (payload) => {
+      if (isValidWebRtcPayload(payload)) relayToClassroom('webrtc:offer', payload);
+    });
+    socket.on('webrtc:answer', (payload) => {
+      if (isValidWebRtcPayload(payload)) relayToClassroom('webrtc:answer', payload);
+    });
+    socket.on('webrtc:ice-candidate', (payload) => {
+      if (isValidWebRtcPayload(payload)) relayToClassroom('webrtc:ice-candidate', payload);
+    });
     socket.on('classroom:chat-message', (payload = {}) => {
       const message = typeof payload.message === 'string' ? payload.message.trim().slice(0, 2000) : '';
       if (!message || !socket.data.classroomRoom) return;
@@ -191,9 +236,9 @@ const initSocket = (httpServer) => {
         TeachingSessionParticipant.update(
           { leftAt: new Date() },
           { where: { teachingSessionId: socket.data.classroomId, userId: socket.user.id, leftAt: null } }
-        ).catch((error) => console.error('[Socket Classroom Disconnect Error]:', error.message));
+        ).catch((error) => logger.error({ err: error.message }, '[Socket Classroom Disconnect Error]:'));
       }
-      console.log(`[Socket] User disconnected: ID ${user.id} (${reason})`);
+      logger.info(`[Socket] User disconnected: ID ${user.id} (${reason})`);
     });
   });
 
@@ -216,7 +261,7 @@ const emitToUser = (userId, event, payload) => {
     io.to(`user_${userId}`).emit(event, payload);
     return true;
   } catch (err) {
-    console.error(`[Socket emitToUser Error]: ${err.message}`);
+    logger.error(`[Socket emitToUser Error]: ${err.message}`);
     return false;
   }
 };
@@ -232,7 +277,7 @@ const emitToUsers = (userIds = [], event, payload) => {
     });
     return true;
   } catch (err) {
-    console.error(`[Socket emitToUsers Error]: ${err.message}`);
+    logger.error(`[Socket emitToUsers Error]: ${err.message}`);
     return false;
   }
 };
@@ -243,7 +288,7 @@ const emitToClassroom = (sessionId, event, payload) => {
     io.to(`classroom:${sessionId}`).emit(event, payload);
     return true;
   } catch (err) {
-    console.error(`[Socket emitToClassroom Error]: ${err.message}`);
+    logger.error(`[Socket emitToClassroom Error]: ${err.message}`);
     return false;
   }
 };
@@ -261,7 +306,7 @@ const emitNewMessageToIO = (socketServer, recipientUserId, messageData) => {
     socketServer.to(`user_${recipientUserId}`).emit('message:new', messageData);
     return true;
   } catch (err) {
-    console.error(`[Socket emitNewMessage Error]: ${err.message}`);
+    logger.error(`[Socket emitNewMessage Error]: ${err.message}`);
     return false;
   }
 };
@@ -283,3 +328,5 @@ module.exports = {
   emitNewMessageToIO,
   emitNewNotification
 };
+
+

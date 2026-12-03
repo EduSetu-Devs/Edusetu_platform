@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { ArrowLeft, Lock, ShieldCheck } from 'lucide-react';
 
 const LAST_UPDATED = '1 November 2026';
@@ -12,11 +12,11 @@ const Section = ({ title, children }) => (
 
 const PrivacyPage = ({ onNavigateBack }) => {
   return (
-    <div className="max-w-3xl mx-auto my-6 px-4 animate-fadeIn">
+    <div className="max-w-3xl mx-auto my-6 px-4 ">
       <button
         type="button"
         onClick={onNavigateBack}
-        className="inline-flex items-center space-x-1.5 text-xs font-bold text-slate-600 hover:text-indigo-600 mb-5 transition-colors"
+        className="inline-flex items-center space-x-1.5 text-xs font-bold text-slate-600 hover:text-charcoal mb-5 transition-colors"
       >
         <ArrowLeft className="w-3.5 h-3.5" />
         <span>Back</span>
@@ -24,14 +24,14 @@ const PrivacyPage = ({ onNavigateBack }) => {
 
       <article className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm space-y-8">
         <header className="space-y-3 border-b border-slate-100 pb-6">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-charcoal flex items-center justify-center">
             <Lock className="w-6 h-6" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Privacy Policy</h1>
           <p className="text-xs font-semibold text-slate-500">Last updated: {LAST_UPDATED}</p>
         </header>
 
-        <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 leading-relaxed">
+        <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-charcoal leading-relaxed">
           <strong>Launch notice:</strong> This is a working draft prepared for the EduSetu beta. It must be reviewed
           and finalized by qualified legal counsel, and the contact and retention details must be confirmed, before a
           public commercial launch.
@@ -148,7 +148,7 @@ const PrivacyPage = ({ onNavigateBack }) => {
         </Section>
 
         <footer className="pt-6 border-t border-slate-100 flex items-start space-x-2 text-xs text-slate-500">
-          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+          <ShieldCheck className="w-4 h-4 text-charcoal shrink-0 mt-0.5" />
           <span>
             This policy should be read together with our Terms of Service and any school-specific privacy notice.
           </span>
@@ -159,3 +159,6 @@ const PrivacyPage = ({ onNavigateBack }) => {
 };
 
 export default PrivacyPage;
+
+
+

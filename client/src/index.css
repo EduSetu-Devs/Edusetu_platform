@@ -1,26 +1,231 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
+/* ==========================================================================
+   EduSetu Design System
+   --------------------------------------------------------------------------
+   Subject: the classroom ledger. Graph-paper ground, ink, and one vermilion
+   chalk mark. The vermilion is reserved for live/active/attention states;
+   every other hue is a low-chroma companion so no two accents shout at once.
+   ========================================================================== */
+
+@theme {
+  /* --- Ink & paper (cool neutral ramp) --------------------------------- */
+  --color-slate-50: #f7f8fa;
+  --color-slate-100: #eef1f5;
+  --color-slate-200: #e2e6ec;
+  --color-slate-300: #cfd5de;
+  --color-slate-400: #9aa4b2;
+  --color-slate-500: #667085;
+  --color-slate-600: #475467;
+  --color-slate-700: #344054;
+  --color-slate-800: #1d2939;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #080d18;
+
+  --color-gray-50: #f7f8fa;
+  --color-gray-100: #eef1f5;
+  --color-gray-200: #e2e6ec;
+  --color-gray-300: #cfd5de;
+  --color-gray-400: #9aa4b2;
+  --color-gray-500: #667085;
+  --color-gray-600: #475467;
+  --color-gray-700: #344054;
+  --color-gray-800: #1d2939;
+  --color-gray-900: #0f172a;
+  --color-gray-950: #080d18;
+
+  /* --- Brand: vermilion (the chalk mark) ------------------------------- */
+  --color-vermilion-50: #fff3ef;
+  --color-vermilion-100: #ffe4db;
+  --color-vermilion-200: #ffc9b5;
+  --color-vermilion-300: #ffa383;
+  --color-vermilion-400: #ff7a52;
+  --color-vermilion-500: #ff5a36;
+  --color-vermilion-600: #e84820;
+  --color-vermilion-700: #c93a18;
+  --color-vermilion-800: #a32f14;
+  --color-vermilion-900: #7f2510;
+
+  /* --- Named surfaces used across the app ------------------------------ */
+  --color-charcoal: #0f172a;      /* dark surface: buttons, headers        */
+  --color-charcoal-soft: #e7ebf1; /* light surface: active chips, badges    */
+  --color-coral: #ff5a36;         /* solid brand accent                    */
+  --color-coral-hover: #e04826;   /* brand accent, pressed / hovered        */
+  --color-coral-soft: #fff1ec;    /* tinted brand accent                   */
+  --color-register: #3239ae;      /* structural blue: the register spine   */
+  --color-register-soft: #eef0fe;
+
+  /* --- Status families (low chroma, matched lightness) ----------------- */
+  --color-emerald-50: #edf7f0;
+  --color-emerald-100: #d7f0e0;
+  --color-emerald-200: #afe0c2;
+  --color-emerald-300: #7bc79b;
+  --color-emerald-400: #4aa377;
+  --color-emerald-500: #2e7d53;
+  --color-emerald-600: #256848;
+  --color-emerald-700: #1e5238;
+  --color-emerald-800: #194330;
+  --color-emerald-900: #143629;
+
+  --color-rose-50: #fef1f1;
+  --color-rose-100: #fde0e0;
+  --color-rose-200: #fbc7c7;
+  --color-rose-300: #f4a3a3;
+  --color-rose-400: #e27171;
+  --color-rose-500: #c2384a;
+  --color-rose-600: #a62e3e;
+  --color-rose-700: #872432;
+  --color-rose-800: #6d1d29;
+  --color-rose-900: #571821;
+
+  --color-amber-50: #fef7ea;
+  --color-amber-100: #fcebcb;
+  --color-amber-200: #f8d892;
+  --color-amber-300: #f2c05a;
+  --color-amber-400: #d99a26;
+  --color-amber-500: #b87309;
+  --color-amber-600: #9c5d06;
+  --color-amber-700: #7f4905;
+  --color-amber-800: #663a06;
+  --color-amber-900: #522f08;
+
+  --color-indigo-50: #f0f1fe;
+  --color-indigo-100: #dfe2fc;
+  --color-indigo-200: #c3c8f8;
+  --color-indigo-300: #9ba3ef;
+  --color-indigo-400: #6b76e0;
+  --color-indigo-500: #3f47c9;
+  --color-indigo-600: #3239ae;
+  --color-indigo-700: #282e8f;
+  --color-indigo-800: #1f2470;
+  --color-indigo-900: #1b1f5e;
+
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #2a6fd6;
+  --color-blue-600: #1f57b4;
+  --color-blue-700: #1a4690;
+  --color-blue-800: #163b78;
+  --color-blue-900: #143263;
+
+  --color-purple-50: #f6f2fe;
+  --color-purple-100: #ebe3fd;
+  --color-purple-200: #d9cbfb;
+  --color-purple-300: #bda4f6;
+  --color-purple-400: #9679e6;
+  --color-purple-500: #6d4ad1;
+  --color-purple-600: #593bb4;
+  --color-purple-700: #472e92;
+  --color-purple-800: #3a2674;
+  --color-purple-900: #301f5e;
+
+  --color-teal-50: #eff9f9;
+  --color-teal-100: #d7f0ef;
+  --color-teal-200: #b2e1df;
+  --color-teal-300: #7fc7c4;
+  --color-teal-400: #43a3a0;
+  --color-teal-500: #157f7b;
+  --color-teal-600: #106a66;
+  --color-teal-700: #0c5451;
+  --color-teal-800: #0a4644;
+  --color-teal-900: #083a38;
+
+  /* --- Typography ------------------------------------------------------ */
+  --font-sans: "Inter", "SF Pro Text", "Segoe UI Variable Text", "Segoe UI",
+    system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Inter", "SF Pro Display", "Segoe UI Variable Display",
+    "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", ui-monospace,
+    "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  /* --- Radii ------------------------------------------------------------ */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
+
+  /* --- Elevation -------------------------------------------------------- */
+  --shadow-2xs: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.06);
+  --shadow-sm: 0 1px 3px 0 rgb(15 23 42 / 0.08), 0 1px 2px -1px rgb(15 23 42 / 0.04);
+  --shadow-md: 0 4px 8px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.04);
+  --shadow-lg: 0 12px 16px -4px rgb(15 23 42 / 0.08), 0 4px 6px -2px rgb(15 23 42 / 0.03);
+  --shadow-xl: 0 20px 24px -4px rgb(15 23 42 / 0.08), 0 8px 8px -4px rgb(15 23 42 / 0.02);
+  --shadow-2xl: 0 24px 48px -12px rgb(15 23 42 / 0.14);
+
+  /* --- Motion ----------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-press: 120ms;
+  --duration-hover: 180ms;
+  --duration-reveal: 320ms;
 }
 
-.mirror {
-  transform: scaleX(-1);
-}
+/* ==========================================================================
+   Base
+   ========================================================================== */
 
 @layer base {
+  :root {
+    --rule: var(--color-slate-200);
+    --paper: var(--color-slate-50);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    @apply bg-slate-50 text-slate-900 antialiased min-h-screen font-sans selection:bg-indigo-500 selection:text-white overflow-x-hidden;
-    background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+    @apply font-sans text-slate-800 antialiased min-h-screen;
+    background-color: var(--paper);
+    /* Graph paper: the ground the whole product is drawn on. */
+    background-image:
+      linear-gradient(to right, rgb(15 23 42 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(15 23 42 / 0.035) 1px, transparent 1px);
     background-size: 24px 24px;
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+
+  /* One visible keyboard focus treatment across the whole product. */
+  :focus-visible {
+    outline: 2px solid var(--color-vermilion-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-vermilion-200);
+    color: var(--color-slate-900);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
 }
 
-/* Scroll Animation Classes */
+/* ==========================================================================
+   Motion primitives
+   ========================================================================== */
+
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -37,44 +242,163 @@ html {
   }
 }
 
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px);
+  0%,
+  100% {
+    transform: translateY(0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-6px);
   }
 }
 
 @keyframes pulseGlow {
-  0%, 100% {
-    opacity: 0.4;
+  0%,
+  100% {
+    opacity: 0.35;
   }
   50% {
-    opacity: 0.8;
+    opacity: 0.7;
+  }
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
   }
 }
 
 .animate-fade-up {
-  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeUp var(--duration-reveal) var(--ease-out) both;
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.6s ease-out forwards;
+  animation: fadeIn 240ms var(--ease-out) both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 220ms var(--ease-out) both;
 }
 
 .animate-float {
-  animation: floatSlow 4s ease-in-out infinite;
+  animation: floatSlow 5s var(--ease-in-out) infinite;
 }
 
 .animate-pulse-glow {
-  animation: pulseGlow 3s ease-in-out infinite;
+  animation: pulseGlow 4s var(--ease-in-out) infinite;
 }
 
-/* Glassmorphism & Scroll enhancements */
+.animate-sweep {
+  animation: sweep 2.2s var(--ease-in-out) infinite;
+}
+
+/* Stagger helper: apply .stagger-N to children of a revealed group. */
+.stagger-1 { animation-delay: 40ms; }
+.stagger-2 { animation-delay: 80ms; }
+.stagger-3 { animation-delay: 120ms; }
+.stagger-4 { animation-delay: 160ms; }
+.stagger-5 { animation-delay: 200ms; }
+.stagger-6 { animation-delay: 240ms; }
+
+/* ==========================================================================
+   Surfaces
+   ========================================================================== */
+
 .glass-card {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
+  background: rgb(255 255 255 / 0.82);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid rgb(226 230 236 / 0.9);
+}
+
+/* A card that answers to the pointer: lifts on hover, presses on click. */
+.lift-card {
+  transition:
+    transform var(--duration-hover) var(--ease-out),
+    box-shadow var(--duration-hover) var(--ease-out),
+    border-color var(--duration-hover) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lift-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-slate-300);
+  }
+}
+
+.pressable {
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-hover) var(--ease-out),
+    border-color var(--duration-hover) var(--ease-out),
+    color var(--duration-hover) var(--ease-out),
+    box-shadow var(--duration-hover) var(--ease-out);
+}
+
+.pressable:active {
+  transform: scale(0.975);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Numeric emphasis: the register marks. */
+.figure {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  letter-spacing: -0.03em;
+}
+
+/* ==========================================================================
+   Reduced motion — gentler, never zero
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-scale-in,
+  .animate-float,
+  .animate-pulse-glow,
+  .animate-sweep {
+    animation: none !important;
+  }
+
+  .lift-card,
+  .pressable {
+    transition: opacity 120ms linear !important;
+  }
+
+  .lift-card:hover {
+    transform: none !important;
+  }
+
+  .pressable:active {
+    transform: none !important;
+  }
 }

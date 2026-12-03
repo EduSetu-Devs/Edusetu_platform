@@ -1,4 +1,4 @@
-const http = require('http');
+﻿const http = require('http');
 
 require('./server/node_modules/dotenv').config({ path: './server/.env' });
 const JWT_SECRET = process.env.JWT_SECRET || 'edusetu_dev_jwt_secret_key_2026';
@@ -29,7 +29,7 @@ function request(options, data = null) {
 
 async function runEndToEndTests() {
   console.log('====================================================');
-  console.log('🚀 EduSetu Comprehensive End-to-End System Audit');
+  console.log('ðŸš€ EduSetu Comprehensive End- System Audit');
   console.log('====================================================\n');
 
   let passed = 0;
@@ -65,7 +65,7 @@ async function runEndToEndTests() {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${token}`
       }
-    }, { question: 'What is Newton’s Second Law of Motion?', depth: 'quick' });
+    }, { question: 'What is Newtonâ€™s Second Law of Motion?', depth: 'quick' });
     assertTest('2. AI Doubt Solver (Quick Mode)', doubtQuick.status === 200 && doubtQuick.data.data.explanation.length > 10);
 
     // 3. AI Cache Retrieval (<10ms)
@@ -78,7 +78,7 @@ async function runEndToEndTests() {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${token}`
       }
-    }, { question: 'What is Newton’s Second Law of Motion?', depth: 'quick' });
+    }, { question: 'What is Newtonâ€™s Second Law of Motion?', depth: 'quick' });
     assertTest('3. AI Fast Cache Memory Retrieval', doubtCache.status === 200 && doubtCache.data.data.cached === true);
 
     // 4. Multi-turn Conversational Memory
@@ -281,3 +281,4 @@ async function runEndToEndTests() {
 }
 
 runEndToEndTests();
+

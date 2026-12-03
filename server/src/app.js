@@ -1,10 +1,9 @@
-const path = require('path');
+﻿const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
-const rateLimit = require('express-rate-limit');
 const morgan = require('morgan');
 const pinoHttp = require('pino-http');
 const logger = require('./utils/logger');
@@ -12,20 +11,9 @@ const apiRoutes = require('./routes/apiRoutes');
 const { metricsMiddleware } = require('./middleware/metricsMiddleware');
 const { getMetricsEndpoint } = require('./controllers/metricsController');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
-const { getClient: getRedisClient } = require('./services/redisClient');
 const { traceContextMiddleware } = require('./middleware/traceContext');
 const { csrfProtection } = require('./utils/authCookie');
-let RedisStore = null;
-try { RedisStore = require('rate-limit-redis').RedisStore; } catch (e) { RedisStore = null; }
-
-const buildStore = (prefix) => {
-  const client = getRedisClient();
-  if (!client || !RedisStore) return undefined;
-  return new RedisStore({
-    sendCommand: (...args) => client.call(...args),
-    prefix: `rl:${prefix}:`
-  });
-};
+const { apiLimiter, authLimiter, otpLimiter, adminLimiter } = require('./middleware/rateLimiters');
 const { createCorsOriginValidator } = require('./utils/originUtils');
 
 const isProduction = process.env.NODE_ENV === 'production';
@@ -98,72 +86,14 @@ app.use(
 );
 
 // Rate Limiter: General API limiter
-const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 3000, // Limit each IP to 3000 requests per window
-  standardHeaders: true,
-  legacyHeaders: false,
-  store: buildStore('api'),
-  validate: { xForwardedForHeader: false },
-  message: {
-    success: false,
-    message: 'Too many requests from this IP, please try again after 15 minutes',
-    timestamp: new Date().toISOString()
-  }
-});
 app.use(metricsMiddleware);
 
-// Mount General API Rate Limiter
+// Mount General & Endpoint-Specific Rate Limiters
 app.use('/api', apiLimiter);
-
-// Rate Limiter: Stricter for Auth endpoints (brute force protection)
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 100,
-  standardHeaders: true,
-  legacyHeaders: false,
-  store: buildStore('auth'),
-  validate: { xForwardedForHeader: false },
-  message: {
-    success: false,
-    message: 'Too many authentication attempts from this IP, please try again later',
-    timestamp: new Date().toISOString()
-  }
-});
 app.use('/api/auth/login', authLimiter);
 app.use('/api/auth/register', authLimiter);
-
-// Rate Limiter: Protect OTP endpoints against email/SMS bombing
-const otpLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 10,
-  standardHeaders: true,
-  legacyHeaders: false,
-  store: buildStore('otp'),
-  validate: { xForwardedForHeader: false },
-  message: {
-    success: false,
-    message: 'Too many OTP requests from this IP, please try again after 15 minutes',
-    timestamp: new Date().toISOString()
-  }
-});
 app.use('/api/auth/send-otp', otpLimiter);
 app.use('/api/auth/verify-otp', authLimiter);
-
-// Rate Limiter: Admin portal verification is a high-value target
-const adminLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 10,
-  standardHeaders: true,
-  legacyHeaders: false,
-  store: buildStore('admin'),
-  validate: { xForwardedForHeader: false },
-  message: {
-    success: false,
-    message: 'Too many admin verification attempts from this IP, please try again later',
-    timestamp: new Date().toISOString()
-  }
-});
 app.use('/api/auth/admin/verify', adminLimiter);
 app.use('/api/auth/admin/login', adminLimiter);
 app.use('/api/auth/verify-admin-password', adminLimiter);
@@ -176,7 +106,7 @@ app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 app.use(csrfProtection);
 
 // Authentication responses must never be cached by browsers, proxies, or CDNs
-app.use('/api/auth', (req, res, next) => {
+app.use(['/api/auth', '/api/v1/auth'], (req, res, next) => {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
   res.setHeader('Pragma', 'no-cache');
   next();
@@ -196,7 +126,8 @@ if (process.env.NODE_ENV !== 'test') {
   }));
 }
 
-// Mount Main API Router under /api
+// Mount Main API Router under /api/v1 and /api (backward-compatible)
+app.use('/api/v1', apiRoutes);
 app.use('/api', apiRoutes);
 
 // Serve frontend static build if present
@@ -231,3 +162,5 @@ app.use(notFoundHandler);
 app.use(errorHandler);
 
 module.exports = app;
+
+

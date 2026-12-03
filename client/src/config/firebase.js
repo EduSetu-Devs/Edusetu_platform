@@ -1,4 +1,4 @@
-import { initializeApp } from 'firebase/app';
+﻿import { initializeApp } from 'firebase/app';
 import {
   getAuth,
   GoogleAuthProvider,
@@ -62,7 +62,7 @@ export const signInWithGoogle = async (role = 'student') => {
         }
         await signInWithRedirect(auth, googleProvider);
         return { redirected: true };
-      } catch (redirectErr) {
+      } catch {
         clearPendingGoogleRole();
         throw popupErr;
       }
@@ -77,3 +77,5 @@ export const registerWithEmailFirebase = (email, password) => createUserWithEmai
 export const resetPasswordFirebase = (email) => sendPasswordResetEmail(auth, email);
 
 export default app;
+
+

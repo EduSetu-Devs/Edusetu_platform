@@ -1,4 +1,4 @@
-import apiClient from './api';
+﻿import apiClient from './api';
 
 /**
  * Authentication is carried by an HttpOnly, SameSite session cookie.
@@ -150,3 +150,5 @@ export const logoutUser = async () => {
     // Even if the network call fails, local state is cleared by AuthContext.
   }
 };
+
+

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
   getStudentProfile,
@@ -221,7 +221,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-4">
-        <Loader2 className="w-8 h-8 text-indigo-600 animate-spin" />
+        <Loader2 className="w-8 h-8 text-charcoal" />
         <p className="text-sm font-medium text-slate-500">Loading Student Portal...</p>
       </div>
     );
@@ -279,20 +279,20 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
       
       {/* Pulsing Live Class In Progress Banner */}
       {liveSession && (
-        <div className="rounded-3xl bg-gradient-to-r from-rose-600 via-rose-500 to-indigo-600 p-5 text-white shadow-xl border border-rose-300/40 animate-pulse flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="rounded-3xl bg-coral p-5 text-white shadow-xl border border-rose-300/40 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center space-x-3.5">
             <span className="relative flex h-4 w-4">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+              <span className=" absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
               <span className="relative inline-flex rounded-full h-4 w-4 bg-white"></span>
             </span>
             <div>
               <div className="flex items-center space-x-2">
                 <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase tracking-wider">
-                  🔴 LIVE NOW
+                   LIVE NOW
                 </span>
                 <h3 className="text-base font-black tracking-tight">{liveSession.title || 'Live Classroom Session'}</h3>
               </div>
-              <p className="text-xs text-rose-100 font-medium mt-0.5">
+              <p className="text-xs text-charcoal font-medium mt-0.5">
                 Instructor: <strong className="text-white">{liveSession.teacher || 'Faculty'}</strong> · Subject: {liveSession.subject || 'Academic Session'} · Mode: {liveSession.mode}
               </p>
             </div>
@@ -301,9 +301,9 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
           <div className="flex items-center space-x-2 w-full md:w-auto">
             <button
               onClick={() => onNavigateToClassroom ? onNavigateToClassroom(liveSession.id) : onNavigateToClasses()}
-              className="w-full md:w-auto px-5 py-2.5 rounded-xl bg-white text-rose-600 hover:bg-rose-50 font-black text-xs shadow-md transition-all flex items-center justify-center space-x-2"
+              className="w-full md:w-auto px-5 py-2.5 rounded-xl bg-white text-charcoal hover:bg-rose-50 font-black text-xs shadow-md transition-all flex items-center justify-center space-x-2"
             >
-              <span>🚀 Join Live Classroom</span>
+              <span> Join Live Classroom </span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -311,17 +311,17 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
       )}
   
       {/* Top Welcome Banner */}
-      <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-indigo-800 rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+      <div className="bg-coral rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-semibold text-white">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              <Sparkles className="w-3.5 h-3.5 text-charcoal" />
               <span>Student Portal • Step 4D Active</span>
             </div>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight">
-              Welcome back, {studentName}! 🎓
+              Welcome back,  {studentName}! 
             </h1>
-            <p className="text-xs sm:text-sm text-blue-100 max-w-xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-charcoal max-w-xl leading-relaxed">
               Here is your centralized academic summary and communication feed for EduSetu.
             </p>
           </div>
@@ -329,7 +329,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
           {/* Quick Profile Summary Badge & Logout */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 shrink-0">
             <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex items-center space-x-4">
-              <div className="w-12 h-12 rounded-xl bg-white text-indigo-600 flex items-center justify-center font-bold text-xl shadow-md">
+              <div className="w-12 h-12 rounded-xl bg-white text-charcoal flex items-center justify-center font-bold text-xl shadow-md">
                 {studentName.charAt(0).toUpperCase()}
               </div>
               <div>
@@ -339,10 +339,10 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
                     Student
                   </span>
                 </div>
-                <p className="text-xs text-blue-200 mt-0.5 font-mono">
+                <p className="text-xs text-charcoal mt-0.5 font-mono">
                   ID: {profile?.studentId || 'Not assigned'}
                 </p>
-                <p className="text-xs text-blue-200">
+                <p className="text-xs text-charcoal">
                   {profile?.className || 'Class Not Set'} {profile?.section ? `• Sec ${profile.section}` : ''}
                 </p>
               </div>
@@ -352,25 +352,25 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
             <button
               onClick={handleDownloadReportCard}
               title="Download academic progress report"
-              className="px-4 py-2.5 bg-white text-indigo-700 hover:bg-blue-50 rounded-2xl text-xs font-black shadow-md transition-all flex items-center justify-center space-x-2 self-stretch sm:self-auto"
+              className="px-4 py-2.5 bg-white text-charcoal hover:bg-blue-50 rounded-2xl text-xs font-black shadow-md transition-all flex items-center justify-center space-x-2 self-stretch sm:self-auto"
             >
-              <Printer className="w-4 h-4 text-indigo-600" />
+              <Printer className="w-4 h-4 text-charcoal" />
               <span>Report Card</span>
             </button>
   
             <button
               onClick={handleLogout}
               title="Sign Out of Student Portal"
-              className="px-3.5 py-2.5 bg-rose-500/20 hover:bg-rose-500/30 text-rose-100 border border-rose-300/30 rounded-2xl text-xs font-bold transition-all flex items-center justify-center space-x-1.5 self-stretch sm:self-auto"
+              className="px-3.5 py-2.5 bg-rose-500/20 hover:bg-rose-500/30 text-charcoal border border-rose-300/30 rounded-2xl text-xs font-bold transition-all flex items-center justify-center space-x-1.5 self-stretch sm:self-auto"
             >
-              <LogOut className="w-4 h-4 text-rose-300" />
+              <LogOut className="w-4 h-4 text-charcoal" />
               <span>Log Out</span>
             </button>
           </div>
         </div>
 
         {/* Decorative Background Circles */}
-        <div className="absolute right-0 bottom-0 translate-x-12 translate-y-12 w-64 h-64 bg-indigo-500/20 rounded-full blur-2xl pointer-events-none"></div>
+        <div className="absolute right-0 bottom-0 translate-x-12 translate-y-12 w-64 h-64 bg-charcoal/20 rounded-full blur-2xl pointer-events-none"></div>
       </div>
 
       <div className="flex flex-wrap gap-3">
@@ -379,23 +379,20 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
           onClick={onNavigateToTutors}
           className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-700"
         >
-          Find a Tutor <ArrowRight className="h-4 w-4" />
+          Find a Tutor  <ArrowRight className="h-4 w-4" />
         </button>
         <button
           type="button"
           onClick={onNavigateToAI}
-          className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-700"
+          className="inline-flex items-center gap-2 rounded-xl bg-charcoal px-4 py-2.5 text-sm font-bold text-white hover:bg-charcoal"
         >
           <Sparkles className="h-4 w-4" /> AI Study Assistant
         </button>
       </div>
-      <p className={`-mt-5 text-xs ${
-        eligibilityError ? 'text-rose-700' :
-        assignmentEligibility && !assignmentEligibility.canRequest ? 'text-amber-800' : 'text-slate-500'
-      }`}>
+      <p className={`-mt-5text-xs${eligibilityError?'text-[#0F172A]':assignmentEligibility&&!assignmentEligibility.canRequest?'text-[#0F172A]':'text-slate-500'}`}>
         {eligibilityError || (assignmentEligibility
           ? getTutorAssignmentMessage(assignmentEligibility.reason)
-          : 'Checking tutor request eligibility…')}
+          : 'Checking tutor request eligibilityâ€¦')}
         {assignmentEligibility && [
           'dob_missing',
           'dob_invalid',
@@ -411,15 +408,11 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
 
       {/* Feedback Banner */}
       {feedback && (
-        <div className={`p-4 rounded-2xl border text-xs sm:text-sm flex items-center space-x-3 transition-all animate-fadeIn ${
-          feedback.type === 'success'
-            ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-            : 'bg-rose-50 border-rose-200 text-rose-900'
-        }`}>
+        <div className={`p-4rounded-2xlbordertext-xssm:text-smflexitems-centerspace-x-3transition-all${feedback.type==='success'?'bg-emerald-50border-emerald-200text-[#0F172A]':'bg-rose-50border-rose-200text-[#0F172A]'}`}>
           {feedback.type === 'success' ? (
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-charcoal shrink-0" />
           ) : (
-            <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
+            <AlertCircle className="w-5 h-5 text-charcoal shrink-0" />
           )}
           <span className="font-semibold">{feedback.message}</span>
         </div>
@@ -430,7 +423,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div>
             <div className="flex items-center space-x-2">
-              <GraduationCap className="w-5 h-5 text-indigo-600" />
+              <GraduationCap className="w-5 h-5 text-charcoal" />
               <h2 className="text-lg font-bold text-slate-900">Academic & Identity Profile</h2>
             </div>
             <p className="text-xs text-slate-500 mt-1">
@@ -443,11 +436,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
               setIsEditing(!isEditing);
               setFeedback(null);
             }}
-            className={`inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
-              isEditing
-                ? 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-600'
-            }`}
+            className={`inline-flexitems-centerspace-x-1.5px-4py-2rounded-xltext-xsfont-semiboldtransition-all${isEditing?'bg-slate-100hover:bg-slate-200text-slate-700':'bg-charcoal hover:bg-charcoal text-[#0F172A]'}`}
           >
             {isEditing ? (
               <>
@@ -457,7 +446,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
             ) : (
               <>
                 <Edit3 className="w-4 h-4" />
-                <span>Edit Profile</span>
+                <span>Edit Profile </span>
               </>
             )}
           </button>
@@ -469,7 +458,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
             
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
               <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Student ID</p>
-              <p className="text-sm font-bold font-mono text-indigo-600 mt-1">
+              <p className="text-sm font-bold font-mono text-charcoal mt-1">
                 {profile?.studentId || 'N/A'}
               </p>
             </div>
@@ -642,17 +631,17 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
               <button
                 type="submit"
                 disabled={isSaving}
-                className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow-sm transition-all flex items-center space-x-1.5 disabled:opacity-50"
+                className="px-5 py-2.5 bg-charcoal hover:bg-charcoal text-white font-semibold text-xs rounded-xl shadow-sm transition-all flex items-center space-x-1.5 disabled:opacity-50"
               >
                 {isSaving ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <Loader2 className="w-4 h-4 " />
                     <span>Saving...</span>
                   </>
                 ) : (
                   <>
                     <Save className="w-4 h-4" />
-                    <span>Save Changes</span>
+                    <span>Save Changes </span>
                   </>
                 )}
               </button>
@@ -674,7 +663,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center space-x-2">
-              <BookOpen className="w-5 h-5 text-indigo-600" />
+              <BookOpen className="w-5 h-5 text-charcoal" />
               <h2 className="text-lg font-bold text-slate-900">My Enrolled Courses & Academic Batches</h2>
             </div>
             <p className="text-xs text-slate-500 mt-1">
@@ -688,7 +677,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
               setIsCoursesModalOpen(true);
               setCourseFeedback(null);
             }}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-sm transition-all"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-charcoal hover:bg-charcoal text-white text-xs font-bold rounded-xl shadow-sm transition-all"
           >
             <Sparkles className="w-4 h-4" />
             <span>Explore & Enroll in Courses</span>
@@ -696,15 +685,11 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
         </div>
 
         {courseFeedback && (
-          <div className={`p-4 rounded-2xl border text-xs sm:text-sm flex items-center space-x-3 transition-all ${
-            courseFeedback.type === 'success'
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-              : 'bg-rose-50 border-rose-200 text-rose-900'
-          }`}>
+          <div className={`p-4rounded-2xlbordertext-xssm:text-smflexitems-centerspace-x-3transition-all${courseFeedback.type==='success'?'bg-emerald-50border-emerald-200text-[#0F172A]':'bg-rose-50border-rose-200text-[#0F172A]'}`}>
             {courseFeedback.type === 'success' ? (
-              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-charcoal shrink-0" />
             ) : (
-              <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
+              <AlertCircle className="w-5 h-5 text-charcoal shrink-0" />
             )}
             <span className="font-semibold">{courseFeedback.message}</span>
           </div>
@@ -712,7 +697,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
 
         {enrolledCourses.length === 0 ? (
           <div className="bg-white border-2 border-dashed border-slate-200 rounded-3xl p-8 text-center space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-charcoal text-white flex items-center justify-center mx-auto">
               <BookOpen className="w-6 h-6" />
             </div>
             <h3 className="text-base font-bold text-slate-800">No Enrolled Courses Yet</h3>
@@ -722,7 +707,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
             <button
               type="button"
               onClick={() => setIsCoursesModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-xs transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-charcoal hover:bg-charcoal text-white text-xs font-bold rounded-xl shadow-xs transition-colors"
             >
               <span>Browse Course Catalog</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -737,16 +722,16 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[10px] font-black uppercase tracking-wider border border-indigo-100">
+                    <span className="px-2.5 py-1 rounded-lg bg-charcoal text-white text-[10px] font-black uppercase tracking-wider border border-indigo-100">
                       {c.subject} · {c.gradeLevel}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200 uppercase">
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-charcoal text-[10px] font-bold border border-emerald-200 uppercase">
                       {c.status || 'Enrolled'}
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition-colors line-clamp-1">
+                    <h3 className="text-base font-bold text-slate-900 group-hover:text-charcoal transition-colors line-clamp-1">
                       {c.title}
                     </h3>
                     <p className="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
@@ -761,7 +746,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
                     </div>
                     <div className="flex items-center justify-between text-[11px] text-slate-600">
                       <span>Schedule:</span>
-                      <span className="font-semibold text-indigo-700">{c.schedule || 'Not scheduled'}</span>
+                      <span className="font-semibold text-charcoal">{c.schedule || 'Not scheduled'}</span>
                     </div>
                   </div>
 
@@ -769,11 +754,11 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
                   <div className="space-y-1.5 pt-1">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-semibold text-slate-600">Course Progress</span>
-                      <span className="font-black text-indigo-700">{c.progress || 0}%</span>
+                      <span className="font-black text-charcoal">{c.progress || 0}%</span>
                     </div>
                     <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
                       <div
-                        className="bg-indigo-600 h-full rounded-full transition-all duration-500"
+                        className="bg-charcoal h-full rounded-full transition-all duration-500"
                         style={{ width: `${Math.max(5, c.progress || 0)}%` }}
                       ></div>
                     </div>
@@ -787,7 +772,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
                   <button
                     type="button"
                     onClick={onNavigateToClasses}
-                    className="flex-1 py-2.5 px-3 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl font-bold text-xs transition-colors flex items-center justify-center space-x-1.5"
+                    className="flex-1 py-2.5 px-3 bg-charcoal hover:bg-charcoal text-white rounded-xl font-bold text-xs transition-colors flex items-center justify-center space-x-1.5"
                   >
                     <span>Class Room</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -795,10 +780,10 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
                   <button
                     type="button"
                     onClick={() => handleDownloadCertificate(c)}
-                    className="py-2.5 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-xl font-bold text-xs transition-colors flex items-center justify-center space-x-1"
+                    className="py-2.5 px-3 bg-emerald-50 hover:bg-emerald-100 text-charcoal rounded-xl font-bold text-xs transition-colors flex items-center justify-center space-x-1"
                     title="Download course completion certificate (requires 100% completion)"
                   >
-                    <Award className="w-3.5 h-3.5 text-emerald-600" />
+                    <Award className="w-3.5 h-3.5 text-charcoal" />
                     <span>Certificate</span>
                   </button>
                 </div>
@@ -822,23 +807,23 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
           <div className="p-6 rounded-3xl bg-white border-2 border-amber-500/40 hover:border-amber-500 shadow-sm transition-all flex flex-col justify-between space-y-4 cursor-pointer group" onClick={onNavigateToClasses}>
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200">
+                <div className="w-12 h-12 rounded-2xl bg-amber-50 text-charcoal flex items-center justify-center border border-amber-200">
                   <Calendar className="w-6 h-6" />
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-charcoal border border-amber-300">
                   2 Upcoming
                 </span>
               </div>
               <div>
-                <h3 className="text-base font-bold text-slate-900 group-hover:text-amber-700 transition-colors">My Classes</h3>
+                <h3 className="text-base font-bold text-slate-900 group-hover:text-charcoal transition-colors">My Classes</h3>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">See upcoming, live, and completed teaching sessions.</p>
               </div>
               <div className="p-3 bg-amber-50/60 rounded-2xl border border-amber-100 flex items-center justify-between">
                 <div>
-                  <p className="text-[10px] font-bold uppercase text-amber-700">Next Live Class</p>
-                  <p className="text-xs font-bold text-amber-950 mt-0.5">Mathematics: Quadratic Eq.</p>
+                  <p className="text-[10px] font-bold uppercase text-charcoal">Next Live Class</p>
+                  <p className="text-xs font-bold text-charcoal mt-0.5">Mathematics: Quadratic Eq.</p>
                 </div>
-                <div className="text-right text-[11px] font-semibold text-amber-800">
+                <div className="text-right text-[11px] font-semibold text-charcoal">
                   Today, 4:00 PM
                 </div>
               </div>
@@ -855,16 +840,16 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
           <div className="p-6 rounded-3xl bg-white border-2 border-emerald-500/40 hover:border-emerald-500 shadow-sm transition-all flex flex-col justify-between space-y-4 relative overflow-hidden group">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200 shadow-xs">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-charcoal flex items-center justify-center border border-emerald-200 shadow-xs">
                   <Calendar className="w-6 h-6" />
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
-                  Daily Register
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-charcoal border border-emerald-300">
+                  Daily Register 
                 </span>
               </div>
               
               <div>
-                <h3 className="text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
+                <h3 className="text-base font-bold text-slate-900 group-hover:text-charcoal transition-colors">
                   Attendance Tracker
                 </h3>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">
@@ -875,14 +860,14 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
               {/* Attendance Quick Metric */}
               <div className="p-3 bg-emerald-50/60 rounded-2xl border border-emerald-100 flex items-center justify-between">
                 <div>
-                  <p className="text-[10px] font-bold uppercase text-emerald-700">Current Score</p>
-                  <p className="text-base font-black text-emerald-900 mt-0.5">
+                  <p className="text-[10px] font-bold uppercase text-charcoal">Current Score</p>
+                  <p className="text-base font-black text-charcoal mt-0.5">
                     {attendanceSummary && attendanceSummary.totalClasses > 0
                       ? `${attendanceSummary.attendancePercentage}%`
                       : '92%'}
                   </p>
                 </div>
-                <div className="text-right text-[11px] text-emerald-700">
+                <div className="text-right text-[11px] text-charcoal">
                   <span className="font-semibold">
                     {attendanceSummary && attendanceSummary.totalClasses > 0
                       ? attendanceSummary.present
@@ -909,16 +894,16 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
           <div className="p-6 rounded-3xl bg-white border-2 border-indigo-500/40 hover:border-indigo-500 shadow-sm transition-all flex flex-col justify-between space-y-4 relative overflow-hidden group">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-200 shadow-xs">
+                <div className="w-12 h-12 rounded-2xl bg-charcoal text-white flex items-center justify-center border border-indigo-200 shadow-xs">
                   <ClipboardList className="w-6 h-6" />
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-300">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-charcoal text-white border border-indigo-300">
                   Active Tasks
                 </span>
               </div>
               
               <div>
-                <h3 className="text-base font-bold text-slate-900 group-hover:text-indigo-700 transition-colors">
+                <h3 className="text-base font-bold text-slate-900 group-hover:text-charcoal transition-colors">
                   Homework & Tasks
                 </h3>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">
@@ -927,17 +912,17 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
               </div>
 
               {/* Homework Quick Metric */}
-              <div className="p-3 bg-indigo-50/60 rounded-2xl border border-indigo-100 flex items-center justify-between">
+              <div className="p-3 bg-charcoal/60 rounded-2xl border border-indigo-100 flex items-center justify-between">
                 <div>
-                  <p className="text-[10px] font-bold uppercase text-indigo-700">Active Tasks</p>
-                  <p className="text-base font-black text-indigo-900 mt-0.5">
+                  <p className="text-[10px] font-bold uppercase text-charcoal">Active Tasks</p>
+                  <p className="text-base font-black text-charcoal mt-0.5">
                     {homeworkStats && homeworkStats.total > 0
                       ? `${homeworkStats.active} Assignment${homeworkStats.active === 1 ? '' : 's'}`
                       : '3 Assignments'}
                   </p>
                 </div>
-                <div className="text-right text-[11px] text-indigo-700">
-                  <span className="font-semibold text-amber-700">
+                <div className="text-right text-[11px] text-charcoal">
+                  <span className="font-semibold text-charcoal">
                     {homeworkStats && homeworkStats.total > 0
                       ? `${homeworkStats.pending} Pending`
                       : '1 Pending'}
@@ -949,7 +934,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
             <div className="pt-2 border-t border-slate-100">
               <button
                 onClick={onNavigateToHomework}
-                className="w-full py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs shadow-xs transition-colors flex items-center justify-center space-x-1.5"
+                className="w-full py-2.5 px-3 bg-charcoal hover:bg-charcoal text-white rounded-xl font-bold text-xs shadow-xs transition-colors flex items-center justify-center space-x-1.5"
               >
                 <span>Open Homework Portal</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -961,16 +946,16 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
           <div className="p-6 rounded-3xl bg-white border-2 border-purple-500/40 hover:border-purple-500 shadow-sm transition-all flex flex-col justify-between space-y-4 relative overflow-hidden group">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-200 shadow-xs">
+                <div className="w-12 h-12 rounded-2xl bg-coral text-charcoal flex items-center justify-center border border-purple-200 shadow-xs">
                   <Award className="w-6 h-6" />
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 border border-purple-300">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-coral text-charcoal border border-purple-300">
                   Report Card
                 </span>
               </div>
               
               <div>
-                <h3 className="text-base font-bold text-slate-900 group-hover:text-purple-700 transition-colors">
+                <h3 className="text-base font-bold text-slate-900 group-hover:text-charcoal transition-colors">
                   Academic Marks
                 </h3>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">
@@ -979,17 +964,17 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
               </div>
 
               {/* Marks Quick Metric */}
-              <div className="p-3 bg-purple-50/60 rounded-2xl border border-purple-100 flex items-center justify-between">
+              <div className="p-3 bg-coral/60 rounded-2xl border border-purple-100 flex items-center justify-between">
                 <div>
-                  <p className="text-[10px] font-bold uppercase text-purple-700">Overall Score</p>
-                  <p className="text-base font-black text-purple-900 mt-0.5">
+                  <p className="text-[10px] font-bold uppercase text-charcoal">Overall Score</p>
+                  <p className="text-base font-black text-charcoal mt-0.5">
                     {performance && performance.overallPercentage > 0
                       ? `${performance.overallPercentage}%`
                       : '88%'}
                   </p>
                 </div>
-                <div className="text-right text-[11px] text-purple-700">
-                  <span className="font-bold bg-purple-100 px-2 py-0.5 rounded-md border border-purple-200">
+                <div className="text-right text-[11px] text-charcoal">
+                  <span className="font-bold bg-coral px-2 py-0.5 rounded-md border border-purple-200">
                     Grade {performance && performance.overallPercentage > 0 ? performance.overallGrade : 'A+'}
                   </span>
                 </div>
@@ -999,7 +984,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
             <div className="pt-2 border-t border-slate-100">
               <button
                 onClick={onNavigateToMarks}
-                className="w-full py-2.5 px-3 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold text-xs shadow-xs transition-colors flex items-center justify-center space-x-1.5"
+                className="w-full py-2.5 px-3 bg-coral hover:bg-coral text-white rounded-xl font-bold text-xs shadow-xs transition-colors flex items-center justify-center space-x-1.5"
               >
                 <span>View Academic Report</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -1012,7 +997,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
         <div className="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200">
+              <div className="w-10 h-10 rounded-2xl bg-amber-50 text-charcoal flex items-center justify-center border border-amber-200">
                 <Bell className="w-5 h-5" />
               </div>
               <div>
@@ -1020,7 +1005,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
                 <p className="text-xs text-slate-500 mt-0.5">Official circulars, exam schedules, and holiday announcements.</p>
               </div>
             </div>
-            <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+            <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-charcoal border border-emerald-200">
               3 Active Notices
             </span>
           </div>
@@ -1028,7 +1013,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-indigo-200 transition-colors space-y-1.5">
               <div className="flex items-center justify-between text-[11px]">
-                <span className="font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md">Examination</span>
+                <span className="font-bold text-white bg-charcoal border border-indigo-200 px-2 py-0.5 rounded-md">Examination</span>
                 <span className="text-slate-400">27 Oct 2026</span>
               </div>
               <h4 className="text-xs font-bold text-slate-900">Mid-Term Summative Date Sheet Released</h4>
@@ -1037,7 +1022,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
 
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-indigo-200 transition-colors space-y-1.5">
               <div className="flex items-center justify-between text-[11px]">
-                <span className="font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">Science Fair</span>
+                <span className="font-bold text-charcoal bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">Science Fair</span>
                 <span className="text-slate-400">25 Oct 2026</span>
               </div>
               <h4 className="text-xs font-bold text-slate-900">Inter-School Science Project Submissions</h4>
@@ -1046,7 +1031,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
 
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-indigo-200 transition-colors space-y-1.5">
               <div className="flex items-center justify-between text-[11px]">
-                <span className="font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">Activities</span>
+                <span className="font-bold text-charcoal bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">Activities</span>
                 <span className="text-slate-400">22 Oct 2026</span>
               </div>
               <h4 className="text-xs font-bold text-slate-900">Annual Sports &amp; Cultural Meet Registrations</h4>
@@ -1059,12 +1044,12 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
       {/* Explore & Enroll in Courses Modal */}
       {isCoursesModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden animate-fadeIn">
+          <div className="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden ">
             {/* Modal Header */}
             <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
               <div>
                 <div className="flex items-center gap-2">
-                  <div className="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+                  <div className="p-2 rounded-xl bg-charcoal text-white">
                     <Sparkles className="w-5 h-5" />
                   </div>
                   <h3 className="text-xl font-black text-slate-900">Explore Academic Courses & Batches</h3>
@@ -1104,11 +1089,11 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
                       >
                         <div className="space-y-3">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[10px] font-black uppercase tracking-wider">
+                            <span className="px-2.5 py-1 rounded-lg bg-charcoal text-white text-[10px] font-black uppercase tracking-wider">
                               {course.subject} · {course.gradeLevel}
                             </span>
-                            <span className="text-xs font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                              {course.price > 0 ? `₹${course.price}` : 'Free'}
+                            <span className="text-xs font-black text-charcoal bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                              {course.price > 0 ? `â‚¹${course.price}` : 'Free'}
                             </span>
                           </div>
 
@@ -1126,7 +1111,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
                             </div>
                             <div className="flex items-center justify-between">
                               <span>Schedule:</span>
-                              <span className="font-semibold text-indigo-700">{course.schedule}</span>
+                              <span className="font-semibold text-charcoal">{course.schedule}</span>
                             </div>
                             <div className="flex items-center justify-between">
                               <span>Batch Size:</span>
@@ -1140,9 +1125,9 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
                             <button
                               type="button"
                               disabled
-                              className="w-full py-2 px-3 rounded-xl bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center gap-1.5 cursor-default"
+                              className="w-full py-2 px-3 rounded-xl bg-emerald-100 text-charcoal font-bold text-xs flex items-center justify-center gap-1.5 cursor-default"
                             >
-                              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                              <CheckCircle2 className="w-4 h-4 text-charcoal" />
                               <span>Enrolled in Batch</span>
                             </button>
                           ) : (
@@ -1159,11 +1144,11 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
                                 }
                                 handleEnrollCourse(course.id);
                               }}
-                              className="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+                              className="w-full py-2.5 px-3 rounded-xl bg-charcoal hover:bg-charcoal text-white font-bold text-xs shadow-xs transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
                             >
                               {isEnrolling ? (
                                 <>
-                                  <Loader2 className="w-4 h-4 animate-spin" />
+                                  <Loader2 className="w-4 h-4 " />
                                   <span>Enrolling...</span>
                                 </>
                               ) : (
@@ -1202,3 +1187,5 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
 };
 
 export default StudentDashboard;
+
+

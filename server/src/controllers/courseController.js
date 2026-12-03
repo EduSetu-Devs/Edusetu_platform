@@ -1,4 +1,4 @@
-const { Op } = require('sequelize');
+﻿const { Op } = require('sequelize');
 const {
   Course,
   CourseEnrollment,
@@ -10,6 +10,7 @@ const {
   Notification
 } = require('../models');
 const { successResponse, errorResponse } = require('../utils/responseHandler');
+const logger = require('../utils/logger');
 
 /**
  * Public/Authenticated: List all available courses
@@ -108,7 +109,7 @@ const listCourses = async (req, res) => {
       courses: formatted
     });
   } catch (error) {
-    console.error('[List Courses Error]:', error);
+    logger.error({ err: error }, '[List Courses Error]:');
     return errorResponse(res, 500, 'Failed to retrieve courses');
   }
 };
@@ -193,7 +194,7 @@ const getCourseDetails = async (req, res) => {
       }
     });
   } catch (error) {
-    console.error('[Get Course Details Error]:', error);
+    logger.error({ err: error }, '[Get Course Details Error]:');
     return errorResponse(res, 500, 'Failed to retrieve course details');
   }
 };
@@ -315,7 +316,7 @@ const enrollCourse = async (req, res) => {
         });
       }
     } catch (nErr) {
-      console.warn('[Notification student error]:', nErr.message);
+      logger.warn({ err: nErr.message }, '[Notification student error]:');
     }
 
     // 2. Notify Teacher
@@ -330,7 +331,7 @@ const enrollCourse = async (req, res) => {
         });
       }
     } catch (nErr) {
-      console.warn('[Notification teacher error]:', nErr.message);
+      logger.warn({ err: nErr.message }, '[Notification teacher error]:');
     }
 
     // 3. Notify Linked Parents
@@ -351,7 +352,7 @@ const enrollCourse = async (req, res) => {
         }
       }
     } catch (nErr) {
-      console.warn('[Notification parent error]:', nErr.message);
+      logger.warn({ err: nErr.message }, '[Notification parent error]:');
     }
 
     return successResponse(res, 201, `Successfully enrolled in ${course.title}!`, {
@@ -359,7 +360,7 @@ const enrollCourse = async (req, res) => {
       alreadyEnrolled: false
     });
   } catch (error) {
-    console.error('[Enroll Course Error]:', error);
+    logger.error({ err: error }, '[Enroll Course Error]:');
     return errorResponse(res, 500, 'Failed to process course enrollment');
   }
 };
@@ -425,7 +426,7 @@ const getStudentEnrolledCourses = async (req, res) => {
       courses
     });
   } catch (error) {
-    console.error('[Student Enrolled Courses Error]:', error);
+    logger.error({ err: error }, '[Student Enrolled Courses Error]:');
     return errorResponse(res, 500, 'Failed to retrieve enrolled courses');
   }
 };
@@ -505,7 +506,7 @@ const getTeacherCourses = async (req, res) => {
       totalEnrolledStudents: totalStudents
     });
   } catch (error) {
-    console.error('[Get Teacher Courses Error]:', error);
+    logger.error({ err: error }, '[Get Teacher Courses Error]:');
     return errorResponse(res, 500, 'Failed to retrieve teacher courses');
   }
 };
@@ -529,7 +530,7 @@ const createTeacherCourse = async (req, res) => {
       price = 0,
       durationWeeks = 12,
       totalLessons = 24,
-      schedule = 'Mon, Wed, Fri · 5:00 PM'
+      schedule = 'Mon, Wed, Fri Â· 5:00 PM'
     } = req.body;
 
     if (!title || !title.trim()) {
@@ -554,7 +555,7 @@ const createTeacherCourse = async (req, res) => {
 
     return successResponse(res, 201, 'Course created successfully', { course });
   } catch (error) {
-    console.error('[Create Teacher Course Error]:', error);
+    logger.error({ err: error }, '[Create Teacher Course Error]:');
     return errorResponse(res, 500, 'Failed to create course');
   }
 };
@@ -642,7 +643,7 @@ const getChildEnrolledCourses = async (req, res) => {
       courses
     });
   } catch (error) {
-    console.error('[Get Child Enrolled Courses Error]:', error);
+    logger.error({ err: error }, '[Get Child Enrolled Courses Error]:');
     return errorResponse(res, 500, 'Failed to retrieve child enrolled courses');
   }
 };
@@ -713,7 +714,7 @@ const getAdminCoursesOverview = async (req, res) => {
       courses: formatted
     });
   } catch (error) {
-    console.error('[Get Admin Courses Overview Error]:', error);
+    logger.error({ err: error }, '[Get Admin Courses Overview Error]:');
     return errorResponse(res, 500, 'Failed to retrieve admin course overview');
   }
 };
@@ -728,3 +729,5 @@ module.exports = {
   getChildEnrolledCourses,
   getAdminCoursesOverview
 };
+
+

@@ -1,5 +1,6 @@
-const { User, TeacherProfile } = require('../models');
+﻿const { User, TeacherProfile } = require('../models');
 const { successResponse, errorResponse } = require('../utils/responseHandler');
+const logger = require('../utils/logger');
 
 /**
  * Helper to get or lazily create a teacher profile
@@ -69,7 +70,7 @@ const getTeacherProfile = async (req, res) => {
     return successResponse(res, 200, 'Teacher profile retrieved successfully', fullProfile);
 
   } catch (error) {
-    console.error('[Get Teacher Profile Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Teacher Profile Error]:');
     return errorResponse(res, 500, 'Failed to retrieve teacher profile');
   }
 };
@@ -151,7 +152,7 @@ const updateTeacherProfile = async (req, res) => {
     return successResponse(res, 200, 'Teacher profile updated successfully', updatedProfile);
 
   } catch (error) {
-    console.error('[Update Teacher Profile Error]:', error.message);
+    logger.error({ err: error.message }, '[Update Teacher Profile Error]:');
     return errorResponse(res, 500, 'Failed to update teacher profile');
   }
 };
@@ -202,7 +203,7 @@ const getTeacherDashboard = async (req, res) => {
     return successResponse(res, 200, 'Teacher dashboard data retrieved successfully', dashboardData);
 
   } catch (error) {
-    console.error('[Get Teacher Dashboard Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Teacher Dashboard Error]:');
     return errorResponse(res, 500, 'Failed to retrieve teacher dashboard');
   }
 };
@@ -212,3 +213,5 @@ module.exports = {
   updateTeacherProfile,
   getTeacherDashboard
 };
+
+

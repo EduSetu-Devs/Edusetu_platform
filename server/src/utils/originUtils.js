@@ -1,4 +1,4 @@
-const isProduction = process.env.NODE_ENV === 'production';
+﻿const isProduction = process.env.NODE_ENV === 'production';
 
 const splitOrigins = (value) =>
   String(value || '')
@@ -34,7 +34,7 @@ const getAllowedOrigins = () => {
 const createCorsOriginValidator = () => {
   const allowedOrigins = getAllowedOrigins();
   return (origin, callback) => {
-    // Same-origin, server-to-server, and health probes do not send an Origin header.
+    // Same-origin, server- and health probes do not send an Origin header.
     if (!origin) return callback(null, true);
     if (allowedOrigins.includes(origin)) return callback(null, true);
     return callback(new Error('Not allowed by CORS'));
@@ -45,3 +45,5 @@ module.exports = {
   getAllowedOrigins,
   createCorsOriginValidator
 };
+
+

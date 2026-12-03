@@ -1,6 +1,7 @@
-const { Op } = require('sequelize');
+﻿const { Op } = require('sequelize');
 const { StudentProfile, Attendance } = require('../models');
 const { successResponse, errorResponse } = require('../utils/responseHandler');
+const logger = require('../utils/logger');
 
 /**
  * Validates a YYYY-MM-DD date string
@@ -80,7 +81,7 @@ const getStudentAttendance = async (req, res) => {
     return successResponse(res, 200, 'Attendance records retrieved successfully', attendances);
 
   } catch (error) {
-    console.error('[Get Student Attendance Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Student Attendance Error]:');
     return errorResponse(res, 500, 'Failed to retrieve attendance records');
   }
 };
@@ -181,7 +182,7 @@ const getAttendanceSummary = async (req, res) => {
     return successResponse(res, 200, 'Attendance summary retrieved successfully', summaryData);
 
   } catch (error) {
-    console.error('[Get Attendance Summary Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Attendance Summary Error]:');
     return errorResponse(res, 500, 'Failed to calculate attendance summary');
   }
 };
@@ -190,3 +191,5 @@ module.exports = {
   getStudentAttendance,
   getAttendanceSummary
 };
+
+

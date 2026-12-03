@@ -1,7 +1,8 @@
-const { Op } = require('sequelize');
+﻿const { Op } = require('sequelize');
 const { User, StudentProfile, TeacherProfile, Attendance, sequelize } = require('../models');
 const { successResponse, errorResponse } = require('../utils/responseHandler');
 const { notifyForAttendance } = require('../services/notificationService');
+const logger = require('../utils/logger');
 
 const VALID_STATUSES = ['present', 'absent', 'late', 'leave'];
 const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
@@ -156,7 +157,7 @@ const getClassAttendance = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Class Attendance Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Class Attendance Error]:');
     return errorResponse(res, 500, 'Failed to retrieve class attendance roster');
   }
 };
@@ -229,7 +230,7 @@ const markAttendance = async (req, res) => {
 
     // Trigger notification asynchronously
     notifyForAttendance(attendanceRecord, studentProfile).catch((err) =>
-      console.error('[Notification Error on markAttendance]:', err.message)
+      logger.error({ err: err.message }, '[Notification Error on markAttendance]:')
     );
 
     return successResponse(res, 200, 'Attendance marked successfully', {
@@ -241,7 +242,7 @@ const markAttendance = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Mark Attendance Error]:', error.message);
+    logger.error({ err: error.message }, '[Mark Attendance Error]:');
     return errorResponse(res, 500, 'Failed to mark attendance');
   }
 };
@@ -351,7 +352,7 @@ const bulkMarkAttendance = async (req, res) => {
     if (transaction && !transaction.finished) {
       await transaction.rollback();
     }
-    console.error('[Bulk Mark Attendance Error]:', error.message);
+    logger.error({ err: error.message }, '[Bulk Mark Attendance Error]:');
     return errorResponse(res, 500, 'Failed to save bulk attendance');
   }
 };
@@ -406,7 +407,7 @@ const updateAttendance = async (req, res) => {
     return successResponse(res, 200, 'Attendance record updated successfully', attendanceRecord);
 
   } catch (error) {
-    console.error('[Update Attendance Error]:', error.message);
+    logger.error({ err: error.message }, '[Update Attendance Error]:');
     return errorResponse(res, 500, 'Failed to update attendance record');
   }
 };
@@ -487,7 +488,7 @@ const getClassAttendanceSummary = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Class Attendance Summary Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Class Attendance Summary Error]:');
     return errorResponse(res, 500, 'Failed to retrieve class attendance summary');
   }
 };
@@ -540,7 +541,7 @@ const getStudentAttendance = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('[Get Student Attendance Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Student Attendance Error]:');
     return errorResponse(res, 500, 'Failed to retrieve student attendance');
   }
 };
@@ -553,3 +554,5 @@ module.exports = {
   getClassAttendanceSummary,
   getStudentAttendance
 };
+
+

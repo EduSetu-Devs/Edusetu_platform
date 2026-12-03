@@ -1,10 +1,10 @@
-const path = require('path');
+﻿const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 const http = require('http');
 const { User, StudentProfile, TeacherProfile, ParentProfile, ParentStudent, sequelize } = require('./src/models');
 
 console.log('===============================================================');
-console.log('👨‍👩‍👧 Running EduSetu Step 6A Parent Module Foundation Test Suite');
+console.log('ðŸ‘¨â€ðŸ‘©â€ðŸ‘§ Running EduSetu Step 6A Parent Module Foundation Test Suite');
 console.log('===============================================================\n');
 
 let totalTests = 0;
@@ -13,10 +13,10 @@ let passedTests = 0;
 function assert(condition, name, details = '') {
   totalTests++;
   if (condition) {
-    console.log(`✅ PASS [${totalTests}]: ${name}`);
+    console.log(`âœ… PASS [${totalTests}]: ${name}`);
     passedTests++;
   } else {
-    console.error(`❌ FAIL [${totalTests}]: ${name} ${details}`);
+    console.error(`âŒ FAIL [${totalTests}]: ${name} ${details}`);
     process.exitCode = 1;
   }
 }
@@ -292,7 +292,7 @@ async function runParentModuleTests() {
     assert(resBadToken.status === 401, '39. Invalid JWT returns HTTP 401 Unauthorized');
 
     console.log(`\n===============================================================`);
-    console.log(`🎉 Parent Module Foundation Summary: ${passedTests}/${totalTests} Tests Passed!`);
+    console.log(`ðŸŽ‰ Parent Module Foundation Summary: ${passedTests}/${totalTests} Tests Passed!`);
     console.log(`===============================================================\n`);
 
   } catch (error) {
@@ -302,3 +302,4 @@ async function runParentModuleTests() {
 }
 
 runParentModuleTests();
+

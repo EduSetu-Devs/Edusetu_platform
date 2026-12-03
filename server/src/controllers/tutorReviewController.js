@@ -1,4 +1,4 @@
-const { fn, col } = require('sequelize');
+﻿const { fn, col } = require('sequelize');
 const {
   sequelize,
   TutorReview,
@@ -235,3 +235,4 @@ const createTutorReview = async (req, res, next) => {
 };
 
 module.exports = { getTutorReviews, getReviewableTutorSessions, createTutorReview };
+

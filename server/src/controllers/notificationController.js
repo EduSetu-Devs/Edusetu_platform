@@ -1,4 +1,4 @@
-const {
+﻿const {
   getUserNotifications,
   getUnreadCount,
   markAsRead,
@@ -6,6 +6,7 @@ const {
   deleteNotification
 } = require('../services/notificationService');
 const { successResponse, errorResponse } = require('../utils/responseHandler');
+const logger = require('../utils/logger');
 
 /**
  * Get Paginated Notifications for Authenticated User
@@ -25,7 +26,7 @@ const getNotifications = async (req, res) => {
 
     return successResponse(res, 200, 'Notifications retrieved successfully', data);
   } catch (error) {
-    console.error('[Get Notifications Controller Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Notifications Controller Error]:');
     return errorResponse(res, 500, 'Failed to retrieve notifications');
   }
 };
@@ -43,7 +44,7 @@ const getNotificationUnreadCount = async (req, res) => {
       unreadCount: count
     });
   } catch (error) {
-    console.error('[Get Notification Unread Count Error]:', error.message);
+    logger.error({ err: error.message }, '[Get Notification Unread Count Error]:');
     return errorResponse(res, 500, 'Failed to retrieve unread notification count');
   }
 };
@@ -72,7 +73,7 @@ const markNotificationRead = async (req, res) => {
       readAt: result.notification.readAt
     });
   } catch (error) {
-    console.error('[Mark Notification Read Error]:', error.message);
+    logger.error({ err: error.message }, '[Mark Notification Read Error]:');
     return errorResponse(res, 500, 'Failed to update notification status');
   }
 };
@@ -90,7 +91,7 @@ const markAllNotificationsRead = async (req, res) => {
       updatedCount
     });
   } catch (error) {
-    console.error('[Mark All Notifications Read Error]:', error.message);
+    logger.error({ err: error.message }, '[Mark All Notifications Read Error]:');
     return errorResponse(res, 500, 'Failed to update notifications');
   }
 };
@@ -115,7 +116,7 @@ const deleteSingleNotification = async (req, res) => {
 
     return successResponse(res, 200, 'Notification deleted successfully');
   } catch (error) {
-    console.error('[Delete Notification Error]:', error.message);
+    logger.error({ err: error.message }, '[Delete Notification Error]:');
     return errorResponse(res, 500, 'Failed to delete notification');
   }
 };
@@ -127,3 +128,5 @@ module.exports = {
   markAllNotificationsRead,
   deleteSingleNotification
 };
+
+

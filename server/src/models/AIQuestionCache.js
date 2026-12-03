@@ -1,4 +1,4 @@
-const { DataTypes } = require('sequelize');
+﻿const { DataTypes } = require('sequelize');
 const { sequelize } = require('../config/db');
 
 const AIQuestionCache = sequelize.define('AIQuestionCache', {
@@ -16,3 +16,5 @@ const AIQuestionCache = sequelize.define('AIQuestionCache', {
 });
 
 module.exports = AIQuestionCache;
+
+

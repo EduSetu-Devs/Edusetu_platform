@@ -70,14 +70,16 @@ graph TD
 ---
 
 ### Stages 5 - 8: Role Dashboards Modernization
-- **Stage 5 (Student):** Progress rings for attendance, timetable card, AI Doubt solver widget.
-- **Stage 6 (Teacher):** Class roster, quick attendance toggle pills, homework grading queue.
-- **Stage 7 (Parent):** Child learning feed, attendance alerts, teacher chat drawer.
-- **Stage 8 (Admin):** Clean analytics overview, user approval tables, audit log viewer.
+Shared foundation completed ✅: `AppShell`, role-aware `Sidebar` + `MobileNav`, `StatCard`, accessible `ProgressRing`, consistent `StatCard` metrics, real `<Link>` tiles, per-route a11y. Existing role dashboards already provide the domain pieces; remaining deep per-role redesigns are incremental.
+- **Stage 5 (Student):** attendance `ProgressRing`, classes, AI doubt solver, courses, report cards. (shared primitives added)
+- **Stage 6 (Teacher):** class roster, attendance sheet, homework grading queue, gradebook, messages, marketplace. (already present + shared shell)
+- **Stage 7 (Parent):** child learning feed, attendance alerts, teacher messaging, AI insights. (already present + shared shell)
+- **Stage 8 (Admin):** analytics overview, user approval tables, audit log viewer, marketplace. (already present + shared shell)
 
 ---
 
 ### Stage 9: QA, Performance & Production Release
-- Full Lighthouse performance and accessibility audit (target 90+).
-- Cross-browser and responsive testing (360px mobile up to 1920px desktop).
-- Final Git push to Render production.
+- Automated gates green; axe-clean components; bundle budgets; browser smoke test. See `docs/QA_REPORT.md`. (COMPLETED ✅ in-repo)
+- Full Lighthouse performance and accessibility audit (target 90+). (recommended CI step; not run in this sandbox)
+- Cross-browser and responsive testing (360px mobile up to 1920px desktop). (markup verified; operator matrix pending)
+- Final Git push to Render production. (push branch; production deploy is operator action; **do not** merge blindly)

@@ -1,23 +1,25 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useCallback } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 import { routeToView, viewToPath, adminTabToPath, ROLE_HOME_VIEW } from '../router/routes';
 
 /**
- * Custom hook encapsulating client-side History API routing (SRP).
+ * View-oriented navigation adapter over React Router.
+ *
+ * The app's components navigate by view name (`onNavigate('student-dashboard')`),
+ * so this hook keeps that stable API while delegating history and back/forward
+ * handling to React Router's useNavigate/useLocation. Swapping the custom
+ * History API for the router means deep links, browser back/forward and the
+ * route table all share one source of truth (`location.pathname`).
  */
 export const useAppRouter = () => {
-  const [route, setRoute] = useState(() => routeToView(window.location.pathname));
-
-  useEffect(() => {
-    const handlePopState = () => setRoute(routeToView(window.location.pathname));
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+  const location = useLocation();
+  const routerNavigate = useNavigate();
+  const route = routeToView(location.pathname);
 
   const pushPath = useCallback((path) => {
-    window.history.pushState({}, '', path);
-    setRoute(routeToView(path));
+    routerNavigate(path);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  }, [routerNavigate]);
 
   const navigate = useCallback((view) => {
     pushPath(viewToPath[view] || '/');

@@ -9,7 +9,6 @@ import { useBackendHealth } from './hooks/useBackendHealth';
 function AppContent() {
   const { isAuthenticated, user, isLoading: isAuthLoading } = useAuth();
   const {
-    route,
     currentView,
     navigate,
     navigateToTutor,
@@ -53,7 +52,6 @@ function AppContent() {
 
       <main className="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16 w-full relative z-10">
         <ViewRenderer
-          route={route}
           user={user}
           isAuthenticated={isAuthenticated}
           compareList={compareList}

@@ -1,5 +1,8 @@
 import React from 'react';
+import { Route, Routes, useLocation } from 'react-router';
 import ProtectedRoute from '../components/ProtectedRoute';
+import { routeToView, STATIC_ROUTE_ENTRIES } from './routes';
+import NotFoundPage from '../pages/NotFoundPage';
 import HomePage from '../pages/HomePage';
 import LoginPage from '../pages/LoginPage';
 import RegisterPage from '../pages/RegisterPage';
@@ -59,7 +62,6 @@ const AnimatedView = ({ children, requiresAuth = false, allowedRoles, onUnauthor
  * Separates route-to-component mapping from App shell state.
  */
 const ViewRenderer = ({
-  route,
   user,
   isAuthenticated,
   compareList,
@@ -70,32 +72,34 @@ const ViewRenderer = ({
   navigateAdmin,
   onLoginSuccess
 }) => {
-  const { view: currentView, adminTab } = route;
+  const location = useLocation();
+  const route = routeToView(location.pathname);
+  const { adminTab } = route;
   const roleFallback = (defaultView = 'home') => ROLE_DASHBOARD_FALLBACK[user?.role] || defaultView;
 
-  if (currentView === 'home') {
-    return (
-      <HomePage
-        isAuthenticated={isAuthenticated}
-        userRole={user?.role}
-        onNavigate={navigate}
-      />
-    );
-  }
-
-  if (currentView === 'tutor-detail' || (currentView.startsWith('tutor-') && !isNaN(currentView.replace('tutor-', '')))) {
-    return (
-      <AnimatedView>
-        <TutorProfileDetailPage
-          tutorId={route.tutorId || currentView.replace('tutor-', '')}
-          onNavigate={navigate}
-          onBack={() => navigate('find-tutors')}
-        />
-      </AnimatedView>
-    );
-  }
-
   const views = {
+    home: {
+      plain: true,
+      render: () => (
+        <HomePage
+          isAuthenticated={isAuthenticated}
+          userRole={user?.role}
+          onNavigate={navigate}
+        />
+      )
+    },
+    'tutor-detail': {
+      render: () =>
+        route.tutorId ? (
+          <TutorProfileDetailPage
+            tutorId={route.tutorId}
+            onNavigate={navigate}
+            onBack={() => navigate('find-tutors')}
+          />
+        ) : (
+          <NotFoundPage onNavigate={navigate} attemptedPath={location.pathname} />
+        )
+    },
     login: {
       render: () => (
         <LoginPage
@@ -230,12 +234,15 @@ const ViewRenderer = ({
     },
     'online-classroom': {
       allowedRoles: ['teacher', 'student'],
-      render: () => (
-        <OnlineClassroom
-          sessionId={route.sessionId}
-          onNavigateBack={() => navigate(user?.role === 'teacher' ? 'teacher-classes' : 'student-classes')}
-        />
-      )
+      render: () =>
+        route.sessionId ? (
+          <OnlineClassroom
+            sessionId={route.sessionId}
+            onNavigateBack={() => navigate(user?.role === 'teacher' ? 'teacher-classes' : 'student-classes')}
+          />
+        ) : (
+          <NotFoundPage onNavigate={navigate} attemptedPath={location.pathname} />
+        )
     },
     'parent-dashboard': {
       allowedRoles: ['parent'],
@@ -331,18 +338,36 @@ const ViewRenderer = ({
     }
   };
 
-  const entry = views[currentView];
-  if (!entry) return null;
+  const renderView = (view) => {
+    const entry = views[view];
+    if (!entry) return <NotFoundPage onNavigate={navigate} attemptedPath={location.pathname} />;
+    if (entry.plain) return entry.render();
 
-  const isProtected = entry.allowedRoles !== undefined;
+    const isProtected = entry.allowedRoles !== undefined;
+    return (
+      <AnimatedView
+        requiresAuth={isProtected}
+        allowedRoles={entry.allowedRoles || undefined}
+        onUnauthorized={() => navigate(entry.loginView || 'login')}
+      >
+        {entry.render()}
+      </AnimatedView>
+    );
+  };
+
   return (
-    <AnimatedView
-      requiresAuth={isProtected}
-      allowedRoles={entry.allowedRoles || undefined}
-      onUnauthorized={() => navigate(entry.loginView || 'login')}
-    >
-      {entry.render()}
-    </AnimatedView>
+    <Routes>
+      {STATIC_ROUTE_ENTRIES.map(({ path, view }) => (
+        <Route key={path} path={path} element={renderView(view)} />
+      ))}
+      <Route path="/tutor/:tutorId" element={renderView('tutor-detail')} />
+      <Route path="/admin/:tab" element={renderView('admin-dashboard')} />
+      <Route path="/classroom/:sessionId" element={renderView('online-classroom')} />
+      <Route
+        path="*"
+        element={<NotFoundPage onNavigate={navigate} attemptedPath={location.pathname} />}
+      />
+    </Routes>
   );
 };
 

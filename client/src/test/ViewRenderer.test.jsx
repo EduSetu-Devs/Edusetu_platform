@@ -1,5 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import { describe, it, expect, vi } from 'vitest';
 import ViewRenderer from '../router/ViewRenderer';
 
@@ -11,32 +12,49 @@ vi.mock('../context/AuthContext', () => ({
   })
 }));
 
-describe('ViewRenderer', () => {
-  const baseProps = {
-    user: null,
-    isAuthenticated: false,
-    compareList: [],
-    setCompareList: vi.fn(),
-    navigate: vi.fn(),
-    navigateToTutor: vi.fn(),
-    navigateToClassroom: vi.fn(),
-    navigateAdmin: vi.fn(),
-    onLoginSuccess: vi.fn()
-  };
+const baseProps = {
+  user: null,
+  isAuthenticated: false,
+  compareList: [],
+  setCompareList: vi.fn(),
+  navigate: vi.fn(),
+  navigateToTutor: vi.fn(),
+  navigateToClassroom: vi.fn(),
+  navigateAdmin: vi.fn(),
+  onLoginSuccess: vi.fn()
+};
 
-  it('renders HomePage for home route', () => {
-    render(<ViewRenderer {...baseProps} route={{ view: 'home', adminTab: 'overview' }} />);
+const renderAt = (path, props = {}) =>
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <ViewRenderer {...baseProps} {...props} />
+    </MemoryRouter>
+  );
+
+describe('ViewRenderer', () => {
+  it('renders HomePage for the home route', () => {
+    renderAt('/');
     expect(screen.getByText('Unified Learning & School Operations')).toBeInTheDocument();
   });
 
-  it('renders TermsPage for terms route', () => {
-    render(<ViewRenderer {...baseProps} route={{ view: 'terms', adminTab: 'overview' }} />);
+  it('renders TermsPage for the terms route', () => {
+    renderAt('/terms');
     expect(screen.getByText(/Terms of Service/i)).toBeInTheDocument();
   });
 
-  it('redirects unauthenticated access on protected route', () => {
+  it('redirects unauthenticated access on a protected route', () => {
     const navigate = vi.fn();
-    render(<ViewRenderer {...baseProps} navigate={navigate} route={{ view: 'student-dashboard', adminTab: 'overview' }} />);
+    renderAt('/student', { navigate });
     expect(navigate).toHaveBeenCalledWith('login');
+  });
+
+  it('renders a 404 page for an unknown route instead of a blank screen', () => {
+    renderAt('/definitely-not-a-page');
+    expect(screen.getByText('Page not found')).toBeInTheDocument();
+  });
+
+  it('renders a 404 page for a non-numeric tutor id', () => {
+    renderAt('/tutor/not-a-number');
+    expect(screen.getByText('Page not found')).toBeInTheDocument();
   });
 });

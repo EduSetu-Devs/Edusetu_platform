@@ -14,7 +14,7 @@ This codebase is structured around the five SOLID principles across both `client
 
 ### Frontend (`client/src/`)
 - **App Shell (`client/src/App.jsx`)**: Top-level layout (`Navbar`, `ViewRenderer`, `Footer`) and auth loading state.
-- **Routing (`client/src/router/routes.js`, `client/src/hooks/useAppRouter.js`, `client/src/router/ViewRenderer.jsx`)**: Path parsing, History API synchronization, and route-to-view rendering isolated from `App.jsx`.
+- **Routing (`client/src/router/routes.js`, `client/src/hooks/useAppRouter.js`, `client/src/router/ViewRenderer.jsx`)**: React Router v7 owns history, back/forward and path matching. `routes.js` stays the single declarative route table, `ViewRenderer` maps it to `<Routes>`/`<Route>`, and `useAppRouter` adapts the router hooks to the app's view-name navigation API. Unknown paths render a 404 page instead of a blank screen.
 - **Health Check Hook (`client/src/hooks/useBackendHealth.js`)**: Backend connectivity state separated from routing and layout.
 - **Home Page (`client/src/pages/HomePage.jsx`)**: Landing Hero and role overview separated from `App.jsx`.
 - **HTTP Envelope Adapter (`client/src/services/httpHelper.js`)**: Standardized `{ success, data, status, error }` handling and query-string construction.

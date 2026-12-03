@@ -60,7 +60,7 @@ export const adminTabToPath = {
   analytics: '/admin/analytics'
 };
 
-const EXACT_PATH_ROUTES = {
+export const EXACT_PATH_ROUTES = {
   '/login/admin': 'login-admin',
   '/login': 'login',
   '/register': 'register',
@@ -102,6 +102,18 @@ const ADMIN_TAB_BY_PATH = {
   notifications: 'notifications',
   settings: 'settings'
 };
+
+/**
+ * Declarative route table for <Routes>: canonical view paths plus the
+ * legacy aliases, de-duplicated by path. Parameterised routes
+ * (/tutor/:id, /classroom/:id, /admin/:tab) are declared separately.
+ */
+export const STATIC_ROUTE_ENTRIES = (() => {
+  const byPath = new Map();
+  for (const [view, path] of Object.entries(viewToPath)) byPath.set(path, view);
+  for (const [path, view] of Object.entries(EXACT_PATH_ROUTES)) byPath.set(path, view);
+  return [...byPath].map(([path, view]) => ({ path, view }));
+})();
 
 export const routeToView = (pathname) => {
   const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;

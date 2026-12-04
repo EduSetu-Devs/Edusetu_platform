@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
@@ -47,6 +47,7 @@ const FREQUENT_QUESTIONS = [
 ];
 
 const StudentAI = ({ onNavigateBack }) => {
+  const idSeq = useRef(0);
   const { user } = useAuth();
   const [question, setQuestion] = useState('');
   const [subject, setSubject] = useState('Mathematics');
@@ -120,7 +121,7 @@ const StudentAI = ({ onNavigateBack }) => {
     const text = (customQ || question).trim();
     if (!text || busy) return;
 
-    const userMsg = { id: `user_${Date.now()}`, sender: 'user', text, timestamp: new Date() };
+    const userMsg = { id: `user_${++idSeq.current}`, sender: 'user', text, timestamp: new Date() };
     setChatMessages((prev) => [...prev, userMsg]);
     setQuestion('');
     setBusy(true);
@@ -131,7 +132,7 @@ const StudentAI = ({ onNavigateBack }) => {
       if (response.success && response.data) {
         const aiData = response.data;
         const aiMsg = {
-          id: `ai_${Date.now()}`,
+          id: `ai_${++idSeq.current}`,
           sender: 'ai',
           explanation: aiData.explanation,
           steps: aiData.steps || [],
@@ -1286,3 +1287,5 @@ const StudentAI = ({ onNavigateBack }) => {
 };
 
 export default StudentAI;
+
+

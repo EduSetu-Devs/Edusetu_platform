@@ -5,27 +5,18 @@ import {
   getClassMarks,
   bulkCreateMarks,
   getClassResultSummary,
-  getStudentResult,
-  getStudentMarks
+  getStudentResult
 } from '../services/teacherService';
 import {
-  FileSpreadsheet,
   Award,
   BookOpen,
-  Calendar,
   Save,
   ArrowLeft,
   Loader2,
   CheckCircle2,
   AlertCircle,
-  TrendingUp,
-  BarChart3,
   Users,
-  Eye,
-  History,
-  X,
-  Sparkles,
-  Info
+  X
 } from 'lucide-react';
 
 const gradeBadgeStyles = {

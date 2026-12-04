@@ -14,18 +14,9 @@ import {
   CalendarCheck,
   Award,
   ClipboardList,
-  Mail,
-  Phone,
-  MapPin,
-  Calendar,
   X,
   Loader2,
   AlertCircle,
-  FileSpreadsheet,
-  CheckCircle2,
-  Clock,
-  ExternalLink,
-  ChevronRight,
   UserCheck
 } from 'lucide-react';
 

@@ -22,9 +22,6 @@ import {
   ArrowLeft,
   X,
   Loader2,
-  BookOpen,
-  Check,
-  Sparkles,
   Paperclip,
   Trash2
 } from 'lucide-react';

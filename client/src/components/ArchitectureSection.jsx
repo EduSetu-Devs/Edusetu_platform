@@ -1,5 +1,5 @@
 import React from 'react';
-import { Layers, Cpu, ShieldCheck, Database, Layout, GitFork, Sparkles, Box } from 'lucide-react';
+import { Layers, Cpu, ShieldCheck, Database, Layout, GitFork, Box } from 'lucide-react';
 
 const techStack = [
   {

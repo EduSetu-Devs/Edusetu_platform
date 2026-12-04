@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Camera, CameraOff, ChevronLeft, Loader2, Mic, MicOff, MonitorUp, PhoneOff, Send, Users, X } from 'lucide-react';
+import { Camera, CameraOff, ChevronLeft, Mic, MicOff, MonitorUp, PhoneOff, Send, Users, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getSocket } from '../services/socket';
 import { completeTeacherSession, getTeacherSession } from '../services/teacherService';
-import { getStudentSession, joinStudentSession } from '../services/studentService';
+import { getStudentSession } from '../services/studentService';
 
 const iceServers = (() => {
   const configured = import.meta.env.VITE_ICE_SERVERS;

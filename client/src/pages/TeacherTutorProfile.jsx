@@ -9,21 +9,15 @@ import {
 } from '../services/tutorService';
 import {
   GraduationCap,
-  Sparkles,
   CheckCircle2,
   Clock,
   BookOpen,
-  DollarSign,
   ShieldCheck,
   Plus,
   Trash2,
   Save,
   Send,
   AlertCircle,
-  MapPin,
-  Calendar,
-  Layers,
-  ArrowRight,
   ArrowLeft
 } from 'lucide-react';
 

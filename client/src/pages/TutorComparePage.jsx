@@ -6,7 +6,6 @@ import {
   Star,
   CheckCircle2,
   MapPin,
-  Clock,
   Award,
   DollarSign,
   GraduationCap,

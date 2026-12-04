@@ -10,19 +10,14 @@ import {
   Search,
   Filter,
   RefreshCw,
-  Calendar,
   Percent,
   TrendingUp,
-  CheckCircle2,
   AlertCircle,
-  FileText,
   ArrowLeft,
   X,
   Loader2,
   BookOpen,
-  HelpCircle,
-  Eye,
-  Sparkles
+  Eye
 } from 'lucide-react';
 
 const gradeBadgeStyles = {

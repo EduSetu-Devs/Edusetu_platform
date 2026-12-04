@@ -21,9 +21,7 @@ import {
   AlertCircle,
   History,
   Check,
-  X,
-  Sparkles,
-  Info
+  X
 } from 'lucide-react';
 
 const TeacherAttendance = ({ onNavigateBack }) => {

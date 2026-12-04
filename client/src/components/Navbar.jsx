@@ -7,7 +7,6 @@ import { GUEST_NAV_ITEMS, getRoleNavItems } from '../config/navigation';
 import {
   GraduationCap,
   LogIn,
-  UserPlus,
   LogOut,
   Sparkles
 } from 'lucide-react';

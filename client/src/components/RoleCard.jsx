@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Users, ShieldCheck, HeartHandshake, ArrowRight, Sparkles, Compass } from 'lucide-react';
+import { BookOpen, Users, ShieldCheck, HeartHandshake, ArrowRight, Sparkles } from 'lucide-react';
 
 const roles = [
   {

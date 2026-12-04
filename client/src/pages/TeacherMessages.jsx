@@ -13,11 +13,8 @@ import { subscribeToMessages, subscribeToSocketReconnect } from '../services/soc
 import {
   MessageSquare,
   Send,
-  User,
-  Users,
   Search,
   PlusCircle,
-  Clock,
   Check,
   CheckCheck,
   Loader2,
@@ -27,8 +24,6 @@ import {
   HeartHandshake,
   X,
   RefreshCw,
-  Phone,
-  Mail,
   ArrowLeft
 } from 'lucide-react';
 

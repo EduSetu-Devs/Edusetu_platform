@@ -9,18 +9,14 @@ import {
 import { subscribeToNotifications } from '../services/socket';
 import {
   Bell,
-  Check,
   CheckCheck,
   Trash2,
   ClipboardList,
   CalendarCheck,
   FileSpreadsheet,
   MessageSquare,
-  Sparkles,
   Loader2,
-  X,
-  RefreshCw,
-  AlertCircle
+  X
 } from 'lucide-react';
 
 const typeIcons = {

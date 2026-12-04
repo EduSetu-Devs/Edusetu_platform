@@ -3,7 +3,6 @@ import { useAuth } from '../context/AuthContext';
 import { verifyAdminSecretPassword } from '../services/authService';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
-import { Card } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
 import { useToast } from '../components/ui/Toast';
 import GoogleAuthButton from '../components/ui/GoogleAuthButton';
@@ -13,7 +12,6 @@ import {
   Eye,
   EyeOff,
   ArrowRight,
-  ArrowLeft,
   ShieldCheck,
   AlertCircle,
   KeyRound,

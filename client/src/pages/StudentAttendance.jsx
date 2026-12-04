@@ -13,7 +13,6 @@ import {
   ArrowLeft,
   AlertCircle,
   Loader2,
-  TrendingUp,
   Percent,
   Layers
 } from 'lucide-react';

@@ -6,7 +6,7 @@ const DIST = join(CLIENT, 'dist', 'assets');
 const ARCHIVE = 'C:/Users/Dell/Downloads/EduSetu/_restore/EduSetu/EduSetu/client/src';
 
 const ANCHORED = /class(?:Name)?\s*:\s*(['"`])((?:\\.|(?!\1)[^\\])*?)\1/g;
-const NON_CLASS_CHAR = /[^A-Za-z0-9_\-[\].\/#%!:]+/;
+const NON_CLASS_CHAR = /[^A-Za-z0-9_\-\[\]\.\/#%!:]+/;
 
 const vocab = new Set();
 const absorb = (source) => {

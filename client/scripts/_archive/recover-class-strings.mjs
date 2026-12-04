@@ -41,7 +41,7 @@ function collectFiles(dir, out = []) {
  *     template literals or spread props.
  */
 const ANCHORED = /class(?:Name)?\s*:\s*(['"`])((?:\\.|(?!\1)[^\\])*?)\1/g;
-const NON_CLASS_CHAR = /[^A-Za-z0-9_\-[\].\/#%!:]+/;
+const NON_CLASS_CHAR = /[^A-Za-z0-9_\-\[\]\.\/#%!:]+/;
 const DASHLESS_UTILITIES = new Set([
   'flex', 'grid', 'hidden', 'block', 'inline', 'inline-flex', 'inline-grid',
   'table', 'relative', 'absolute', 'fixed', 'sticky', 'static', 'container',

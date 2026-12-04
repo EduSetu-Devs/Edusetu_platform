@@ -116,7 +116,7 @@ const TeacherMessages = ({ onNavigateBack }) => {
     scrollToBottom();
   }, [messages]);
 
-  const loadConversations = async () => {
+  async function loadConversations() {
     setIsLoadingConvs(true);
     setErrorBanner(null);
 
@@ -146,7 +146,7 @@ const TeacherMessages = ({ onNavigateBack }) => {
     }
   };
 
-  const loadMessages = async (convId) => {
+  async function loadMessages(convId) {
     setIsLoadingMessages(true);
     const res = await getTeacherMessages(convId);
     setIsLoadingMessages(false);
@@ -587,3 +587,4 @@ const TeacherMessages = ({ onNavigateBack }) => {
 };
 
 export default TeacherMessages;
+

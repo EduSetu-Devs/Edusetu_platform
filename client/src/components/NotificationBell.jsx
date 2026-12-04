@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   getNotifications,
   getNotificationUnreadCount,
@@ -63,50 +63,18 @@ const NotificationBell = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Poll unread count on mount & subscribe to real-time notification events
-  useEffect(() => {
-    loadUnreadCount();
-
-    // Subscribe to real-time notification WebSocket event
-    const unsubscribe = subscribeToNotifications((newNotif) => {
-      setUnreadCount((prev) => prev + 1);
-      setNotifications((prev) => {
-        // Prevent duplicate notification
-        if (prev.some((n) => n.id === newNotif.id)) return prev;
-        return [newNotif, ...prev];
-      });
-    });
-
-    const interval = setInterval(loadUnreadCount, 60000); // 60s fallback poll
-    return () => {
-      unsubscribe();
-      clearInterval(interval);
-    };
-  }, []);
-
-  // Load notifications when dropdown is opened or filter/page changes
-  useEffect(() => {
-    if (isOpen) {
-      loadNotificationList(1, true);
-    }
-  }, [isOpen, activeFilter]);
-
-  const loadUnreadCount = async () => {
+  const loadUnreadCount = useCallback(async () => {
     const res = await getNotificationUnreadCount();
     if (res.success) {
       setUnreadCount(res.data.unreadCount || 0);
     }
-  };
+  }, []);
 
-  const loadNotificationList = async (pageNum = 1, replace = false) => {
+  const loadNotificationList = useCallback(async (pageNum = 1, replace = false) => {
     setIsLoading(true);
     setErrorBanner(null);
 
-    const params = {
-      page: pageNum,
-      limit: 15
-    };
-
+    const params = { page: pageNum, limit: 15 };
     if (activeFilter === 'UNREAD') {
       params.unread = true;
     } else if (activeFilter !== 'ALL') {
@@ -128,7 +96,35 @@ const NotificationBell = () => {
     } else {
       setErrorBanner(res.error || 'Failed to load notifications');
     }
-  };
+  }, [activeFilter]);
+
+  // Poll unread count on mount & subscribe to real-time notification events
+  useEffect(() => {
+    loadUnreadCount();
+
+    // Subscribe to real-time notification WebSocket event
+    const unsubscribe = subscribeToNotifications((newNotif) => {
+      setUnreadCount((prev) => prev + 1);
+      setNotifications((prev) => {
+        // Prevent duplicate notification
+        if (prev.some((n) => n.id === newNotif.id)) return prev;
+        return [newNotif, ...prev];
+      });
+    });
+
+    const interval = setInterval(loadUnreadCount, 60000); // 60s fallback poll
+    return () => {
+      unsubscribe();
+      clearInterval(interval);
+    };
+  }, [loadUnreadCount]);
+
+  // Load notifications when dropdown is opened or filter/page changes
+  useEffect(() => {
+    if (isOpen) {
+      loadNotificationList(1, true);
+    }
+  }, [isOpen, loadNotificationList]);
 
   const handleMarkRead = async (id, e) => {
     if (e) e.stopPropagation();

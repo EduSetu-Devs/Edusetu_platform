@@ -66,7 +66,7 @@ const TeacherAttendance = ({ onNavigateBack }) => {
     init();
   }, []);
 
-  const loadAttendanceRegister = async (dateVal, subjectVal) => {
+  async function loadAttendanceRegister(dateVal, subjectVal) {
     setIsLoading(true);
     setFeedback(null);
 
@@ -576,3 +576,4 @@ const TeacherAttendance = ({ onNavigateBack }) => {
 };
 
 export default TeacherAttendance;
+

@@ -108,7 +108,7 @@ const ParentMessages = ({ onNavigateBack }) => {
     scrollToBottom();
   }, [messages]);
 
-  const loadConversations = async () => {
+  async function loadConversations() {
     setIsLoadingConvs(true);
     setErrorBanner(null);
 
@@ -142,7 +142,7 @@ const ParentMessages = ({ onNavigateBack }) => {
     }
   };
 
-  const loadMessages = async (convId) => {
+  async function loadMessages(convId) {
     setIsLoadingMessages(true);
     const res = await getParentMessages(convId);
     setIsLoadingMessages(false);
@@ -593,3 +593,4 @@ const ParentMessages = ({ onNavigateBack }) => {
 };
 
 export default ParentMessages;
+

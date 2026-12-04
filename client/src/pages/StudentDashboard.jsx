@@ -39,7 +39,7 @@ import {
   Printer
 } from 'lucide-react';
 
-const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomework, onNavigateToMarks, onNavigateToClasses, onNavigateToTutors, onNavigateToAI, onNavigateToClassroom }) => {
+const StudentDashboard = ({ onLogout }) => {
   const { user, logout } = useAuth();
   
   const [profile, setProfile] = useState(null);
@@ -823,7 +823,7 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
                   <Calendar className="w-6 h-6" />
                 </div>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
-                  2 Upcoming
+                  {liveSession ? '1 Live' : 'No upcoming'}
                 </span>
               </div>
               <div>
@@ -833,10 +833,10 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
               <div className="p-3 bg-amber-50/60 rounded-2xl border border-amber-100 flex items-center justify-between">
                 <div>
                   <p className="text-[10px] font-bold uppercase text-amber-700">Next Live Class</p>
-                  <p className="text-xs font-bold text-amber-950 mt-0.5">Mathematics: Quadratic Eq.</p>
+                  <p className="text-xs font-bold text-amber-950 mt-0.5">{liveSession?.title || liveSession?.subject || 'No upcoming class'}</p>
                 </div>
                 <div className="text-right text-[11px] font-semibold text-amber-800">
-                  Today, 4:00 PM
+                  {liveSession?.mode || ''}
                 </div>
               </div>
             </div>
@@ -875,20 +875,16 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
                   <p className="text-[10px] font-bold uppercase text-emerald-700">Current Score</p>
                 </div>
                 <ProgressRing
-                  value={attendanceSummary && attendanceSummary.totalClasses > 0 ? Number(attendanceSummary.attendancePercentage) || 0 : 92}
+                  value={attendanceSummary && attendanceSummary.totalClasses > 0 ? Number(attendanceSummary.attendancePercentage) || 0 : 0}
                   size={56}
                   stroke={6}
                   color="#059669"
                   ariaLabel="Current attendance percentage"
                 />
                 <div className="text-right text-[11px] text-emerald-700">
-                  <span className="font-semibold">
-                    {attendanceSummary && attendanceSummary.totalClasses > 0
-                      ? attendanceSummary.present
-                      : 23}
-                  </span> / {attendanceSummary && attendanceSummary.totalClasses > 0
-                    ? attendanceSummary.totalClasses
-                    : 25} Attended
+                  {attendanceSummary && attendanceSummary.totalClasses > 0
+                    ? `${attendanceSummary.present ?? 0} / ${attendanceSummary.totalClasses} Attended`
+                    : 'No attendance recorded'}
                 </div>
               </div>
             </div>
@@ -929,14 +925,14 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
                   <p className="text-base font-black text-indigo-900 mt-0.5">
                     {homeworkStats && homeworkStats.total > 0
                       ? `${homeworkStats.active} Assignment${homeworkStats.active === 1 ? '' : 's'}`
-                      : '3 Assignments'}
+                      : 'No assignments'}
                   </p>
                 </div>
                 <div className="text-right text-[11px] text-indigo-700">
                   <span className="font-semibold text-amber-700">
                     {homeworkStats && homeworkStats.total > 0
                       ? `${homeworkStats.pending} Pending`
-                      : '1 Pending'}
+                      : 'Nothing pending'}
                   </span>
                 </div>
               </div>
@@ -978,12 +974,12 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
                   <p className="text-base font-black text-purple-900 mt-0.5">
                     {performance && performance.overallPercentage > 0
                       ? `${performance.overallPercentage}%`
-                      : '88%'}
+                      : 'No marks yet'}
                   </p>
                 </div>
                 <div className="text-right text-[11px] text-purple-700">
                   <span className="font-bold bg-purple-100 px-2 py-0.5 rounded-md border border-purple-200">
-                    Grade {performance && performance.overallPercentage > 0 ? performance.overallGrade : 'A+'}
+                    {performance && performance.overallPercentage > 0 ? `Grade ${performance.overallGrade}` : '—'}
                   </span>
                 </div>
               </div>
@@ -1010,37 +1006,15 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
                 <p className="text-xs text-slate-500 mt-0.5">Official circulars, exam schedules, and holiday announcements.</p>
               </div>
             </div>
-            <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-              3 Active Notices
-            </span>
+            <Link to={viewToPath['student-classes']} className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">
+              View class notices
+            </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-indigo-200 transition-colors space-y-1.5">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md">Examination</span>
-                <span className="text-slate-400">27 Oct 2026</span>
-              </div>
-              <h4 className="text-xs font-bold text-slate-900">Mid-Term Summative Date Sheet Released</h4>
-              <p className="text-[11px] text-slate-600 leading-relaxed">Term 1 examinations begin Nov 5th. Download syllabus checklist from class portal.</p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-indigo-200 transition-colors space-y-1.5">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">Science Fair</span>
-                <span className="text-slate-400">25 Oct 2026</span>
-              </div>
-              <h4 className="text-xs font-bold text-slate-900">Inter-School Science Project Submissions</h4>
-              <p className="text-[11px] text-slate-600 leading-relaxed">Submit working models and project synopses for Science Exhibition to your subject teachers by Friday.</p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-indigo-200 transition-colors space-y-1.5">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">Activities</span>
-                <span className="text-slate-400">22 Oct 2026</span>
-              </div>
-              <h4 className="text-xs font-bold text-slate-900">Annual Sports &amp; Cultural Meet Registrations</h4>
-              <p className="text-[11px] text-slate-600 leading-relaxed">Enrollment for 100m sprint, relay, badminton, and chess competitions is now open with physical education staff.</p>
+          <div className="grid grid-cols-1 gap-3 pt-1">
+            <div className="p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-center space-y-1.5">
+              <h4 className="text-xs font-bold text-slate-900">No notices loaded here</h4>
+              <p className="text-[11px] text-slate-600 leading-relaxed">Official circulars, exam schedules, and holiday announcements appear in your class portal and notifications. Nothing is shown above if your school has not posted any.</p>
             </div>
           </div>
         </div>
@@ -1192,3 +1166,4 @@ const StudentDashboard = ({ onLogout, onNavigateToAttendance, onNavigateToHomewo
 };
 
 export default StudentDashboard;
+

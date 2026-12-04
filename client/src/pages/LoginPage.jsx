@@ -59,13 +59,15 @@ const accountTypes = [
 const LoginPage = ({
   onLoginSuccess,
   onNavigateToRegister,
-  initialRole = null
+  initialRole = null,
+  initialAdminMode = false
 }) => {
   const { login, adminLogin, loginWithGoogle, authError, setAuthError } = useAuth();
   const toast = useToast();
 
-  const [selectedRole, setSelectedRole] = useState(initialRole || 'student');
-  const [isAdminMode, setIsAdminMode] = useState(initialRole === 'admin');
+  const startAsAdmin = initialAdminMode || initialRole === 'admin';
+  const [selectedRole, setSelectedRole] = useState(startAsAdmin ? 'admin' : (initialRole || 'student'));
+  const [isAdminMode, setIsAdminMode] = useState(startAsAdmin);
   const [adminVerificationToken, setAdminVerificationToken] = useState(null);
   const [verificationPassword, setVerificationPassword] = useState('');
   const [adminVerifyError, setAdminVerifyError] = useState(null);
